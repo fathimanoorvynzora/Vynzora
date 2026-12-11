@@ -1,0 +1,3169 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Vynzora – Web Development Company in Kochi</title>
+    
+        <meta name="description" content="Vynzora is Kochi's boldest digital agency offering Digital Marketing, Web Development, Branding, Advertising & Video Production for businesses in India & UAE.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="canonical" href="{% block canonical %}https://www.vynzora.com{{ request.path }}{% endblock %}">
+
+        <!-- Google Tag Manager -->
+        <script>
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-572V4DS5');
+        </script>
+        <!-- End Google Tag Manager -->
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="4o3GMEGEgZt4Q68Y0OYuOg" async></script>
+        <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+        
+        <link rel="stylesheet" href="{% static 'assets/css/bootstrap.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/swiper-bundle.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/font-awesome-pro.css' %}">
+        
+        <link rel="stylesheet" href="{% static 'assets/css/spacing.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+
+<style>
+.toast-container {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: #07bc0c;
+}
+
+.toast.error {
+    background: #ef4444;
+}
+
+.toast.warning {
+    background: #f59e0b;
+}
+
+.toast.info {
+    background: #3b82f6;
+}
+@media (max-width: 480px) {
+    .toast-container {
+        top: 100px;        /* lower for mobile */
+        right: 10px;      /* smaller spacing */
+        gap: 8px;
+    }
+
+    .toast {
+        max-width: 240px; /* fit smaller screens */
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+/* FAQ Section Large Button Styling */
+.faq-large-btn {
+    /* Shape & Size */
+    padding: 22px 50px !important; 
+    font-size: 18px !important;
+    border-radius: 60px !important;
+    
+    /* Navy Blue Theme */
+    background-color: #001448 !important; 
+    color: #ffffff !important;
+    border: none !important; 
+    
+    /* Layout */
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Space between text and icon */
+    
+    /* Effects */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    transition: all 0.3s ease-in-out !important;
+    overflow: hidden; /* Keeps the sliding animation inside the pill shape */
+}
+
+/* Force Text & Icons to White */
+.faq-large-btn .btn-text,
+.faq-large-btn svg path {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Hover Behavior: Royal Blue + Lift + Glow */
+.faq-large-btn:hover {
+    background-color: #0a45b5 !important; /* Royal Blue */
+    color: #ffffff !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(10, 69, 181, 0.4) !important; /* Blue Glow */
+}
+
+/* Optional: Subtle Pulse Animation */
+@keyframes btn-pulse {
+    0% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+    50% { box-shadow: 0 10px 35px rgba(0, 20, 72, 0.4); }
+    100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+}
+
+.faq-large-btn {
+    animation: btn-pulse 3s infinite ease-in-out;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 991px) {
+    .faq-large-btn {
+        padding: 18px 40px !important; /* Slightly smaller padding */
+        font-size: 16px !important;
+        margin-bottom: 20px !important; /* Add space below button on mobile */
+        width: auto; /* Allow button to fit content, or use 100% for full width */
+    }
+}
+.tp-service-ai-ring {
+    position: absolute;
+    top: 30%; /* Changed from 50% to 30% to move it higher */
+    right: -15%; /* Adjusted right position */
+    transform: translateY(-50%);
+    animation: tp_animation_spin 9s linear infinite;
+    z-index: -1;
+    width: 32%;
+    pointer-events: none;
+  }
+
+  .tp-service-area:not(.tp-bg-common-black) {
+    position: relative;
+    overflow: hidden;
+}
+
+  /* Mobile Phones (max-width: 576px) */
+@media (max-width: 576px) {
+    .tp-service-ai-ring {
+        width: 50%;        /* Good size for mobile */
+        top: 15%;          /* Positions it near the first service item */
+        right: -15%;       /* Brings it back onto the screen */
+        opacity: 0.2;      /* Faint enough to read text over it */
+        z-index: 0;        /* Ensures it sits above the background but below text */
+    }
+}
+/* --- Google Review Badge Styles --- */
+.vynzora-google-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08); /* Glass effect */
+    padding: 10px 20px 10px 10px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px; /* Space below the badge */
+}
+
+.g-icon-box {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.g-rating-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.g-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.g-score {
+    font-family: 'Plus Jakarta Sans', sans-serif; /* Or your site font */
+    font-weight: 700;
+    color: #fff;
+    font-size: 16px;
+}
+
+.g-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.g-reviews-text {
+    font-size: 12px;
+    color: #b0b0b0; /* Light grey */
+    font-weight: 400;
+}
+
+.tp-service-pp-btn .tp-btn-white:hover {
+    background-color: transparent !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+.tp-service-area .tp-service-pp-pin .tp-service-pp-thumb {
+    width: min(100%, 430px);
+    margin-left: auto;
+}
+
+.tp-service-area .tp-service-pp-pin .tp-service-pp-thumb .service-pp-thumb-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    display: block;
+}
+
+.tp-service-pp-btn-mobile,
+.tp-service-mobile-dots {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 16px;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 16px 8px 16px;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item {
+        flex: 0 0 88vw;
+        max-width: 460px;
+        scroll-snap-align: start;
+        border: 1px dashed #8d838373;
+        border-radius: 18px;
+        display: flex;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item:last-child {
+        border-bottom: 1px dashed #8d838373;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item .row {
+        margin: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item [class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-content .tp-service-pp-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-content .tp-service-pp-content h4 {
+        margin-bottom: 14px !important;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-content .tp-service-pp-content p {
+        margin-bottom: 0 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-media {
+        margin-top: 14px;
+    }
+
+    .tp-service-area .tp-service-mobile-dots {
+        display: none;
+    }
+
+    .tp-service-area .tp-service-mobile-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, 0.35);
+        padding: 0;
+        transition: all 0.25s ease;
+    }
+
+    .tp-service-area .tp-service-mobile-dot.active {
+        width: 22px;
+        border-radius: 999px;
+        background: #1b56d2;
+    }
+
+    .tp-service-area .tp-service-pp-pin .tp-service-pp-thumb {
+        width: 100%;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-content > .tp-service-pp-btn {
+        display: none !important;
+    }
+
+    .tp-service-area .tp-service-pp-pin .tp-service-pp-thumb .service-pp-thumb-img {
+        aspect-ratio: 16 / 10;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-thumb {
+        position: relative;
+        margin-top: 18px;
+        text-align: left !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-btn-mobile {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 34px;
+        min-width: 108px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(1, 13, 41, 0.82);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .tp-service-area {
+        padding-bottom: 120px !important;
+    }
+
+    .tp-service-area .tp-service-pp-item {
+        padding: 28px 16px;
+    }
+
+    .tp-service-area .tp-service-pp-content h4 {
+        margin-bottom: 20px !important;
+    }
+
+    .tp-service-area .tp-service-pp-content p {
+        margin-bottom: 24px !important;
+    }
+
+    .tp-service-area .tp-service-pp-content .tp-service-pp-btn {
+        padding-bottom: 0 !important;
+        flex-wrap: wrap;
+    }
+
+    .tp-service-area .tp-service-pp-content .tp-service-pp-btn .tp-btn-lg {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .tp-service-area .tp-service-pp-thumb {
+        margin-top: 22px;
+        text-align: left !important;
+    }
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3); /* change color + opacity */
+    pointer-events: none;
+}
+
+.tp-hero-2-impact-wrap .shape img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: brightness(2) contrast(1.2) ;
+}
+
+.tp-hero-2-customer,
+.tp-hero-2-author > p,
+.tp-hero-2-author > a {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    backdrop-filter: none;
+}
+
+.tp-hero-2-author .tp-hero-2-combined-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+@media (max-width: 991px) {
+    .tp-hero-area.tp-hero-2-spacing {
+        min-height: 100svh;
+        padding-top: calc(132px + env(safe-area-inset-top)) !important;
+        padding-bottom: 20px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .container-fluid.container-1800.containers > .row {
+        min-height: calc(100svh - 152px - env(safe-area-inset-top));
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-video-container,
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-video-container video {
+        height: 100%;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-video-container video {
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-title-wrap {
+        padding-top: 26px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-title {
+        font-size: clamp(42px, 12.5vw, 64px) !important;
+        line-height: 1.02 !important;
+        letter-spacing: -0.01em;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .hero-btn-wrapper {
+        margin-top: 20px !important;
+        gap: 10px !important;
+        flex-wrap: wrap;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .hero-btn-wrapper .tp-btn-ai {
+        padding: 11px 16px !important;
+        font-size: 13px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-impact-wrap {
+        display: none !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-author {
+        margin-top: 14px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .vynzora-google-badge {
+        margin-bottom: 12px !important;
+        padding: 8px 14px 8px 8px;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-combined-box {
+        padding: 14px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-customer p {
+        font-size: 13px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-combined-box > p {
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .tp-hero-area.tp-hero-2-spacing .tp-hero-2-bottom-shape {
+        display: none !important;
+    }
+}
+</style>
+
+<script>
+// Simple Toast Function
+function showToast(message, type = "info") {
+    const toastContainer = document.getElementById('toast-container');
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.classList.add('toast');
+    toast.classList.add(type);
+    toast.textContent = message;
+    
+    // Add to container
+    toastContainer.appendChild(toast);
+    
+    // Show toast
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 10);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            if (toast.parentElement) {
+                toast.remove();
+            }
+        }, 300);
+    }, 5000);
+}
+
+// Process Django messages automatically
+document.addEventListener('DOMContentLoaded', function() {
+    {% if messages %}
+        {% for message in messages %}
+            showToast("{{ message }}", "{{ message.tags }}");
+        {% endfor %}
+    {% endif %}
+});
+</script>
+
+    </head>
+    
+        <body class="tp-magic-cursor loaded">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-572V4DS5"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        <div id="toast-container" class="toast-container"></div>
+        
+        <div class="tp-hero-ai-body-overlay"></div>
+        <!--[if lte IE 9]>
+      <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+      <![endif]-->
+        
+         <div class="loader-wrap">
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <path id="svg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
+            </svg>
+                    <div class="loader-wrap-heading">
+                <div class="load-text">
+                    <span>V</span>
+                    <span>y</span>
+                    <span>n</span>
+                    <span>z</span>
+                    <span>o</span>
+                    <span>r</span>
+                    <span>a</span>
+                </div>
+            </div>
+        </div> 
+
+        <div id="magic-cursor" class="cursor-black-bg">
+            <div id="ball"></div>
+        </div>
+
+        <div class="scrollToTop scrollToTop-3">
+            <div class="arrowUp">
+                <i class="fa-light fa-arrow-up"></i>
+            </div>
+            <div class="water">
+                <svg viewBox="0 0 560 20" class="water_wave water_wave_back">
+                    <use xlink:href="#wave"></use>
+                </svg>
+                <svg viewBox="0 0 560 20" class="water_wave water_wave_front">
+                    <use xlink:href="#wave"></use>
+                </svg>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 20" style="display: none;">
+                    <symbol id="wave">
+                        <path d="M420,20c21.5-0.4,38.8-2.5,51.1-4.5c13.4-2.2,26.5-5.2,27.3-5.4C514,6.5,518,4.7,528.5,2.7c7.1-1.3,17.9-2.8,31.5-2.7c0,0,0,0,0,0v20H420z" fill="#"></path>
+                        <path d="M420,20c-21.5-0.4-38.8-2.5-51.1-4.5c-13.4-2.2-26.5-5.2-27.3-5.4C326,6.5,322,4.7,311.5,2.7C304.3,1.4,293.6-0.1,280,0c0,0,0,0,0,0v20H420z" fill="#"></path>
+                        <path d="M140,20c21.5-0.4,38.8-2.5,51.1-4.5c13.4-2.2,26.5-5.2,27.3-5.4C234,6.5,238,4.7,248.5,2.7c7.1-1.3,17.9-2.8,31.5-2.7c0,0,0,0,0,0v20H140z" fill="#"></path>
+                        <path d="M140,20c-21.5-0.4-38.8-2.5-51.1-4.5c-13.4-2.2-26.5-5.2-27.3-5.4C46,6.5,42,4.7,31.5,2.7C24.3,1.4,13.6-0.1,0,0c0,0,0,0,0,0l0,20H140z" fill="#"></path>
+                    </symbol>
+                </svg>
+            </div>
+        </div>
+        
+        <style>
+            /*----------------------------------------*/
+/*  2.3 scrollToTop
+/*----------------------------------------*/
+.scrollToTop {
+  display: none;
+  height: 55px;
+  width: 55px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #001a3d; /* Dark navy blue */
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 26, 61, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  z-index: 999;
+  transition: 0.5s ease all;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px), 
+       only screen and (min-width: 576px) and (max-width: 767px), 
+       (max-width: 574.98px) {
+  .scrollToTop {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+  }
+  .scrollToTop .water {
+    border-radius: 50%;
+  }
+}
+
+.scrollToTop.active-progress {
+  display: block !important;
+}
+
+.scrollToTop:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 26, 61, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background-color: #000d29; /* Even darker navy on hover */
+}
+
+.scrollToTop .arrowUp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px), 
+       only screen and (min-width: 576px) and (max-width: 767px), 
+       (max-width: 574.98px) {
+  .scrollToTop .arrowUp {
+    font-size: 18px;
+  }
+  .scrollToTop .arrowUp i {
+    font-size: 16px;
+  }
+}
+
+.scrollToTop:hover .arrowUp {
+  transform: translateY(-3px);
+}
+
+.scrollToTop .arrowUp i {
+  font-size: 19px;
+}
+
+.scrollToTop .water {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  transform: translateY(100%);
+  background-color: #001a66 !important; /* Dark navy blue for water */
+  transition: all 0.3s ease;
+  border: 1px solid #001a66 !important;
+  border-radius: 50%;
+transform-origin: bottom;
+}
+
+.scrollToTop .water svg use {
+  margin-bottom: -1px;
+  position: relative;
+  bottom: -1px;
+  fill: #001a66 !important;
+}
+
+.scrollToTop-2 .water,
+.scrollToTop-3 .water,
+.scrollToTop-4 .water {
+  background-color: #001a66 !important;
+  border: 1px solid #001a66 !important;
+}
+
+.scrollToTop-2 .water svg use,
+.scrollToTop-3 .water svg use,
+.scrollToTop-4 .water svg use {
+  fill: #001a66 !important;
+}
+
+.scrollToTop .water_wave {
+  width: 200%;
+  position: absolute;
+  bottom: 0; /* ⬅ FIX: waves sit inside the circle */
+}
+
+.scrollToTop .water_wave_back {
+  right: 0;
+  fill: #001a66;
+  animation: wave-back 1.4s infinite linear;
+}
+
+.scrollToTop .water_wave_front {
+  left: 0;
+  fill: #002080;
+  margin-bottom: -1px;
+  animation: wave-front 0.7s infinite linear;
+}
+
+@keyframes wave-front {
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wave-back {
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.tp-btn-lg:hover, 
+.tp-btn-cst:hover, 
+.tp-btn-ai:hover, 
+.tp-btn-gradian:hover, 
+.btn:hover, 
+.btn--primary:hover, 
+.read-more-btn:hover, 
+.apply-btn:hover, 
+.submit-btn:hover {
+  background-color: #001a3d !important;
+  border-color: #001a3d !important;
+}
+
+/* Service Section Buttons */
+.tp-service-pp-btn .tp-btn-lg {
+    padding: 14px 32px;
+    border-radius: 100px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s ease;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tp-service-pp-btn .tp-btn-lg::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: -2px;
+    right: -2px;
+    z-index: -2;
+    border-radius: 101px;
+    background-image: linear-gradient(90deg, #201b17 0%, #052f83 50%, #201b17 100%);
+    animation: sliderTitle3 2s ease-in-out 1s forwards infinite alternate;
+    background-size: 150% 150%;
+}
+
+.tp-service-pp-btn .tp-btn-lg::before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--tp-common-blue);
+    z-index: -1;
+    border-radius: 100px;
+    transition: all 0.4s ease;
+}
+
+.tp-service-pp-btn .tp-btn-lg:hover {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+.tp-service-pp-btn .tp-btn-lg:hover::before {
+    background: transparent;
+}
+
+.tp-service-pp-btn .tp-btn-lg .btn-text,
+.tp-service-pp-btn .tp-btn-lg svg path {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+@media (max-width: 991px) {
+    .tp-service-pp-title-box {
+        padding: 0px 15px !important;
+    }
+}
+
+/* Define the continuous rotation */
+@keyframes spin-globe {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Apply the animation to the new class */
+.rotate-globe {
+    animation: spin-globe 15s linear infinite;
+}
+
+.hero-btn-wrapper .tp-btn-ai::before,
+.hero-btn-wrapper .tp-btn-ai::after {
+    display: none !important;
+}
+
+.hero-btn-wrapper .tp-btn-ai {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    color: #ffffff !important;
+}
+
+.hero-btn-wrapper .tp-btn-ai:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+}
+
+   </style>
+
+        <script>
+            // Scroll to Top with Water Effect - Works on ALL devices including desktop
+(function() {
+    'use strict';
+    
+    const scrollToTopBtn = document.querySelector('.scrollToTop');
+    
+    if (!scrollToTopBtn) return;
+    
+    const water = scrollToTopBtn.querySelector('.water');
+    
+    // Calculate scroll percentage and update water level
+    function updateWaterLevel() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        
+        // Show button after scrolling 100px
+        if (scrollTop > 100) {
+            scrollToTopBtn.classList.add('active-progress');
+        } else {
+            scrollToTopBtn.classList.remove('active-progress');
+        }
+        
+        // Update water level based on scroll
+        if (water) {
+            const waterLevel = 100 - scrollPercent;
+            water.style.transform = `translateY(${waterLevel}%)`;
+        }
+    }
+    
+    // Smooth scroll to top
+    function scrollToTop(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+    
+    // Event listeners
+    window.addEventListener('scroll', updateWaterLevel, { passive: true });
+    window.addEventListener('load', updateWaterLevel);
+    scrollToTopBtn.addEventListener('click', scrollToTop);
+    
+    // Initial check
+    updateWaterLevel();
+})();
+        </script>
+
+        <div class="tp-offcanvas-area">
+            <div class="tp-offcanvas">
+                <div class="tp-offcanvas-top d-flex align-items-center justify-content-between">
+                    <div class="tp-offcanvas-logo">
+                        <a href="{% url 'index' %}" class="logo">
+                                    <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="logo">
+                        </a>
+                    </div>
+                    <div class="tp-offcanvas-close-btn">
+                        <button class="close-btn">
+                            <svg width="37" height="38" viewBox="0 0 37 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.19141 9.80762L27.5762 28.1924" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.19141 28.1924L27.5762 9.80761" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="tp-offcanvas-content d-none d-xl-block">
+                    <h3 class="tp-offcanvas-title">Welcome!</h3>
+                    <p>Step into a world of innovation and excellence. Explore our solutions, discover 
+  what sets us apart, and connect with us for a smarter tomorrow.</p>
+                </div>
+                <div class="tp-offcanvas-menu d-xl-none">
+                    <nav></nav>
+                </div>
+                
+                <div class="tp-offcanvas-contact">
+                    <h3 class="tp-offcanvas-title sm">Information</h3>
+                    <ul>
+                        <li>
+                            <a href="tel:1245654">+91 8590627934</a>
+                        </li>
+                        <li>
+                            <a href="mailto:support@vynzora.com">support@vynzora.com</a>
+                        </li>
+                        <li>
+                            <a href="#">5/257A8, FACT Kalamassery
+Kochi, Kerala 683104, India</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tp-offcanvas-social">
+                    
+                    <ul>
+                        <li>
+                            <a href="https://www.instagram.com/vynzora/?hl=en">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.25 1.5H4.75C2.95507 1.5 1.5 2.95507 1.5 4.75V11.25C1.5 13.0449 2.95507 14.5 4.75 14.5H11.25C13.0449 14.5 14.5 13.0449 14.5 11.25V4.75C14.5 2.95507 13.0449 1.5 11.25 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10.6016 7.5907C10.6818 8.13166 10.5894 8.68414 10.3375 9.16955C10.0856 9.65497 9.68711 10.0486 9.19862 10.2945C8.71014 10.5404 8.15656 10.6259 7.61663 10.5391C7.0767 10.4522 6.57791 10.1972 6.19121 9.81055C5.80451 9.42385 5.54959 8.92506 5.46271 8.38513C5.37583 7.8452 5.46141 7.29163 5.70728 6.80314C5.95315 6.31465 6.34679 5.91613 6.83221 5.66425C7.31763 5.41238 7.87011 5.31998 8.41107 5.4002C8.96287 5.48202 9.47372 5.73915 9.86817 6.1336C10.2626 6.52804 10.5197 7.0389 10.6016 7.5907Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.5742 4.42578H11.5842" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+  <a href="https://www.linkedin.com/company/vynzora/posts/?feedView=all" aria-label="LinkedIn">
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      width="16" 
+      height="16" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      stroke-width="1.5" 
+      stroke-linecap="round" 
+      stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M8 11v5"></path>
+      <path d="M8 8h.01"></path>
+      <path d="M12 11v5"></path>
+      <path d="M12 13a2 2 0 0 1 4 0v3"></path>
+    </svg>
+  </a>
+</li>
+
+                            <li>
+                                <a href="https://www.facebook.com/profile.php?id=61566425547531" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="https://wa.me/918590627934" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            <li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="body-overlay"></div>
+        
+         <style>
+            .logo img {
+    filter: brightness(0) saturate(100%) invert(10%) sepia(90%) saturate(1100%) hue-rotate(200deg) brightness(65%);
+}
+
+         </style> 
+
+        <header>
+            
+            <div id="header-sticky" class="tp-header-area pre-header sticky-white-bg tp-header-ai-wrap header-transparent">
+                
+                <div class="container-fluid container-1824">
+                    
+                    <div class="tp-header-ai-bg">
+                        
+                        <div class="row align-items-center">
+                            
+                            <div class="col-xxl-3 col-xl-2 col-lg-4 col-md-4 col-sm-4 col-6">
+                                <div class="tp-header-logo">
+                                    <a href="{% url 'index' %}" class="logo">
+                                        <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="logo">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-xl-7 d-none d-xl-block">
+                                <div class="tp-main-menu tp-main-menu-ai tp-header-dropdown dropdown-white-bg d-flex justify-content-center">
+                                    <nav class="tp-mobile-menu-active">
+                                        <ul>
+                                            <li class="has-dropdown p-inherit">
+                                                <a href="{% url 'index' %}">
+                                                    Home
+
+                                                </a>
+
+                                            <li class="has-dropdown">
+                                                <a href="#">
+                                                    About
+                                    
+                                                    <span>
+                                                        <svg width="7" height="6" viewBox="0 0 7 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M2.7 4.93333L0.2 1.6C-0.294427 0.940764 0.175955 0 1 0H6C6.82405 0 7.29443 0.940764 6.8 1.6L4.3 4.93333C3.9 5.46667 3.1 5.46667 2.7 4.93333Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                </a>
+                                                <ul class="tp-submenu submenu">
+                                                    <li>
+                                                        <a href="{% url 'about' %}">Our Story</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'partners' %}">Our Partners</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'team' %}">Team</a>
+                                                    </li>
+
+                                                </ul>
+                                            </li>
+
+                                                 <li class="has-dropdown">
+    <a href="#">
+        Services
+        <span>
+            <svg width="7" height="6" viewBox="0 0 7 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.7 4.93333L0.2 1.6C-0.294427 0.940764 0.175955 0 1 0H6C6.82405 0 7.29443 0.940764 6.8 1.6L4.3 4.93333C3.9 5.46667 3.1 5.46667 2.7 4.93333Z" fill="currentColor"/>
+            </svg>
+        </span>
+    </a>
+
+    <ul class="tp-submenu submenu">
+        {% for s in services %}
+        <li>
+             <a href="{% url 'service_detail' s.slug %}">{{ s.name }}</a>
+        </li>
+        {% empty %}
+        <li><a href="#">No Services available</a></li>
+        {% endfor %}
+    </ul>
+</li>
+
+                                            <li class="has-dropdown p-inherit">
+                                                <a href="{% url 'portfolio' %}">
+                                                    Works
+
+                                                </a>
+                                                                                            </li>
+                                             <li class="has-dropdown">
+                                                <a href="{% url 'blog' %}">
+                                                    Blogs
+
+                                                </a>
+                                                
+                                            </li>
+
+<li class="has-dropdown">
+     {% if career_job_count > 0 %}
+        <span class="hiring-badges">HIRING</span>
+        {% endif %}
+    <a href="{% url 'careers' %}" class="career-nav-link">
+        Careers
+       
+    </a>
+</li>
+
+<style>
+
+/* Make parent control absolute children */
+.has-dropdown {
+    position: relative;
+}
+
+/* Career Navigation with Hiring Badge */
+.career-nav-link {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.hiring-badges {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    animation: hiring-pulse 2s ease-in-out infinite;
+
+    position: absolute;
+    top: 15px;
+    right: -15px;
+
+    z-index: 9999; /* FIX — stays above hover */
+}
+
+/* Pulse animation */
+@keyframes hiring-pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 2px 12px rgba(16, 185, 129, 0.5);
+        transform: scale(1.05);
+    }
+}
+
+/* Glow effect */
+.hiring-badges::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
+    border-radius: 12px;
+    animation: glow-pulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Hover effect */
+.has-dropdown:hover .hiring-badges {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Mobile fixes */
+.tp-mobile-menu-active .career-nav-link {
+    display: flex !important;
+    align-items: center;
+}
+
+.tp-mobile-menu-active .hiring-badges {
+    margin-left: auto;
+}
+
+</style>
+
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-xl-3 col-lg-8 col-md-8 col-sm-8 col-6">
+                                <div class="tp-header-right d-flex align-items-center justify-content-end">
+                                    <div class="tp-header-btn d-none d-sm-inline-block">
+                                       <a href="{% url 'contact' %}" 
+   class="tp-btn-ai p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+   Contact Us
+</a>
+
+                                    </div>
+                                    <button class="tp-menu-bar tp-header-sidebar-btn tp-header-2-menu-btn tp-header-ai-menu-btn ml-20">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </button>
+                                    
+                                </div>
+                                
+                                <style>
+                                    .tp-btn-ai {
+    color: white; /* default text color */
+    text-decoration: none; /* optional, remove underline */
+}
+
+/* Keep the color white even when hovered */
+.tp-btn-ai:hover {
+    color: white;
+}
+
+/* Keep the color white when focused (after click) */
+.tp-btn-ai:focus {
+    color: white;
+    outline: none; /* removes default focus outline if you want */
+}
+
+/* Keep the color white when active (during click) */
+.tp-btn-ai:active {
+    color: white;
+}
+
+                                </style>
+                                
+                            </div>
+                            <style>
+                                .tp-text-common-blacks {
+                                    color:white;
+                                }
+                            </style>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+        <div id="smooth-wrapper">
+            <div id="smooth-content">
+                {% if active_banner %}
+<style>
+/* Premium Banner Design - Hostinger Style */
+.promo-banner-wrapper {
+    width: 100%;
+    position: relative;
+    z-index: 997; /* Below header but above content */
+    margin: 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Top Strip - Hostinger Style */
+.promo-top-strip {
+    width: 100%;
+    background: {{ active_banner.accent_color }};
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: {% if active_banner.text_color %}{{ active_banner.text_color }}{% else %}white{% endif %};
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-top-left-radius: 0;  /* Important */
+    border-top-right-radius: 0; /* Important */
+    
+}
+
+/* SINGLE close button - only in top strip */
+.strip-close-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: inherit;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 20px;
+    padding: 0;
+    line-height: 1;
+    z-index: 10;
+}
+
+.strip-close-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.strip-timer {
+    display: inline-flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.strip-timer-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.strip-timer-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Hero Section - Premium Hostinger Style */
+.promo-hero-section {
+    width: 100%;
+    height: 95vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 5%;
+    background: linear-gradient(135deg, {{ active_banner.background_color }} 0%, {{ active_banner.background_color }}f5 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Premium background pattern */
+.promo-hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 25% 25%, {{ active_banner.accent_color }}08 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, {{ active_banner.accent_color }}08 0%, transparent 50%);
+    z-index: 1;
+}
+
+/* Smart text color based on background */
+.promo-hero-section,
+.promo-hero-section * {
+    color: {{ active_banner.text_color|default:"#111" }};
+}
+
+.promo-container {
+    max-width: 1400px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.promo-content-left {
+    flex: 1;
+    max-width: 600px;
+}
+
+.promo-main-title {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    letter-spacing: -2px;
+    text-transform: capitalize;
+}
+
+.promo-subtitle {
+    font-size: 1.5rem;
+    margin: 0 0 15px 0;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.promo-description {
+    font-size: 1.1rem;
+    margin: 15px 0 30px 0;
+    opacity: 0.85;
+    color: {{ active_banner.accent_color }};
+    font-weight: 600;
+}
+
+.promo-cta-button {
+    display: inline-block;
+    padding: 16px 40px;
+    background: {{ active_banner.accent_color }};
+    color: white !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px {{ active_banner.accent_color }}50;
+    text-transform: capitalize;
+    border: none;
+}
+
+.promo-cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px {{ active_banner.accent_color }}70;
+    color: white !important;
+}
+
+.promo-guarantee {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.promo-guarantee svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.promo-visual-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Giant Discount - Premium Hostinger Style */
+.discount-giant {
+    font-size: 14rem;
+    font-weight: 900;
+    line-height: 0.85;
+    text-align: center;
+    background: linear-gradient(135deg, {{ active_banner.accent_color }} 0%, {{ active_banner.accent_color }}cc 50%, {{ active_banner.accent_color }}ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 10px 30px {{ active_banner.accent_color }}40);
+    animation: pulse-glow 3s ease-in-out infinite;
+    letter-spacing: -0.05em;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        filter: drop-shadow(0 10px 30px {{ active_banner.accent_color }}40);
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 15px 40px {{ active_banner.accent_color }}60);
+        transform: scale(1.02);
+    }
+}
+
+.geometric-decoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+}
+
+.geo-box {
+    position: absolute;
+    border: 3px solid {{ active_banner.accent_color }}40;
+    border-radius: 12px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.geo-box-1 {
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    right: 15%;
+    animation-delay: 0s;
+}
+
+.geo-box-2 {
+    width: 200px;
+    height: 120px;
+    top: 40%;
+    right: 5%;
+    animation-delay: 1s;
+}
+
+.geo-box-3 {
+    width: 100px;
+    height: 100px;
+    bottom: 15%;
+    right: 25%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.countdown-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.countdown-timer-display {
+    display: inline-flex;
+    gap: 15px;
+}
+
+.timer-box {
+    text-align: center;
+    background: {{ active_banner.background_color }}dd;
+    border: 2px solid {{ active_banner.accent_color }}50;
+    border-radius: 12px;
+    padding: 15px 20px;
+    min-width: 80px;
+    backdrop-filter: blur(10px);
+}
+
+.timer-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: {{ active_banner.accent_color }};
+}
+
+.timer-text {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 8px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Hidden State */
+.promo-banner-wrapper.hidden {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .promo-main-title {
+        font-size: 3.5rem;
+    }
+    
+    .discount-giant {
+        font-size: 10rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .promo-hero-section {
+        min-height: 400px;
+        padding: 60px 5%;
+    }
+    
+    .promo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .promo-content-left {
+        max-width: 100%;
+    }
+    
+    .promo-main-title {
+        font-size: 3rem;
+    }
+    
+    .discount-giant {
+        font-size: 8rem;
+    }
+    
+    .geo-box {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .promo-hero-section {
+        padding: 40px 4%;
+        min-height: 350px;
+    }
+    
+    .promo-main-title {
+        font-size: 2.5rem;
+    }
+    
+    .promo-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .discount-giant {
+        font-size: 6rem;
+    }
+    
+    .timer-box {
+        min-width: 65px;
+        padding: 12px 15px;
+    }
+    
+    .timer-number {
+        font-size: 2rem;
+    }
+    
+    .promo-top-strip {
+        font-size: 0.85rem;
+        padding: 10px 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .strip-close-btn {
+        top: 10px;
+        right: 10px;
+        transform: translateY(0);
+    }
+    
+    .strip-close-btn:hover {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .promo-hero-section {
+        padding: 30px 3%;
+        min-height: 300px;
+    }
+    
+    .promo-main-title {
+        font-size: 2rem;
+    }
+    
+    .promo-subtitle {
+        font-size: 1rem;
+    }
+    
+    .discount-giant {
+        font-size: 4rem;
+    }
+    
+    .timer-box {
+        min-width: 55px;
+        padding: 10px 12px;
+    }
+    
+    .timer-number {
+        font-size: 1.5rem;
+    }
+    
+    .promo-cta-button {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
+</style>
+
+<script>
+// Close banner function
+function closeBanner() {
+    const banner = document.getElementById('promoBanner');
+    if (banner) {
+        banner.classList.add('hidden');
+        sessionStorage.setItem('promoBannerClosed', 'true');
+    }
+}
+
+// Check if banner was closed
+document.addEventListener('DOMContentLoaded', function() {
+    if (sessionStorage.getItem('promoBannerClosed') === 'true') {
+        const banner = document.getElementById('promoBanner');
+        if (banner) {
+            banner.classList.add('hidden');
+        }
+    }
+});
+
+{% if active_banner.show_timer %}
+// Countdown timer
+(function() {
+    const bannerId = '{{ active_banner.id }}';
+    const endTime = new Date('{{ active_banner.end_date|date:'c' }}').getTime();
+    
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = endTime - now;
+        
+        if (distance < 0) {
+            const countdown = document.getElementById('countdown-' + bannerId);
+            if (countdown) {
+                countdown.innerHTML = '<p style="color: {{ active_banner.accent_color }}; font-weight: 700; margin: 0;">Offer Expired</p>';
+            }
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        // Update main countdown
+        ['days', 'hours', 'minutes', 'seconds'].forEach(unit => {
+            const el = document.getElementById(unit + '-' + bannerId);
+            if (el) {
+                const value = unit === 'days' ? days : unit === 'hours' ? hours : unit === 'minutes' ? minutes : seconds;
+                el.textContent = String(value).padStart(2, '0');
+            }
+        });
+        
+        // Update strip countdown
+        ['strip-days', 'strip-hours', 'strip-minutes', 'strip-seconds'].forEach(unit => {
+            const el = document.getElementById(unit + '-' + bannerId);
+            if (el) {
+                const value = unit.includes('days') ? days : unit.includes('hours') ? hours : unit.includes('minutes') ? minutes : seconds;
+                el.textContent = String(value).padStart(2, '0');
+            }
+        });
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+})();
+{% endif %}
+</script>
+{% endif %}
+                <main>
+                    <style>
+.tp-hero-ai-thumb-text {
+    font-size: 110px;       /* smaller text */
+    left: 15px;            /* move text slightly to the right */
+    bottom: 20px;          /* keep position stable */
+    position: absolute;
+    white-space: nowrap;
+    z-index: 10;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+}
+</style>
+
+<div class="tp-hero-area pre-header tp-hero-2-spacing fix p-relative z-index-1">
+    
+    <div class="tp-hero-2-video-container">
+        <video loop="" muted="" autoplay="" playsinline="">
+            <source src="{% static 'hero_video.mp4' %}" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div> 
+    
+    <div class="container-fluid container-1800 containers">
+        <div class="row">
+            
+            <div class="col-lg-9">
+                <div class="tp-hero-2-left">
+                    <div class="row">
+                        <div class="col-lg-9">
+                            <div class="tp-hero-2-title-wrap pt-115 mb-40">
+                                <h2 class="tp-hero-2-title tp-ff-funnel fw-600 fs-100 tp-text-common-white lh-1">
+                                    Not Growing Online? <br>
+                                    We Fix it
+                                </h2>
+
+                                <div class="vynzora-google-badge hero-mobile-google-badge d-lg-none mb-20">
+                                    <div class="g-icon-box">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                                        </svg>
+                                    </div>
+                                    <div class="g-rating-info">
+                                        <div class="g-top-row">
+                                            <span class="g-score">5.0</span>
+                                            <div class="g-stars">
+                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                            </div>
+                                        </div>
+                                        <span class="g-reviews-text">Based on 25+ Reviews</span>
+                                    </div>
+                                </div>
+
+                                <div class="hero-btn-wrapper d-flex align-items-center gap-3 mt-50 tp_fade_anim" data-delay=".5">
+                                    <a href="{% url 'contact' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm">
+                                        <span class="d-flex align-items-center justify-content-center">
+                                            <span class="btn-text">Get Started</span>
+                                            <span class="btn-icon ml-10">
+                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                </svg>
+                                            </span>
+                                            <span class="btn-icon">
+                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                </svg>
+                                            </span>
+                                        </span>
+                                    </a>
+                                    <a href="{% url 'portfolio' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm glass-btn">
+                                        <span class="d-flex align-items-center justify-content-center">
+                                            <span class="btn-text">View Works</span>
+                                            <span class="btn-icon ml-10">
+                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                </svg>
+                                            </span>
+                                            <span class="btn-icon">
+                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                </svg>
+                                            </span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div class="tp-hero-2-impact-wrap p-relative d-flex align-items-center mb-40">
+                                <div class="shape mr-10">
+                                    <img src="{% static 'globe.png' %}" alt="Globe" class="rotate-globe">
+                                </div>
+                                <div class="tp-hero-2-impact-text lh-1">
+                                    <span class="fw-500 fs-18 tp-text-grey-2 ls-0" style="color:#fff;">
+                                        We Build Unique</span>
+                                    <span class="tp-lines">
+                                        <svg width="239" height="6" viewBox="0 0 239 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 2.5L0 0.113249V5.88675L5 3.5V2.5ZM234 3.5L239 5.88675V0.113249L234 2.5V3.5ZM4.5 3V3.5H234.5V3V2.5H4.5V3Z" fill="#999999" fill-opacity="0.3" />
+                                        </svg>
+                                    </span>
+                                    <span class="fw-500 fs-18 mt-5 ls-0 d-inline-block tp-text-grey-2" style="color:#fff;">
+                                        Strategy+Creativity = IMPACT
+                                    </span>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="tp-hero-2-author mb-40">
+                    
+                    <div class="vynzora-google-badge d-none d-lg-inline-flex mb-30 tp_fade_anim" data-delay=".3">
+                        <div class="g-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                        </div>
+                        <div class="g-rating-info">
+                            <div class="g-top-row">
+                                <span class="g-score">5.0</span>
+                                <div class="g-stars">
+                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                </div>
+                            </div>
+                            <span class="g-reviews-text">Based on 25+ Reviews</span>
+                        </div>
+                    </div>
+
+                    <div class="tp-hero-2-combined-box mb-40">
+                        <div class="tp-hero-2-customer d-flex align-items-center mb-20">
+                            <img class="mr-20" src="{% static 'assets/img/hero/avatar-2.webp' %}" alt="">
+                            <p class="fw-500 fs-16 tp-text-common-white lh-130-per mb-0 d-inline-block">We have <b>250+</b><br> 
+                                customers in world-wide.</p>
+                        </div>
+                        <p class="fw-400 fs-20 tp-text-common-white mb-20">Awe-inspiring, Responsive, and Easy To Use Websites built to Suit your Business objectives. Let's build a Digital experience your users will love.</p>
+                        <a href="{% url 'portfolio' %}" class="tp-left-right fw-500 fs-15 tp-text-common-white text-uppercase hover-text-white">
+                            <span class="mr10 td-text d-inline-block mr-5">See Our Work</span>
+                            <span class="tp-arrow-angle">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.41379 3.30208C5.97452 3.05821 10.6092 1.55558 14 0C12.4438 3.39014 10.9406 8.02425 10.6973 11.585L8.35765 6.59331L1.14783 13.8037C1.02165 13.9295 0.850656 14.0001 0.672431 14C0.539461 14 0.409486 13.9605 0.298934 13.8866C0.188382 13.8128 0.102217 13.7077 0.0513353 13.5849C0.000453949 13.462 -0.0128613 13.3269 0.013072 13.1965C0.0390053 13.066 0.103024 12.9462 0.197034 12.8522L7.40683 5.64241L2.41379 3.30208Z" fill="currentColor" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.41379 3.30208C5.97452 3.05821 10.6092 1.55558 14 0C12.4438 3.39014 10.9406 8.02425 10.6973 11.585L8.35765 6.59331L1.14783 13.8037C1.02165 13.9295 0.850656 14.0001 0.672431 14C0.539461 14 0.409486 13.9605 0.298934 13.8866C0.188382 13.8128 0.102217 13.7077 0.0513353 13.5849C0.000453949 13.462 -0.0128613 13.3269 0.013072 13.1965C0.0390053 13.066 0.103024 12.9462 0.197034 12.8522L7.40683 5.64241L2.41379 3.30208Z" fill="currentColor" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="tp-hero-2-bottom-shape d-none d-sm-inline-block">
+        <div class="p-relative">
+            <img src="{% static 'assets/img/hero/hero-2/bottom-shape.webp' %}" alt="">
+            <div class="tp-hero-2-bottom-scrool">
+                <a href="#service" class="tp-smooth">
+                    <svg width="22" height="30" viewBox="0 0 22 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0.5" y="0.5" width="21" height="29" rx="10.5" stroke="black" />
+                        <rect class="upslide-1" x="9" y="10" width="4" height="10" rx="2" fill="#030303" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    <div class="tp-about-area pt-150 pb-130 p-relative z-index-1">
+                        <img class="tp-about-ai-ring p-absolute" src="{% static 'assets/img/about/ai/ring.webp' %}" alt="">
+                        <div class="container-fluid container-1524">
+                           <div class="row">
+                                <div class="col-12">
+                                    <div class="tp-about-ai-text-wrap mb-80 text-center">
+                                        <h3 class="tp-about-ai-text tp-ff-jakarta fw-600 fs-72 fs-xl-60 fs-md-38 lh-120-per ls-m-4 tp-text-common-black-6">
+                                            Let’s Build a Digital System <br> That Works For You.
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-center">
+                                <div class="col-lg-5">
+                                    <div class="tp-about-ai-subtitle mb-30 text-lg-center tp_fade_anim" data-delay=".3">
+                                        <span class="tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-black-5">/ Our About /</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="tp-about-ai-content mb-30">
+                                        <h2 class="tp-about-ai-title fw-600 tp-ff-jakarta ls-m-4 mb-35 tp_fade_anim" data-delay=".3">
+    <span class="title-slide-gradient">VYNZORA</span>
+</h2>
+    <style>
+      
+   /* FIX CLIPPED TEXT */
+
+.tp-about-ai-title {
+    overflow: visible !important;
+    line-height: 1.15 !important;
+}
+
+.title-slide-gradient {
+    overflow: visible !important;
+    line-height: 1.15 !important;
+    padding-bottom: 6px !important;
+    display: inline-block !important;
+    padding-right: 8px; 
+}
+
+/* Parent containers sometimes clip animated text */
+.col-lg-7,
+.tp-about-ai-content,
+.tp-about-ai-subtitle {
+    overflow: visible !important;
+}
+
+/* DARK BLACK + DARK BLUE TEXT GRADIENT */
+.title-slide-gradient {
+    background: linear-gradient(90deg, #000000 0%, #001a66 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Mobile Optimization */
+@media (max-width: 576px) {
+    .tp-about-ai-title {
+        display: block !important;
+        text-align: center;
+        font-size: 50px;
+        line-height: 1.2;
+    }
+
+    .title-slide-gradient {
+        display: inline-block;
+        font-size: 50px;
+    }
+
+}
+
+    </style>
+                                        <div class="tp_fade_anim" data-delay=".5">
+                                            <p class="tp-about-ai-para tp-ff-dm mb-55 fw-400 fs-22 ls-m-2 lh-150-per tp-text-common-black-6">
+                                                Vynzora is a marketing firm based in Kerala that offers Web Design as its main service, with expertise in Digital Marketing, SEO, SMM, SEM, Video Production, and AI-driven search visibility (GEO) solutions for businesses in India & Worldwide. 
+                                            </p>
+                                        </div>
+                                        <div class="tp_fade_anim" data-delay=".7" data-fade-from="bottom" data-ease="bounce">
+                                            <a href="{% url 'about' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                                                <span class="d-flex align-items-center justify-content-center">
+                                                    <span class="btn-text">ABOUT US</span>
+                                                    <span class="btn-icon">
+                                                        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="btn-icon">
+                                                        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="tp-service-area tp-bg-common-black pt-90 pb-250">
+                    <div class="container-fluid p-0">
+                        
+                        <div class="tp-service-pp-title-box">
+                            <div class="row">
+                                <div class="col-lg-5 col-12">
+                                    <div class="tp-about-pp-title-wrap mb-40">
+                                        <span class="tp-section-pp-subtitle mb-15 tp-ff-heading fw-500 fs-18 tp-text-common-white d-inline-block">What We Offer</span>
+                                        <h2 class="tp-section-pp-title fw-500 fs-80 fs-xl-65 fs-md-40 fs-xs-30 text-uppercase tp-text-common-white lh-1 mb-0">
+                                            Services
+                                        </h2>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7 col-12">
+                                    <div class="tp-about-pp-title-wrap mb-20 text-lg-end text-start pt-lg-45">
+                                        <h2 class="tp-section-pp-title fw-400 fs-50 fs-lg-42 fs-xs-30 lh-120-per tp_text_invert">
+                                            Everything Your Brand <br>Needs to Win Online
+                                        </h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tp-service-pp-pin">
+                            {% for s in services %}
+                            <div class="tp-service-pp-item tp-service-pp-panel">
+                                <div class="row">
+                                    <div class="col-xxl-3 col-xl-2 col-lg-1 col-md-1 service-col-number">
+                                        <div class="tp-service-pp-number">
+                                            <span class="fw-500 fs-20 tp-text-common-white text-uppercase">
+                                                {{ forloop.counter|stringformat:"02d" }}.
+                                            </span>
+                                        </div>
+                                    </div>
+                
+                                    <div class="col-xxl-5 col-xl-6 col-lg-7 col-md-7 service-col-content">
+                                        <div class="tp-service-pp-content">
+                                            <h4 class="tp-section-title text-uppercase tp-text-common-white fs-80 fs-xl-65 fs-md-40 fw-500 mb-55">
+                                                <a class="tp_text_invert" href="{% url 'service_detail' s.slug %}">{{ s.name }}</a>
+                                            </h4>
+                                            <p class="fs-18 tp-text-grey-2 mb-55">
+                                                {{ s.description|striptags|truncatewords:25 }}
+                                            </p>
+                                            <div class="tp-service-pp-btn pb-90 d-flex align-items-center gap-3">
+                                                <a href="{% url 'service_detail' s.slug %}" class="tp-btn-lg tp-btn-white d-inline-block lh-0 tp-round-26 fs-15 tp-bg-common-black text-uppercase ls-0 tp-btn-switch-animation tp-text-common-white hover-text-white tp-ff-heading fw-500">
+                                                    <span class="d-flex align-items-center justify-content-center">
+                                                        <span class="btn-text">More Info</span>
+                                                        <span class="btn-icon">
+                                                            <svg width="25" height="10" viewBox="0 0 25 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.675 9.91054L24.72 5.63362C24.806 5.56483 24.8766 5.47086 24.9255 5.36023C24.9744 5.2496 25 5.12579 25 5C25 4.87421 24.9744 4.7504 24.9255 4.63977C24.8766 4.52914 24.806 4.43518 24.72 4.36638L18.675 0.0894619C18.5572 0.0111909 18.4215 -0.0168364 18.2892 0.00979851C18.157 0.0364334 18.0358 0.116215 17.9446 0.236567C17.8535 0.356918 17.7977 0.510993 17.7859 0.674501C17.7742 0.838009 17.8072 1.00165 17.8798 1.13963L19.633 4.26665L0.598757 4.26665C0.439957 4.26665 0.287661 4.34391 0.175371 4.48144C0.0630817 4.61897 0 4.8055 0 5C0 5.1945 0.0630817 5.38103 0.175371 5.51856C0.287661 5.65609 0.439957 5.73335 0.598757 5.73335L19.633 5.73335L17.8798 8.86038C17.8072 8.99835 17.7742 9.16199 17.7859 9.3255C17.7977 9.48901 17.8535 9.64308 17.9446 9.76343C18.0358 9.88378 18.157 9.96357 18.2892 9.9902C18.4215 10.0168 18.5572 9.98881 18.675 9.91054Z" fill="currentColor"/></svg>
+                                                        </span>
+                                                        <span class="btn-icon">
+                                                            <svg width="25" height="10" viewBox="0 0 25 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.675 9.91054L24.72 5.63362C24.806 5.56483 24.8766 5.47086 24.9255 5.36023C24.9744 5.2496 25 5.12579 25 5C25 4.87421 24.9744 4.7504 24.9255 4.63977C24.8766 4.52914 24.806 4.43518 24.72 4.36638L18.675 0.0894619C18.5572 0.0111909 18.4215 -0.0168364 18.2892 0.00979851C18.157 0.0364334 18.0358 0.116215 17.9446 0.236567C17.8535 0.356918 17.7977 0.510993 17.7859 0.674501C17.7742 0.838009 17.8072 1.00165 17.8798 1.13963L19.633 4.26665L0.598757 4.26665C0.439957 4.26665 0.287661 4.34391 0.175371 4.48144C0.0630817 4.61897 0 4.8055 0 5C0 5.1945 0.0630817 5.38103 0.175371 5.51856C0.287661 5.65609 0.439957 5.73335 0.598757 5.73335L19.633 5.73335L17.8798 8.86038C17.8072 8.99835 17.7742 9.16199 17.7859 9.3255C17.7977 9.48901 17.8535 9.64308 17.9446 9.76343C18.0358 9.88378 18.157 9.96357 18.2892 9.9902C18.4215 10.0168 18.5572 9.98881 18.675 9.91054Z" fill="currentColor"/></svg>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                
+                                                <a href="{% url 'contact' %}" class="tp-btn-lg tp-btn-white d-inline-block lh-0 tp-round-26 fs-15 tp-bg-common-black text-uppercase ls-0 tp-btn-switch-animation tp-text-common-white hover-text-white tp-ff-heading fw-500">
+                                                    <span class="d-flex align-items-center justify-content-center">
+                                                        <span class="btn-text">Contact Us</span>
+                                                        <span class="btn-icon">
+                                                            <svg width="25" height="10" viewBox="0 0 25 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.675 9.91054L24.72 5.63362C24.806 5.56483 24.8766 5.47086 24.9255 5.36023C24.9744 5.2496 25 5.12579 25 5C25 4.87421 24.9744 4.7504 24.9255 4.63977C24.8766 4.52914 24.806 4.43518 24.72 4.36638L18.675 0.0894619C18.5572 0.0111909 18.4215 -0.0168364 18.2892 0.00979851C18.157 0.0364334 18.0358 0.116215 17.9446 0.236567C17.8535 0.356918 17.7977 0.510993 17.7859 0.674501C17.7742 0.838009 17.8072 1.00165 17.8798 1.13963L19.633 4.26665L0.598757 4.26665C0.439957 4.26665 0.287661 4.34391 0.175371 4.48144C0.0630817 4.61897 0 4.8055 0 5C0 5.1945 0.0630817 5.38103 0.175371 5.51856C0.287661 5.65609 0.439957 5.73335 0.598757 5.73335L19.633 5.73335L17.8798 8.86038C17.8072 8.99835 17.7742 9.16199 17.7859 9.3255C17.7977 9.48901 17.8535 9.64308 17.9446 9.76343C18.0358 9.88378 18.157 9.96357 18.2892 9.9902C18.4215 10.0168 18.5572 9.98881 18.675 9.91054Z" fill="currentColor"/></svg>
+                                                        </span>
+                                                        <span class="btn-icon">
+                                                            <svg width="25" height="10" viewBox="0 0 25 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.675 9.91054L24.72 5.63362C24.806 5.56483 24.8766 5.47086 24.9255 5.36023C24.9744 5.2496 25 5.12579 25 5C25 4.87421 24.9744 4.7504 24.9255 4.63977C24.8766 4.52914 24.806 4.43518 24.72 4.36638L18.675 0.0894619C18.5572 0.0111909 18.4215 -0.0168364 18.2892 0.00979851C18.157 0.0364334 18.0358 0.116215 17.9446 0.236567C17.8535 0.356918 17.7977 0.510993 17.7859 0.674501C17.7742 0.838009 17.8072 1.00165 17.8798 1.13963L19.633 4.26665L0.598757 4.26665C0.439957 4.26665 0.287661 4.34391 0.175371 4.48144C0.0630817 4.61897 0 4.8055 0 5C0 5.1945 0.0630817 5.38103 0.175371 5.51856C0.287661 5.65609 0.439957 5.73335 0.598757 5.73335L19.633 5.73335L17.8798 8.86038C17.8072 8.99835 17.7742 9.16199 17.7859 9.3255C17.7977 9.48901 17.8535 9.64308 17.9446 9.76343C18.0358 9.88378 18.157 9.96357 18.2892 9.9902C18.4215 10.0168 18.5572 9.98881 18.675 9.91054Z" fill="currentColor"/></svg>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                
+                                    <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 service-col-media">
+                                        <div class="tp-service-pp-thumb text-end">
+                                            {% if s.image %}
+                                                <img class="tp_fade_anim service-pp-thumb-img" data-fade-from="right" data-delay=".2" src="{{ s.image.url }}" alt="{{ s.name }}">
+                                            {% else %}
+                                                <img class="tp_fade_anim service-pp-thumb-img" data-fade-from="right" data-delay=".2" src="{% static 'assets/img/service/pp/pp.jpg' %}" alt="Default Image">
+                                            {% endif %}
+                                            <div class="tp-service-pp-btn-mobile">
+                                                <a href="{% url 'service_detail' s.slug %}" class="tp-service-mobile-btn">More Info</a>
+                                                <a href="{% url 'contact' %}" class="tp-service-mobile-btn">Contact Us</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="tp-service-mobile-dots" aria-label="Service slide pagination"></div>
+                    </div>
+                </div>
+
+<div class="tp-banner-ai-thumb section-triger">
+    <div class="box h-100">
+        <img data-speed=".8" class="img-cover myimg" src="{% static 'assets/img/New/vynzora_glass.jpg' %}" alt="AI Solutions Tailored to Your Business - Automation that Saves Time & Boosts Growth">
+        <div class="uncover">
+            <div class="uncover_slice"></div>
+            <div class="uncover_slice"></div>
+            <div class="uncover_slice"></div>
+        </div>
+    </div>
+</div> 
+
+                  <br> <br> <br> <br>
+<div class="tp-portfolio-area ">
+    <div class="container-fluid container-1524">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="tp-portfolio-ai-subtitle">
+                    <span class="text-anim tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-black-5 mb-10 d-inline-block">/ Our Portfolio /</span>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="tp-portfolio-ai-title ml-80">
+                    <h2 class="text-anim tp-section-ai-title fs-72 fs-xl-65 fs-lg-52 fs-sm-45 fs-xs-40 ls-m-4 fw-600 tp-ff-jakarta mb-30 tp-text-common-black-6">
+                        Welcome to Vynzora Kerala's 
+Smart Branding & Growth Partner
+                    </h2>
+                    <div class="tp_fade_anim" data-delay=".4">
+                        <p class="tp-about-ai-para tp-ff-dm mb-55 fw-400 fs-22 ls-m-2 lh-150-per tp-text-common-black-6">
+                            Vynzora creates conversion-driven websites featuring mobile-first design, rapid loading speed, and structured analytics. They optimize content for AI understanding by utilizing simple entity language and schema markup, enhancing visibility for GEO. Additionally, Vynzora focuses on branding, UX design, and targeted media campaigns to drive growth and engagement.
+                        </p>
+                    </div>
+                    <div class="tp_fade_anim" data-delay=".6" data-fade-from="bottom" data-ease="bounce">
+                        <a href="{% url 'portfolio' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                            <span class="d-flex align-items-center justify-content-center">
+                                <span class="btn-text">See All Projects</span>
+                                <span class="btn-icon">
+                                    <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                                <span class="btn-icon">
+                                    <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tp-portfolio-area pt-140">
+        <div class="container-fluid container-1800">
+            <div class="row">
+                <div class="col-12">
+                    <div class="tp-portfolio-wd-wrap des-portfolio-wrap">
+                        {% for project in projects %}
+                        <div class="tp-portfolio-wd-item des-portfolio-panel p-relative not-hide-cursor mb-30" data-cursor="View<br>Demo">
+                            <a class="cursor-hide" href="{{ project.website_link }}" target="_blank">
+                                <div class="tp-portfolio-wd-thumb p-relative">
+                                    <img src="{{ project.project_image.url }}" alt="{{ project.project_name }}">
+                                </div>
+                                <div class="tp-portfolio-wd-category">
+                                    <span>Web App</span>
+                                    <span>Technology</span>
+                                </div>
+                                <div class="tp-portfolio-wd-category portfolio-meta">
+                                    <span>{{ project.created_date|date:"Y" }}</span>
+                                </div>
+                            </a>
+                            <div class="tp-portfolio-wd-content">
+                                <h2 class="tp-ff-teko tp-text-common-white fs-100 fs-lg-70 fs-md-50 fs-xs-40 lh-1 fw-500">
+                                    <a href="{{ project.website_link }}" target="_blank">{{ project.project_name }}</a>
+                                </h2>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-12">
+                            <p class="text-center tp-text-common-black-6">No projects available</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tp-portfolio-wd-thumb {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .tp-portfolio-wd-thumb img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+    }
+</style>
+
+                    <div class="tp-testimonial-area pt-155 tp-bg-common-white pb-120 p-relative z-index-1">
+    <img class="tp-testimonial-ai-shape p-absolute" src="{% static 'assets/img/pricing/shape.webp' %}" alt="">
+    <div class="container-fluid container-1524">
+        <div class="row align-items-end mb-35">
+            <div class="col-lg-7">
+                <div class="tp-testimonial-ai-title-wrap mb-40">
+                    <span class="tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-black-5 mb-10 d-inline-block tp_fade_anim" data-delay=".3">/ Our Testimonial /</span>
+                    <h2 class="tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-jakarta tp-text-common-black-6 tp_fade_anim" data-delay=".5">
+                        What People Say
+
+                    </h2>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="d-flex justify-content-lg-end tp_fade_anim" data-delay=".7" data-fade-from="bottom" data-ease="bounce">
+                    <div class="tp-testimonial-it-ratings-wrap d-flex align-items-center mb-50">
+                        <span class="mr-15">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="tp-testimonial-it-icon d-flex align-items-center">
+                                <span class="tp-ff-inter fw-600 fs-16 lh-1 ls-m-4 text-uppercase tp-text-common-black-1 mr-10">5/5 </span>
+                                <div class="tp-testimonial-it-star lh-1">
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                </div>
+                            </div>
+                            <span class="tp-ff-inter fw-500 fs-13 ls-m-1 tp-text-common-black-1 lh-1">Based on 25 reviews on Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 p-relative">
+                <div class="swiper tp-testimonial-ai-slide-active">
+                    <div class="swiper-wrapper slide-transtion">
+                        
+                        {% for rev in reviews %}
+                        <div class="swiper-slide tp-bg-common-white">
+                            <div class="row align-items-center">
+                                <div class="col-xxl-5 col-xl-4">
+                                    <div class="tp-testimonial-ai-avatar mb-30 text-center">
+                                        <img src="{{ rev.client_image.url }}" alt="{{ rev.client_name }}"
+                                            style="width:220px; height:220px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 15px auto;">
+
+                                        <h3 class="tp-ff-jakarta fw-600 fs-28 ls-m-3 tp-text-common-black-5 mb-10" 
+                                            style="margin: 0; text-align: center;">
+                                            {{ rev.client_name }}
+                                        </h3>
+
+                                        <span class="tp-testimonial-ai-profeson d-inline-block tp-round-36 tp-bg-common-black-5 tp-ff-dm fw-500 fs-18 ls-m-2 tp-text-grey-5" 
+                                            style="display:inline-block; margin-top:5px; text-align:center;">
+                                            {{ rev.designation }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-7 col-xl-8">
+                                    <div class="tp-testimonial-ai-content ml-35 mr-60">
+                                        <div class="d-sm-flex">
+                                            <span class="mr-30">
+                                                <svg width="60" height="48" viewBox="0 0 60 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M12.3589 19.1764C13.0909 14.575 18.8427 9.65983 23.3395 9.55525C23.6532 9.55525 23.967 9.45068 24.1761 9.24152C24.3853 9.13694 24.5944 9.03237 24.699 8.71863C26.2677 5.79047 25.431 3.48977 22.8166 1.60738C19.7839 -0.588741 14.9733 1.60738 12.568 3.59435C6.50256 8.61406 0.332502 17.2938 0.646233 25.5556C-0.399539 31.0983 -0.190385 37.0591 1.37827 41.9742C2.42405 45.1115 5.45679 46.6802 8.5941 46.8893C11.7314 47.0987 18.2152 48.0397 21.0388 46.1575C23.8624 44.2749 24.0715 40.6147 24.3853 37.4776C24.699 34.0265 25.6402 27.5425 22.712 24.8235C19.7839 22.2091 11.4177 25.0327 12.3589 19.1764ZM46.8694 19.1764C47.6014 14.575 53.353 9.65983 57.85 9.55525C58.1637 9.55525 58.4774 9.45068 58.6866 9.24152C58.8959 9.13694 59.1049 9.03237 59.2097 8.71863C60.7783 5.79047 59.9417 3.48977 57.3273 1.60738C54.2945 -0.588741 49.484 1.60738 47.0785 3.59435C41.0131 8.61406 34.843 17.294 35.1567 25.5556C34.111 31.0983 34.3201 37.0591 35.8886 41.9742C36.9344 45.1115 39.9671 46.6802 43.1046 46.8893C46.2419 47.0987 52.7257 48.0397 55.5493 46.1575C58.3727 44.2749 58.582 40.6147 58.8958 37.4776C59.2095 34.0265 60.1507 27.5425 57.2225 24.8235C54.2944 22.2091 45.8236 25.0327 46.8694 19.1764Z" fill="#111112"/>
+                                                </svg>
+                                            </span>
+
+                                            <div class="position-relative w-100">
+                                                <p class="pt-10 tp-ff-dm fw-400 fs-32 fs-sm-25 fs-xs-20 ls-m-4 lh-150-per tp-text-border-2 mb-0">
+                                                    {{ rev.review|safe }}
+                                                </p>
+                                                
+                                                <span class="position-absolute" style="bottom: 0; right: 0;  transform: translateY(30%);">
+                                                    <svg width="60" height="47" viewBox="0 0 60 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M47.6411 27.9464C46.9091 32.5172 41.1573 37.3997 36.6605 37.5036C36.3468 37.5036 36.033 37.6075 35.8239 37.8153C35.6147 37.9191 35.4056 38.023 35.301 38.3347C33.7323 41.2434 34.569 43.5288 37.1834 45.3987C40.2161 47.5802 45.0267 45.3987 47.432 43.4249C53.4974 38.4386 59.6675 29.8165 59.3538 21.6096C60.3995 16.1036 60.1904 10.1825 58.6217 5.3C57.576 2.18351 54.5432 0.625275 51.4059 0.417507C48.2686 0.209576 41.7848 -0.725197 38.9612 1.14452C36.1376 3.01458 35.9285 6.65047 35.6147 9.76678C35.301 13.1949 34.3598 19.6358 37.288 22.3367C40.2161 24.9338 48.5823 22.129 47.6411 27.9464ZM13.1306 27.9464C12.3986 32.5172 6.64701 37.3997 2.15002 37.5036C1.83628 37.5036 1.52255 37.6075 1.3134 37.8153C1.10408 37.9191 0.895092 38.023 0.79034 38.3347C-0.778316 41.2434 0.0583 43.5288 2.67273 45.3987C5.70547 47.5802 10.516 45.3987 12.9215 43.4249C18.9869 38.4386 25.157 29.8163 24.8433 21.6096C25.889 16.1036 25.6799 10.1825 24.1114 5.3C23.0656 2.18351 20.0329 0.625275 16.8954 0.417507C13.7581 0.209576 7.2743 -0.725197 4.45071 1.14452C1.6273 3.01458 1.41798 6.65047 1.10424 9.76678C0.790512 13.1949 -0.150684 19.6358 2.77748 22.3367C5.70564 24.9338 14.1764 22.129 13.1306 27.9464Z" fill="#111112"/>
+                                                    </svg>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                    </div>
+
+                    <div class="tp-testimonial-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="tp-counter-area pb-140">
+               <div class="container">
+                  <div class="row">
+                     <div class="col-lg-12">
+                        <div class="tp-counter-wrap">
+                           <div class="tp-counter-wrap-box tp-counter-pp-wrap-box bounce_animation">
+                              <div class="tp-counter-item bounce__anim">
+                                 <h3 class="fw-500 fs-70 fs-md-50 text-uppercase"><span data-purecounter-duration="1" data-purecounter-end="2" class="purecounter">0</span>K</h3>
+                                 <span class="fw-500 fs-18 fs-md-15 lh-22 tp-text-grey-1 d-inline-block mb-30">Project Completed</span>
+                                 <span>
+                                    <svg width="64" height="53" viewBox="0 0 64 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                       <path d="M10.2457 14.504V24.1263C9.07649 23.7795 7.83874 23.7329 6.64673 23.9907C5.45471 24.2485 4.34687 24.8025 3.42546 25.6015C2.50405 26.4005 1.79878 27.4187 1.37477 28.5622C0.950748 29.7057 0.821647 30.9376 0.999382 32.1441C1.25879 33.791 2.07185 35.3002 3.30441 36.4228C4.53698 37.5454 6.11541 38.2142 7.77927 38.319C8.61198 38.3672 9.44669 38.2693 10.2457 38.03V47.6524C10.2474 49.0256 10.7936 50.342 11.7646 51.313C12.7355 52.284 14.052 52.8302 15.4252 52.8318H25.5282C25.8063 52.8321 26.0803 52.765 26.3267 52.6362C26.5732 52.5074 26.7847 52.3207 26.9432 52.0922C27.1033 51.86 27.2048 51.5925 27.2391 51.3125C27.2734 51.0326 27.2394 50.7485 27.14 50.4845C26.9261 49.9099 26.8176 49.3014 26.8199 48.6883C26.8202 47.9453 26.9802 47.2111 27.2893 46.5355C27.5983 45.8599 28.0491 45.2587 28.611 44.7726C29.1736 44.2791 29.8376 43.9152 30.5563 43.7065C31.2749 43.4978 32.0307 43.4494 32.7701 43.5648C33.9446 43.7499 35.0208 44.3303 35.8209 45.2098C36.621 46.0894 37.0971 47.2156 37.1705 48.4024C37.2108 49.107 37.105 49.8123 36.8597 50.4741C36.76 50.7401 36.7261 51.0263 36.7609 51.3082C36.7957 51.5902 36.8982 51.8595 37.0597 52.0932C37.2183 52.3216 37.4298 52.508 37.6763 52.6367C37.9227 52.7653 38.1967 52.8323 38.4747 52.8318H48.5736C49.9467 52.8302 51.2632 52.284 52.2342 51.313C53.2051 50.342 53.7514 49.0256 53.753 47.6524V38.03C54.7492 38.3256 55.7973 38.404 56.8264 38.2598C57.8556 38.1156 58.8418 37.7522 59.7184 37.1941C60.595 36.636 61.3416 35.8963 61.9078 35.0249C62.474 34.1536 62.8466 33.1708 63.0004 32.1431C63.1777 30.9365 63.0483 29.7048 62.624 28.5615C62.1998 27.4182 61.4944 26.4001 60.5729 25.6013C59.6515 24.8025 58.5437 24.2486 57.3518 23.9909C56.1598 23.7331 54.9222 23.7797 53.753 24.1263V14.504C53.7514 13.1308 53.2051 11.8144 52.2342 10.8434C51.2632 9.8724 49.9467 9.32618 48.5736 9.32454H38.9512C39.2979 8.15536 39.3445 6.9177 39.0867 5.72577C38.8289 4.53384 38.2751 3.42604 37.4762 2.5046C36.6774 1.58316 35.6594 0.877767 34.5161 0.453522C33.3727 0.0292765 32.141 -0.100155 30.9345 0.0771699C29.2873 0.336581 27.7779 1.14975 26.6551 2.38251C25.5323 3.61527 24.8633 5.19396 24.7585 6.85809C24.7126 7.6908 24.8108 8.52519 25.0486 9.32454H15.4252C14.052 9.32618 12.7355 9.8724 11.7646 10.8434C10.7936 11.8144 10.2474 13.1308 10.2457 14.504ZM25.5251 11.3963C25.8023 11.3964 26.0755 11.3295 26.3214 11.2012C26.5672 11.073 26.7784 10.8872 26.937 10.6598C27.0984 10.4261 27.2009 10.1567 27.2357 9.8748C27.2705 9.59287 27.2366 9.3067 27.1369 9.04071C26.8923 8.37874 26.7865 7.67353 26.8261 6.96893C26.9004 5.78238 27.3769 4.6566 28.1771 3.77733C28.9773 2.89806 30.0533 2.31783 31.2276 2.13237C32.1183 1.99798 33.0286 2.09817 33.8687 2.42306C34.7087 2.74796 35.4496 3.28632 36.0181 3.985C36.5865 4.68368 36.9629 5.51853 37.1102 6.40714C37.2574 7.29576 37.1704 8.20741 36.8577 9.0521C36.7584 9.31631 36.7245 9.60063 36.7589 9.88078C36.7934 10.1609 36.8952 10.4286 37.0555 10.6608C37.2145 10.8886 37.4262 11.0744 37.6726 11.2025C37.919 11.3306 38.1928 11.3971 38.4705 11.3963H48.5736C49.3978 11.3963 50.1882 11.7237 50.771 12.3065C51.3538 12.8893 51.6812 13.6798 51.6812 14.504V24.607C51.681 24.8848 51.748 25.1586 51.8766 25.4048C52.0053 25.6511 52.1916 25.8625 52.4198 26.021C52.652 26.1815 52.9197 26.2834 53.1998 26.3178C53.48 26.3523 53.7644 26.3183 54.0285 26.2188C54.6031 26.0049 55.2116 25.8965 55.8248 25.8987C57.1725 25.9005 58.4664 26.4276 59.4319 27.3679C60.3973 28.3083 60.9581 29.588 60.9953 30.9352C61.0326 32.2824 60.5432 33.591 59.6312 34.5833C58.7191 35.5755 57.4562 36.1731 56.1107 36.2493C55.406 36.29 54.7006 36.1842 54.0389 35.9386C53.7728 35.8395 53.4867 35.806 53.2049 35.8408C52.9231 35.8756 52.6538 35.9777 52.4198 36.1385C52.1915 36.2971 52.005 36.5087 51.8764 36.7551C51.7477 37.0016 51.6808 37.2755 51.6812 37.5535V47.6524C51.6812 48.4766 51.3538 49.267 50.771 49.8498C50.1882 50.4326 49.3978 50.76 48.5736 50.76H38.9512C39.1888 49.9607 39.2865 49.1263 39.2402 48.2936C39.1661 46.9396 38.7139 45.6336 37.9349 44.5237C37.1558 43.4138 36.0812 42.5447 34.833 42.0148C33.5848 41.485 32.2131 41.3158 30.8735 41.5265C29.534 41.7371 28.2804 42.3191 27.255 43.2064C26.2004 44.1204 25.4313 45.3188 25.0398 46.6584C24.6484 47.998 24.651 49.422 25.0475 50.76H15.4252C14.601 50.76 13.8105 50.4326 13.2277 49.8498C12.6449 49.267 12.3175 48.4766 12.3175 47.6524V37.5535C12.3178 37.2761 12.251 37.0026 12.1228 36.7566C11.9945 36.5105 11.8086 36.2992 11.581 36.1406C11.3471 35.979 11.0776 35.8764 10.7955 35.8415C10.5133 35.8067 10.227 35.8407 9.96085 35.9406C9.29884 36.1851 8.59366 36.2908 7.88907 36.2514C6.70255 36.1776 5.57669 35.7013 4.69737 34.9013C3.81804 34.1012 3.23782 33.0252 3.05251 31.851C2.91812 30.9603 3.01831 30.05 3.3432 29.2099C3.6681 28.3698 4.20646 27.629 4.90514 27.0605C5.60382 26.4921 6.43867 26.1156 7.32729 25.9684C8.2159 25.8211 9.12755 25.9082 9.97224 26.2209C10.2366 26.3202 10.5211 26.3541 10.8014 26.3196C11.0817 26.2852 11.3495 26.1834 11.582 26.0231C11.8099 25.864 11.9959 25.6521 12.1239 25.4055C12.252 25.1589 12.3184 24.8849 12.3175 24.607V14.504C12.3175 13.6798 12.6449 12.8893 13.2277 12.3065C13.8105 11.7237 14.601 11.3963 15.4252 11.3963H25.5251Z" fill="#030303" />
+                                       <path d="M27.1239 34.918C27.3181 35.1123 27.5815 35.2214 27.8562 35.2215H27.9184C28.0644 35.2127 28.207 35.1731 28.3366 35.1053C28.4662 35.0374 28.58 34.9429 28.6704 34.8279L40.0652 20.3254C40.152 20.2188 40.2167 20.0959 40.2555 19.964C40.2943 19.8321 40.3064 19.6938 40.2913 19.5572C40.2761 19.4205 40.2338 19.2883 40.167 19.1681C40.1002 19.0479 40.0101 18.9423 39.902 18.8573C39.7939 18.7723 39.67 18.7097 39.5374 18.6731C39.4049 18.6365 39.2664 18.6267 39.13 18.6441C38.9937 18.6616 38.8621 18.7061 38.7431 18.7749C38.6241 18.8437 38.52 18.9356 38.4368 19.0451L27.763 32.6318L25.484 30.3528C25.2887 30.1641 25.027 30.0597 24.7554 30.0621C24.4838 30.0644 24.224 30.1734 24.0319 30.3654C23.8399 30.5575 23.7309 30.8173 23.7286 31.0889C23.7262 31.3605 23.8306 31.6222 24.0193 31.8176L27.1239 34.918Z" fill="#030303" />
+                                    </svg>
+                                 </span>
+                              </div>
+                              <div class="tp-counter-item bounce__anim">
+                                 <h3 class="fw-500 fs-70 fs-md-50 text-uppercase"><span data-purecounter-duration="1" data-purecounter-end="16" class="purecounter">0</span></h3>
+                                 <span class="fw-500 fs-18 fs-md-15 lh-22 tp-text-grey-1 d-inline-block mb-30">My Achievement</span>
+                                 <span>
+                                    <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                       <path d="M57.774 21.671C59.8867 19.6112 58.7212 16.0174 55.8027 15.5899L44.3586 13.9058C44.1361 13.8729 43.9248 13.7866 43.7429 13.6544C43.561 13.5221 43.4138 13.3477 43.3139 13.1462L38.1978 2.77565C36.8898 0.125085 33.1094 0.126042 31.8018 2.77565L26.6835 13.1462C26.5842 13.3476 26.4376 13.5219 26.2562 13.6542C26.0748 13.7865 25.864 13.8728 25.6419 13.9058L14.1968 15.5899C11.2776 16.0174 10.1132 19.6115 12.2255 21.671L20.5067 29.7468C20.6681 29.9038 20.7889 30.0977 20.8586 30.3118C20.9283 30.5259 20.9448 30.7538 20.9067 30.9757L18.9513 42.3303C18.4467 45.2476 21.5147 47.4611 24.1196 46.0954L31.1 42.4412C30.8764 47.5273 30.1702 52.4122 26.9685 56.6957H25.559C23.1557 56.6957 21.2013 58.6501 21.2013 61.0534V67.0333H18.1971C17.595 67.0333 17.1077 67.5206 17.1077 68.1227C17.1077 68.7248 17.595 69.2121 18.1971 69.2121H51.8025C52.4046 69.2121 52.8919 68.7248 52.8919 68.1227C52.8919 67.5206 52.4046 67.0333 51.8025 67.0333H48.7981V61.0534C48.7981 58.6501 46.8439 56.6957 44.4405 56.6957H43.0309C39.8293 52.4122 39.1231 47.5273 38.8994 42.4412L45.8799 46.0954C48.4941 47.4681 51.5515 45.2398 51.0481 42.3303L49.0937 30.9757C49.0554 30.7538 49.0718 30.526 49.1413 30.3119C49.2108 30.0978 49.3314 29.9039 49.4927 29.7468L57.774 21.671ZM46.6194 61.0534V67.0333H23.3802V61.0534C23.3802 59.8523 24.3579 58.8746 25.559 58.8746H44.4405C45.6417 58.8745 46.6194 59.8522 46.6194 61.0534ZM40.3745 56.6957H29.6251C32.653 51.9169 33.1559 46.6754 33.325 41.2765L34.3561 40.7367C34.5548 40.6329 34.7756 40.5787 34.9998 40.5787C35.224 40.5787 35.4448 40.6329 35.6435 40.7367L36.6746 41.2765C36.8437 46.6754 37.3466 51.9169 40.3745 56.6957ZM46.9471 31.3459L48.9015 42.7005C49.0961 43.8319 47.9196 44.6992 46.8908 44.1655L36.6531 38.8068C36.1429 38.5394 35.5754 38.3998 34.9994 38.3998C34.4233 38.3998 33.8559 38.5394 33.3456 38.8068L23.1091 44.1655C22.0826 44.7003 20.9037 43.8324 21.0984 42.7005L23.0537 31.3459C23.1519 30.7757 23.1099 30.1902 22.9312 29.6399C22.7525 29.0896 22.4426 28.5911 22.0282 28.1873L13.7469 20.1115C12.9229 19.3078 13.3754 17.9133 14.5139 17.7454L25.9601 16.0613C26.531 15.9771 27.073 15.7555 27.5394 15.4157C28.0058 15.0758 28.3827 14.6278 28.6379 14.1102L33.7551 3.73966C34.2659 2.70675 35.7333 2.70579 36.2446 3.73966L41.3608 14.1113C41.6168 14.6286 41.9942 15.0762 42.4609 15.4158C42.9276 15.7554 43.4696 15.9769 44.0406 16.0613L55.4857 17.7454C56.6247 17.9133 57.0765 19.3081 56.2527 20.1115L47.9715 28.1873C47.5574 28.5912 47.2477 29.0898 47.0693 29.6401C46.8908 30.1904 46.8489 30.7758 46.9471 31.3459Z" fill="#030303" />
+                                       <path d="M39.3007 61.8651H30.6983C30.0962 61.8651 29.609 62.3524 29.609 62.9545C29.609 63.5566 30.0962 64.0439 30.6983 64.0439H39.3008C39.9029 64.0439 40.3902 63.5566 40.3902 62.9545C40.3902 62.3524 39.9029 61.8651 39.3007 61.8651ZM61.5111 12.8974L60.2813 14.5016C59.9153 14.9793 60.0067 15.6624 60.4844 16.0282C60.9602 16.3934 61.6464 16.304 62.011 15.8251L63.2408 14.2208C63.6068 13.7431 63.5154 13.0601 63.0377 12.6942C62.5623 12.3292 61.875 12.4197 61.5111 12.8974ZM61.9484 19.005C61.9483 19.1481 61.9765 19.2898 62.0312 19.422C62.0859 19.5542 62.1662 19.6743 62.2673 19.7755C62.3685 19.8766 62.4886 19.9569 62.6208 20.0116C62.753 20.0663 62.8947 20.0945 63.0378 20.0944H65.0581C65.6602 20.0944 66.1475 19.6071 66.1475 19.005C66.1475 18.4029 65.6602 17.9156 65.0581 17.9156H63.0378C62.8947 17.9156 62.753 17.9437 62.6208 17.9984C62.4886 18.0531 62.3685 18.1334 62.2673 18.2345C62.1662 18.3357 62.0859 18.4558 62.0312 18.588C61.9765 18.7202 61.9483 18.8619 61.9484 19.005ZM60.2813 23.5073L61.5111 25.1116C61.8755 25.5902 62.5616 25.6802 63.0377 25.3147C63.5154 24.9487 63.6068 24.2657 63.2408 23.7881L62.011 22.1839C61.6472 21.7062 60.961 21.6158 60.4844 21.9807C60.0069 22.3467 59.9153 23.0296 60.2813 23.5073ZM9.71775 14.5016L8.48797 12.8974C8.12416 12.4197 7.43893 12.3293 6.96137 12.6942C6.48367 13.0602 6.39221 13.7431 6.7582 14.2208L7.98799 15.8251C8.35248 16.3037 9.03854 16.3937 9.51459 16.0282C9.99215 15.6624 10.0838 14.9793 9.71775 14.5016ZM3.85156 19.005C3.85149 19.1481 3.87962 19.2898 3.93434 19.422C3.98906 19.5542 4.0693 19.6743 4.17047 19.7755C4.27165 19.8766 4.39177 19.9569 4.52397 20.0116C4.65617 20.0663 4.79786 20.0945 4.94094 20.0944H6.96123C7.56334 20.0944 8.05061 19.6071 8.05061 19.005C8.05061 18.4029 7.56334 17.9156 6.96123 17.9156H4.94094C4.79786 17.9156 4.65617 17.9437 4.52397 17.9984C4.39177 18.0531 4.27165 18.1334 4.17047 18.2345C4.0693 18.3357 3.98906 18.4558 3.93434 18.588C3.87962 18.7202 3.85149 18.8619 3.85156 19.005ZM7.98785 22.1839L6.75807 23.7881C6.39207 24.2658 6.48354 24.9489 6.96123 25.3147C7.43701 25.6799 8.1232 25.5905 8.48783 25.1116L9.71762 23.5073C10.0836 23.0296 9.99215 22.3466 9.51445 21.9807C9.04004 21.6158 8.35275 21.7062 7.98785 22.1839Z" fill="#030303" />
+                                     </svg>
+                                 </span>
+                              </div>
+                              <div class="tp-counter-item bounce__anim">
+                                 <h3 class="fw-500 fs-70 fs-md-50 text-uppercase"><span data-purecounter-duration="1" data-purecounter-end="12" class="purecounter">0</span>+</h3>
+                                 <span class="fw-500 fs-18 fs-md-15 lh-22 tp-text-grey-1 d-inline-block mb-30">Year of Experience</span>
+                                 <span>
+                                    <svg width="66" height="54" viewBox="0 0 66 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                       <path d="M48.2631 15.4925C48.7036 15.0702 49.0161 14.5323 49.1647 13.9405C49.3132 13.3487 49.2919 12.7269 49.1031 12.1467C48.9178 11.562 48.5713 11.0415 48.1035 10.6449C47.6357 10.2483 47.0655 9.99166 46.4584 9.90449L39.7625 8.93324C39.5867 8.90888 39.4196 8.84193 39.2757 8.73823C39.1318 8.63453 39.0154 8.49721 38.9367 8.33824L35.9398 2.2559C35.3853 1.13043 34.2587 0.432617 33.0009 0.432617C31.7431 0.432617 30.6165 1.13152 30.062 2.25699L27.0651 8.33934C26.9873 8.49688 26.8724 8.63315 26.7303 8.73642C26.5882 8.83969 26.423 8.90686 26.2492 8.93215L19.5412 9.90559C18.9345 9.99267 18.3647 10.2492 17.8972 10.6456C17.4298 11.0421 17.0837 11.5623 16.8987 12.1467C16.71 12.7261 16.6883 13.3469 16.8361 13.938C16.9839 14.5292 17.2952 15.0667 17.7343 15.4892L22.5786 20.2131C22.8389 20.4679 22.9592 20.8311 22.9001 21.1821L22.3532 24.365C22.3041 24.6508 22.3705 24.9445 22.5379 25.1814C22.7052 25.4184 22.9599 25.5791 23.2457 25.6282C23.5316 25.6774 23.8253 25.611 24.0622 25.4436C24.2991 25.2762 24.4599 25.0216 24.509 24.7357L25.0559 21.5496C25.1437 21.0254 25.1032 20.4877 24.9379 19.9826C24.7726 19.4774 24.4873 19.0199 24.1065 18.649L19.2579 13.9196C19.1106 13.7817 19.0062 13.6043 18.9571 13.4086C18.9081 13.2129 18.9164 13.0071 18.9812 12.8161C19.0407 12.621 19.1549 12.4471 19.3102 12.3149C19.4654 12.1828 19.6553 12.0978 19.8573 12.0701L26.5718 11.0956C27.0949 11.0165 27.5912 10.8125 28.0187 10.5008C28.4461 10.1892 28.7921 9.77899 29.0273 9.30512L32.0242 3.22387C32.3971 2.46809 33.6046 2.46809 33.9776 3.22387L36.9734 9.30402C37.2095 9.77931 37.557 10.1905 37.9862 10.5026C38.4155 10.8148 38.9138 11.0185 39.4387 11.0967L46.1412 12.069C46.3438 12.0967 46.5342 12.1818 46.69 12.3141C46.8458 12.4465 46.9605 12.6206 47.0206 12.8161C47.0855 13.0079 47.0937 13.2145 47.044 13.4108C46.9943 13.6072 46.8889 13.785 46.7406 13.9229L41.8942 18.649C41.5135 19.0203 41.2284 19.4783 41.0634 19.9839C40.8985 20.4894 40.8585 21.0275 40.947 21.5518L41.4939 24.7346C41.514 24.8799 41.5632 25.0195 41.6384 25.1454C41.7137 25.2712 41.8134 25.3806 41.9318 25.4671C42.0502 25.5536 42.1847 25.6155 42.3275 25.649C42.4702 25.6824 42.6182 25.6869 42.7627 25.662C42.9072 25.6371 43.0452 25.5835 43.1685 25.5042C43.2919 25.425 43.398 25.3217 43.4806 25.2006C43.5633 25.0795 43.6207 24.943 43.6496 24.7993C43.6784 24.6555 43.6781 24.5075 43.6486 24.3639L43.1017 21.1843C43.0727 21.0087 43.0866 20.8286 43.1422 20.6595C43.1978 20.4904 43.2935 20.3373 43.4211 20.2131L48.262 15.4914L48.2631 15.4925Z" fill="#030303" />
+                                       <path d="M65.693 20.631C65.5556 20.2023 65.3002 19.821 64.9561 19.5308C64.6119 19.2407 64.193 19.0533 63.7473 18.9903L59.6993 18.4019C59.6638 18.3969 59.63 18.3832 59.601 18.362C59.572 18.3408 59.5487 18.3128 59.5331 18.2805L57.7229 14.6132C57.5254 14.2089 57.218 13.8686 56.8359 13.631C56.4539 13.3934 56.0126 13.2683 55.5627 13.27C54.6385 13.27 53.8106 13.7852 53.4026 14.6132L51.5924 18.2805C51.5768 18.3128 51.5535 18.3408 51.5245 18.362C51.4955 18.3832 51.4617 18.3969 51.4262 18.4019L47.3782 18.9903C46.9326 19.0533 46.5137 19.2406 46.1698 19.5308C45.8258 19.821 45.5706 20.2023 45.4335 20.631C45.293 21.0581 45.2756 21.5162 45.3833 21.9528C45.4911 22.3894 45.7196 22.7868 46.0427 23.0996L48.9718 25.9543C48.9978 25.9793 49.0172 26.0104 49.0283 26.0447C49.0393 26.0791 49.0417 26.1156 49.0352 26.1511L48.344 30.1827C48.2661 30.6257 48.3147 31.0818 48.4842 31.4985C48.6536 31.9152 48.9371 32.2757 49.3021 32.5386C49.665 32.8047 50.0956 32.9631 50.5444 32.9956C50.9933 33.0281 51.4422 32.9334 51.8396 32.7224L55.4588 30.8193C55.4907 30.8026 55.5262 30.7939 55.5622 30.7939C55.5982 30.7939 55.6337 30.8026 55.6656 30.8193L59.2859 32.7224C59.6837 32.932 60.1324 33.026 60.5809 32.9935C61.0294 32.961 61.4599 32.8034 61.8234 32.5386C62.1882 32.2755 62.4715 31.915 62.6409 31.4983C62.8104 31.0817 62.8591 30.6257 62.7815 30.1827L62.0902 26.1511C62.0842 26.1155 62.0869 26.079 62.0981 26.0447C62.1094 26.0104 62.1288 25.9794 62.1548 25.9543L65.0827 23.0996C65.4063 22.7869 65.6351 22.3893 65.743 21.9525C65.851 21.5157 65.8337 21.0584 65.693 20.631ZM63.5559 21.5344L60.6279 24.3891C60.3478 24.6616 60.1383 24.9982 60.0175 25.3698C59.8967 25.7414 59.8682 26.1368 59.9345 26.5219L60.6257 30.5535C60.6347 30.5943 60.631 30.6369 60.6152 30.6756C60.5994 30.7143 60.5721 30.7472 60.5371 30.77C60.5044 30.7962 60.4646 30.8119 60.4228 30.815C60.381 30.8181 60.3393 30.8085 60.3031 30.7875L56.6827 28.8844C56.337 28.7032 55.9525 28.6086 55.5622 28.6086C55.1719 28.6086 54.7874 28.7032 54.4416 28.8844L50.8213 30.7875C50.7853 30.8085 50.7439 30.8181 50.7023 30.8152C50.6608 30.8122 50.6211 30.7969 50.5884 30.7711C50.5534 30.748 50.5262 30.7149 50.5103 30.676C50.4945 30.6372 50.4908 30.5945 50.4998 30.5535L51.191 26.5219C51.257 26.1371 51.2284 25.742 51.1078 25.3707C50.9872 24.9993 50.7782 24.6628 50.4987 24.3902L47.5696 21.5344C47.504 21.471 47.4854 21.3944 47.5138 21.3069C47.5423 21.2194 47.6024 21.1691 47.6932 21.156L51.7401 20.5675C52.1269 20.5115 52.4942 20.3621 52.8104 20.1323C53.1265 19.9025 53.382 19.5991 53.5546 19.2485L55.3648 15.5811C55.3831 15.544 55.4115 15.5127 55.4467 15.4909C55.4818 15.469 55.5224 15.4574 55.5638 15.4574C55.6052 15.4574 55.6458 15.469 55.681 15.4909C55.7162 15.5127 55.7446 15.544 55.7629 15.5811L57.572 19.2474C57.7448 19.5979 58.0002 19.9012 58.3164 20.131C58.6325 20.3608 58.9997 20.5102 59.3865 20.5664L63.4334 21.1549C63.5241 21.168 63.5843 21.2194 63.6127 21.3058C63.6412 21.3922 63.6226 21.4699 63.5559 21.5344ZM14.406 18.2816L12.5959 14.6143C12.3983 14.2101 12.0908 13.8698 11.7088 13.6323C11.3268 13.3947 10.8856 13.2696 10.4357 13.2711C9.51258 13.2711 8.68352 13.7852 8.27555 14.6143L6.46539 18.2816C6.44977 18.3139 6.42644 18.3419 6.39744 18.3631C6.36845 18.3843 6.33469 18.398 6.29914 18.403L2.25118 18.9914C1.80556 19.0544 1.38672 19.2417 1.04274 19.5319C0.698758 19.8221 0.443577 20.2034 0.306488 20.6321C0.165833 21.0593 0.148486 21.5175 0.256439 21.9542C0.364391 22.3908 0.593268 22.7882 0.916801 23.1007L3.84586 25.9564C3.87153 25.9815 3.89072 26.0124 3.90177 26.0465C3.91282 26.0806 3.91541 26.1169 3.9093 26.1522L3.21805 30.1838C3.14019 30.6268 3.18877 31.0829 3.35824 31.4996C3.5277 31.9163 3.81119 32.2768 4.17618 32.5397C4.53907 32.8058 4.96965 32.9642 5.41849 32.9967C5.86732 33.0292 6.31623 32.9345 6.71368 32.7235L10.3329 30.8203C10.3648 30.8037 10.4003 30.795 10.4363 30.795C10.4722 30.795 10.5077 30.8037 10.5396 30.8203L14.1599 32.7235C14.5578 32.9331 15.0064 33.0271 15.455 32.9946C15.9035 32.9621 16.3339 32.8045 16.6974 32.5397C17.0624 32.2768 17.3459 31.9163 17.5154 31.4996C17.6848 31.0829 17.7334 30.6268 17.6556 30.1838L16.9643 26.1522C16.9579 26.1167 16.9604 26.0802 16.9714 26.0459C16.9825 26.0115 17.0018 25.9804 17.0277 25.9553L19.9557 23.1007C20.6174 22.4553 20.8504 21.5093 20.566 20.631C20.4286 20.2023 20.1732 19.821 19.8291 19.5308C19.4849 19.2407 19.066 19.0533 18.6202 18.9903L14.5723 18.4019C14.5367 18.3969 14.503 18.3832 14.474 18.362C14.445 18.3408 14.4216 18.3139 14.406 18.2816ZM18.4846 21.3069C18.4993 21.346 18.5018 21.3887 18.4918 21.4293C18.4819 21.4699 18.4599 21.5065 18.4288 21.5344L15.4998 24.3891C15.2203 24.6617 15.0113 24.9982 14.8906 25.3696C14.77 25.7409 14.7415 26.136 14.8074 26.5208L15.4987 30.5524C15.5076 30.5934 15.5039 30.6361 15.4881 30.6749C15.4723 30.7138 15.4451 30.7469 15.4101 30.77C15.3774 30.7958 15.3377 30.8111 15.2961 30.8141C15.2546 30.817 15.2131 30.8074 15.1771 30.7864L11.5568 28.8833C11.211 28.7018 10.8263 28.6069 10.4357 28.6069C10.0451 28.6069 9.66042 28.7018 9.31461 28.8833L5.6943 30.7864C5.65811 30.8076 5.61635 30.8173 5.57455 30.8141C5.53274 30.811 5.49288 30.7952 5.46024 30.7689C5.42543 30.7459 5.39837 30.7129 5.38257 30.6743C5.36677 30.6357 5.36296 30.5932 5.37164 30.5524L6.06289 26.5208C6.12899 26.1359 6.10039 25.7407 5.97958 25.3693C5.85876 24.9979 5.64936 24.6615 5.36946 24.3891L2.44039 21.5333C2.37477 21.4688 2.35618 21.3933 2.38461 21.3058C2.41305 21.2183 2.47321 21.168 2.56399 21.1549L6.61086 20.5664C6.99767 20.5104 7.36502 20.361 7.68117 20.1312C7.99731 19.9014 8.25274 19.598 8.42539 19.2474L10.2356 15.5811C10.2525 15.5429 10.2805 15.5107 10.316 15.4886C10.3515 15.4666 10.3929 15.4557 10.4346 15.4575C10.4764 15.4557 10.5177 15.4666 10.5532 15.4886C10.5887 15.5107 10.6168 15.5429 10.6337 15.5811L12.4427 19.2485C12.6154 19.5991 12.8708 19.9025 13.187 20.1323C13.5031 20.3621 13.8705 20.5115 14.2573 20.5675L18.3041 21.156C18.3458 21.1602 18.3851 21.1768 18.4171 21.2037C18.4492 21.2307 18.4734 21.2666 18.4846 21.3069ZM43.8487 28.4819C41.0465 25.4971 37.0915 23.7843 32.9998 23.7843C28.9081 23.7843 24.9531 25.4971 22.1541 28.4786C19.5435 31.233 18.0929 34.8862 18.1029 38.6811C18.1029 46.8886 24.7857 53.5671 32.9998 53.5671C41.2138 53.5671 47.8966 46.8897 47.8966 38.6811C47.8966 34.8618 46.4584 31.2393 43.8487 28.4819ZM32.9998 51.3796C25.9921 51.3796 20.2904 45.6833 20.2904 38.6811C20.2904 35.4239 21.5165 32.3352 23.7456 29.9793C26.1365 27.4319 29.5096 25.9707 32.9998 25.9707C36.4899 25.9707 39.8631 27.4308 42.2573 29.9814C44.482 32.3303 45.7179 35.4449 45.7091 38.68C45.7091 45.6822 40.0074 51.3796 32.9998 51.3796Z" fill="#030303" />
+                                       <path d="M38.6871 34.4165L31.3667 41.737L26.8659 37.2362C26.6608 37.0311 26.3826 36.9159 26.0926 36.9159C25.8026 36.9159 25.5244 37.0311 25.3193 37.2362C25.1142 37.4413 24.999 37.7194 24.999 38.0095C24.999 38.2995 25.1142 38.5777 25.3193 38.7827L30.5934 44.0568C30.6947 44.1587 30.8152 44.2396 30.9479 44.2948C31.0806 44.35 31.2229 44.3784 31.3667 44.3784C31.5104 44.3784 31.6527 44.35 31.7854 44.2948C31.9181 44.2396 32.0386 44.1587 32.14 44.0568L40.2337 35.9631C40.3352 35.8615 40.4158 35.741 40.4708 35.6083C40.5257 35.4756 40.554 35.3334 40.554 35.1898C40.554 35.0462 40.5257 34.904 40.4708 34.7713C40.4158 34.6386 40.3352 34.518 40.2337 34.4165C40.1322 34.3149 40.0116 34.2344 39.8789 34.1794C39.7462 34.1245 39.604 34.0962 39.4604 34.0962C39.3168 34.0962 39.1746 34.1245 39.0419 34.1794C38.9092 34.2344 38.7887 34.3149 38.6871 34.4165Z" fill="#030303" />
+                                    </svg>
+                                 </span>
+                              </div>
+                              <div class="tp-counter-item bounce__anim">
+                                 <h3 class="fw-500 fs-70 fs-md-50 text-uppercase"><span data-purecounter-duration="1" data-purecounter-end="98" class="purecounter">0</span>%</h3>
+                                 <span class="fw-500 fs-18 fs-md-15 lh-22 tp-text-grey-1 d-inline-block mb-30">Happy Customer</span>
+                                 <span>
+                                    <svg width="66" height="66" viewBox="0 0 66 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                       <path d="M16.3217 38.6328C20.2824 38.6328 23.5049 35.4103 23.5049 31.4496C23.5049 27.4889 20.2824 24.2664 16.3217 24.2664C12.3609 24.2664 9.13848 27.4889 9.13848 31.4496C9.13848 35.4103 12.3609 38.6328 16.3217 38.6328ZM16.3217 25.907C19.3773 25.907 21.8643 28.3939 21.8643 31.4496C21.8643 34.5053 19.3773 36.9922 16.3217 36.9922C13.266 36.9922 10.7791 34.5053 10.7791 31.4496C10.7791 28.3939 13.2646 25.907 16.3217 25.907ZM49.6783 38.6328C53.6391 38.6328 56.8615 35.4103 56.8615 31.4496C56.8615 27.4889 53.6391 24.2664 49.6783 24.2664C45.7176 24.2664 42.4951 27.4889 42.4951 31.4496C42.4951 35.4103 45.7176 38.6328 49.6783 38.6328ZM49.6783 25.907C52.734 25.907 55.2209 28.3939 55.2209 31.4496C55.2209 34.5053 52.734 36.9922 49.6783 36.9922C46.6227 36.9922 44.1357 34.5053 44.1357 31.4496C44.1357 28.3939 46.6227 25.907 49.6783 25.907ZM62.2578 28.8588H62.1977C60.1619 28.8588 58.5062 30.5144 58.5062 32.5516V32.5816C58.5062 35.4691 57.0898 38.116 54.7164 39.6637C54.0424 40.1025 53.4408 40.2816 52.6355 40.2816H46.7225C45.9186 40.2816 45.3156 40.1025 44.6416 39.6637C42.2682 38.116 40.8518 35.4691 40.8518 32.5816V32.5516C40.8518 30.5158 39.1961 28.8588 37.1604 28.8588H37.1002C35.0645 28.8588 33.4088 30.5144 33.4088 32.5516V32.5816C33.4088 33.9707 33.5865 35.3392 33.9365 36.6682C33.6303 36.6244 33.3186 36.6012 33 36.6012C32.6814 36.6012 32.3697 36.6244 32.0635 36.6682C32.4135 35.3379 32.5912 33.9693 32.5912 32.5816V32.5516C32.5912 30.5158 30.9355 28.8588 28.8998 28.8588H28.8396C26.8039 28.8588 25.1482 30.5144 25.1482 32.5516V32.5816C25.1482 35.4691 23.7318 38.116 21.3584 39.6637C20.6844 40.1025 20.0828 40.2816 19.2775 40.2816H13.3645C12.5605 40.2816 11.9576 40.1025 11.2836 39.6637C8.91016 38.116 7.49375 35.4691 7.49375 32.5816V32.5516C7.49375 30.5158 5.83809 28.8588 3.80234 28.8588H3.74219C1.70645 28.8588 0.0507812 30.5144 0.0507812 32.5516V32.5816C0.0507812 37.8973 2.65527 42.8246 7.01797 45.7654C7.91074 46.367 8.47949 47.1244 8.80625 48.1498C9.35859 49.8793 9.53086 51.5678 9.46523 54.6029C9.46288 54.7107 9.48176 54.8178 9.52082 54.9182C9.55988 55.0186 9.61835 55.1104 9.69287 55.1882C9.7674 55.2661 9.85653 55.3284 9.95518 55.3718C10.0538 55.4152 10.16 55.4387 10.2678 55.441H10.2855C10.7299 55.441 11.0949 55.0855 11.1059 54.6385C11.177 51.401 10.9842 49.573 10.3703 47.6508C9.93008 46.274 9.13437 45.2131 7.93535 44.4051C4.0252 41.7691 1.69141 37.349 1.69141 32.5803V32.5502C1.69141 31.4195 2.61152 30.498 3.74219 30.498H3.80234C4.93301 30.498 5.85312 31.4182 5.85312 32.5502V32.5803C5.85312 36.0242 7.54844 39.1851 10.3881 41.0363C11.326 41.6475 12.2447 41.9209 13.3645 41.9209H19.2775C19.6262 41.9209 19.9543 41.8949 20.2701 41.8402C19.0041 42.3475 18.1072 43.5861 18.1072 45.0299V45.0572C18.1072 49.9217 20.4916 54.4334 24.4852 57.1254C25.2836 57.664 25.7922 58.3408 26.0861 59.2582C26.5865 60.8236 26.7424 62.3562 26.6822 65.1111C26.6799 65.2188 26.6988 65.326 26.7378 65.4264C26.7769 65.5268 26.8353 65.6186 26.9099 65.6964C26.9844 65.7743 27.0735 65.8366 27.1722 65.88C27.2708 65.9234 27.377 65.9469 27.4848 65.9492C27.9318 65.956 28.3133 65.6006 28.3229 65.1467C28.3871 62.1894 28.2107 60.5174 27.6488 58.7592C27.2428 57.4891 26.5086 56.5101 25.4025 55.765C21.8629 53.3793 19.7492 49.3762 19.7492 45.0572V45.0299C19.7492 44.04 20.5545 43.2348 21.5443 43.2348H21.599C22.5889 43.2348 23.3941 44.04 23.3941 45.0299V45.0572C23.3941 48.2182 24.95 51.1207 27.5572 52.8201C28.424 53.3848 29.2717 53.6377 30.308 53.6377H35.6934C36.7283 53.6377 37.5773 53.3861 38.4441 52.8201C41.0514 51.1207 42.6072 48.2182 42.6072 45.0572V45.0299C42.6072 44.04 43.4125 43.2348 44.4023 43.2348H44.457C45.4469 43.2348 46.2521 44.04 46.2521 45.0299V45.0572C46.2521 49.3762 44.1385 53.3793 40.5988 55.765C39.4941 56.5101 38.7586 57.4891 38.3525 58.7592C37.7906 60.5174 37.6143 62.1894 37.6785 65.1467C37.6831 65.3612 37.7715 65.5653 37.9249 65.7153C38.0782 65.8654 38.2843 65.9493 38.4988 65.9492H38.5166C38.9691 65.9396 39.3287 65.5637 39.3191 65.1111C39.259 62.3562 39.4148 60.8236 39.9152 59.2582C40.2078 58.3408 40.7164 57.6627 41.5162 57.1254C45.5098 54.4334 47.8941 49.9217 47.8941 45.0572V45.0299C47.8941 43.5848 46.9973 42.3475 45.7313 41.8402C46.0471 41.8949 46.3752 41.9209 46.7238 41.9209H52.6369C53.7566 41.9209 54.6754 41.6475 55.6133 41.0363C58.4529 39.1851 60.1482 36.0242 60.1482 32.5803V32.5502C60.1482 31.4195 61.0684 30.498 62.199 30.498H62.2578C63.3885 30.498 64.3086 31.4182 64.3086 32.5502V32.5803C64.3086 37.349 61.9748 41.7691 58.0646 44.4037C56.867 45.2117 56.0699 46.2726 55.6311 47.6494C55.0172 49.5703 54.8244 51.3996 54.8955 54.6371C54.9001 54.8516 54.9885 55.0557 55.1419 55.2058C55.2952 55.3558 55.5013 55.4398 55.7158 55.4396H55.7336C56.1861 55.4301 56.5457 55.0541 56.5361 54.6016C56.4705 51.5664 56.6428 49.8779 57.1951 48.1484C57.5232 47.123 58.0906 46.3656 58.9834 45.764C63.3447 42.8232 65.9492 37.8945 65.9492 32.5803V32.5502C65.9492 30.5144 64.2936 28.8588 62.2578 28.8588ZM37.9752 43.2156C37.9752 45.9582 35.7439 48.1908 33 48.1908C30.2561 48.1908 28.0248 45.9596 28.0248 43.2156C28.0248 40.4717 30.2561 38.2404 33 38.2404C35.7439 38.2404 37.9752 40.4717 37.9752 43.2156ZM44.4557 41.5941H44.401C42.5061 41.5941 40.9652 43.1349 40.9652 45.0299V45.0572C40.9652 47.6617 39.6869 50.0502 37.5473 51.4461C36.9471 51.8371 36.4098 51.9971 35.692 51.9971H30.3066C29.5902 51.9971 29.0529 51.8371 28.4514 51.4461C26.3104 50.0502 25.0334 47.6631 25.0334 45.0572V45.0299C25.0334 43.1349 23.4926 41.5941 21.5977 41.5941H21.543C21.3871 41.5941 21.2326 41.6051 21.0822 41.6256C21.4801 41.4834 21.8643 41.2892 22.2539 41.0363C25.0936 39.1851 26.7889 36.0242 26.7889 32.5803V32.5502C26.7889 31.4195 27.709 30.498 28.8396 30.498H28.8998C30.0305 30.498 30.9506 31.4182 30.9506 32.5502V32.5803C30.9506 34.173 30.6881 35.7357 30.1768 37.2342C27.9373 38.2951 26.3842 40.5769 26.3842 43.2156C26.3842 46.8633 29.3523 49.8314 33 49.8314C36.6477 49.8314 39.6158 46.8633 39.6158 43.2156C39.6158 40.5769 38.0627 38.2951 35.8232 37.2342C35.3105 35.7361 35.0491 34.1636 35.0494 32.5803V32.5502C35.0494 31.4195 35.9695 30.498 37.1002 30.498H37.1604C38.291 30.498 39.2111 31.4182 39.2111 32.5502V32.5803C39.2111 36.0242 40.9064 39.1851 43.7461 41.0363C44.1344 41.2892 44.5199 41.4834 44.9178 41.6256C44.766 41.6051 44.6129 41.5941 44.4557 41.5941ZM32.1797 5.66719V0.871094C32.1797 0.418555 32.5475 0.0507812 33 0.0507812C33.4525 0.0507812 33.8203 0.418555 33.8203 0.871094V5.66719C33.8203 6.11973 33.4525 6.4875 33 6.4875C32.5475 6.4875 32.1797 6.11973 32.1797 5.66719ZM45.9555 8.91836L48.3535 4.76484C48.4625 4.57653 48.6417 4.43912 48.8519 4.38274C49.062 4.32636 49.286 4.3556 49.4746 4.46406C49.6629 4.57306 49.8003 4.75229 49.8567 4.96244C49.9131 5.17259 49.8839 5.39653 49.7754 5.58516L47.3773 9.73867C47.2256 10.0012 46.9494 10.1488 46.6664 10.1488C46.5225 10.1486 46.3811 10.1106 46.2565 10.0386C46.1319 9.96655 46.0284 9.86304 45.9564 9.73842C45.8844 9.6138 45.8464 9.47244 45.8463 9.32852C45.8461 9.18459 45.8838 9.04315 45.9555 8.91836ZM55.9605 19.7437C55.7336 19.3514 55.8689 18.8496 56.2613 18.6227L60.4148 16.2246C60.8072 15.9977 61.309 16.133 61.5359 16.5254C61.7629 16.9178 61.6275 17.4195 61.2352 17.6465L57.0816 20.0445C56.9531 20.1197 56.8109 20.1539 56.6729 20.1539C56.5286 20.1541 56.3868 20.1163 56.2617 20.0443C56.1367 19.9723 56.0328 19.8686 55.9605 19.7437ZM16.2246 5.58516C15.9977 5.19277 16.133 4.69101 16.5254 4.46406C16.9178 4.23711 17.4195 4.37246 17.6465 4.76484L20.0445 8.91836C20.2715 9.31074 20.1361 9.8125 19.7437 10.0395C19.6152 10.1146 19.473 10.1488 19.335 10.1488C19.052 10.1488 18.7758 10.0012 18.624 9.73867L16.2246 5.58516ZM4.46543 16.5254C4.57443 16.3371 4.75366 16.1997 4.96381 16.1433C5.17396 16.0869 5.3979 16.1161 5.58652 16.2246L9.74004 18.6227C9.92835 18.7317 10.0658 18.9109 10.1221 19.121C10.1785 19.3312 10.1493 19.5551 10.0408 19.7437C9.88906 20.0062 9.61289 20.1539 9.32988 20.1539C9.19043 20.1539 9.04961 20.1184 8.92109 20.0445L4.76484 17.6465C4.67155 17.5925 4.5898 17.5208 4.52426 17.4352C4.45872 17.3497 4.41067 17.2521 4.38287 17.148C4.35506 17.0439 4.34804 16.9353 4.36221 16.8285C4.37638 16.7216 4.41145 16.6187 4.46543 16.5254Z" fill="#030303" />
+                                    </svg>
+                                 </span>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Wait for DOM to be fully loaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTestimonialSlider);
+    } else {
+        initTestimonialSlider();
+    }
+    
+    function initTestimonialSlider() {
+        // Only target the specific testimonial slider
+        var testimonialSlider = document.querySelector('.tp-testimonial-ai-slide-active');
+        
+        if (!testimonialSlider) {
+            console.warn('Testimonial slider not found');
+            return;
+        }
+        
+        // Check if Swiper is already initialized on this element
+        if (testimonialSlider.swiper) {
+            testimonialSlider.swiper.destroy(true, true);
+        }
+        
+        // Count total slides
+        var totalSlides = testimonialSlider.querySelectorAll('.swiper-slide').length;
+        
+        // Initialize Swiper only for testimonial section
+        var testimonialSwiper = new Swiper('.tp-testimonial-ai-slide-active', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: false,
+            autoplay: {
+                delay: 6000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            },
+            speed: 1000,
+            pagination: {
+                el: '.tp-testimonial-ai-slide-active .tp-testimonial-pagination',
+                clickable: true,
+                dynamicBullets: false,
+                renderBullet: function (index, className) {
+                    return '<span class="' + className + '" data-index="' + index + '"></span>';
+                }
+            },
+            watchSlidesProgress: true,
+            watchSlidesVisibility: true,
+            observer: true,
+            observeParents: true,
+            on: {
+                init: function() {
+                    // console.log removed
+                },
+                slideChange: function() {
+                    // console.log removed
+                },
+                reachEnd: function() {
+                    var swiper = this;
+                    setTimeout(function() {
+                        swiper.autoplay.stop();
+                        swiper.slideTo(0, 1000);
+                        setTimeout(function() {
+                            swiper.autoplay.start();
+                        }, 1000);
+                    }, 6000);
+                }
+            }
+        });
+    }
+})();
+</script>
+
+<style>
+/* Testimonial pagination styling - scoped to testimonial section only */
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination {
+    text-align: center;
+    position: relative;
+    margin-top: 50px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: #d1d5db;
+    opacity: 0.4;
+    margin: 0;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    display: inline-block;
+}
+
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination .swiper-pagination-bullet:hover {
+    opacity: 0.7;
+    transform: scale(1.15);
+}
+
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination .swiper-pagination-bullet-active {
+    background: #111112;
+    opacity: 1;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: scale(1.4);
+}
+
+/* Ensure content doesn't break - scoped to testimonial only */
+.tp-testimonial-ai-slide-active .tp-testimonial-ai-content p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Smooth transitions - scoped to testimonial only */
+.tp-testimonial-ai-slide-active .swiper-slide {
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.tp-testimonial-ai-slide-active .swiper-slide-active {
+    opacity: 1;
+}
+
+/* Prevent layout shifts */
+.tp-testimonial-ai-slide-active {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Position closing quotation at top right */
+.tp-testimonial-ai-slide-active .position-relative {
+    position: relative;
+}
+
+.tp-testimonial-ai-slide-active .position-absolute {
+    position: absolute;
+}
+
+.tp-testimonial-ai-slide-active .w-100 {
+    width: 100%;
+}
+</style>
+
+                    <div class="tp-faq-area tp-bg-common-black-5 pt-155 pb-100 p-relative z-index-1">
+                        <img class="tp-faq-ai-noise" src="{% static 'assets/img/body/noise.webp' %}" alt="">
+                        <div class="container">
+                            <div class="row align-items-end mb-35">
+                                <div class="col-lg-8">
+                                    <div class="tp-faq-ai-title-wrap mb-0">
+                                        <span class="text-anim tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-white mb-10 d-inline-block">/ FAQ /</span>
+                                        <h2 class="text-anim tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-jakarta tp-text-common-white">
+                                            Explore Answers to<br>Our Most Asked Questions
+                                        </h2>
+                                    </div>
+                                </div>
+                    
+                                <div class="col-lg-4 text-lg-end mt-40 mt-lg-0">
+                                    <div class="tp_fade_anim" data-delay=".5" data-fade-from="right" data-ease="bounce">
+                                        <a href="{% url 'contact' %}" class="tp-btn-ai faq-large-btn tp-btn-switch-2-animation p-relative d-inline-block text-uppercase lh-1 fw-700 tp-ff-dm">
+                                            <span class="d-flex align-items-center justify-content-center">
+                                                <span class="btn-text">Ask a Question</span>
+                                                
+                                                <span class="btn-icon ml-10">
+                                                    <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                    </svg>
+                                                </span>
+                    
+                                                <span class="btn-icon">
+                                                    <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                    
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="tp-faq-wrap tp-faq-cst-tab-content tp-faq-ai-tab-content">
+                                        <div class="accordion mb-60" id="general_faqaccordion">
+                                            <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                                <h2 class="accordion-header p-relative" id="order_one">
+                                                    <button class="tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_one" aria-expanded="true" aria-controls="order__collapse_one">
+                                                        <span class="tp-faq-ai-count">01</span>
+                                                        What services does Vynzora offer?
+                                                        <span class="accordion-btn"></span>
+                                                    </button>
+                                                </h2>
+                                                <div id="order__collapse_one" class="accordion-collapse collapse show" aria-labelledby="order_one" data-bs-parent="#general_faqaccordion">
+                                                    <div class="accordion-body tp-faq-details-para">
+                                                        <p>Vynzora provides end-to-end digital solutions including web development, digital marketing, SEO, Meta ads, Google Ads, branding, creative content, and social media management. We help businesses build a strong online presence and achieve measurable growth.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                    
+                                            <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                                <h2 class="accordion-header p-relative" id="order_two">
+                                                    <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_two" aria-expanded="false" aria-controls="order__collapse_two">
+                                                        <span class="tp-faq-ai-count">02</span>
+                                                        How does Vynzora differ from other digital marketing agencies?
+                                                        <span class="accordion-btn"></span>
+                                                    </button>
+                                                </h2>
+                                                <div id="order__collapse_two" class="accordion-collapse collapse" aria-labelledby="order_two" data-bs-parent="#general_faqaccordion">
+                                                    <div class="accordion-body tp-faq-details-para">
+                                                        <p>We focus on performance, not promises. Every strategy we create is backed by data, creativity, and industry insights. Unlike agencies that offer generic solutions, Vynzora customizes each project to your business goals, audience behaviour, and long-term growth plan.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                    
+                                            <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                                <h2 class="accordion-header p-relative" id="order_three">
+                                                    <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_three" aria-expanded="false" aria-controls="order__collapse_three">
+                                                        <span class="tp-faq-ai-count">03</span>
+                                                        Who are your ideal clients?
+                                                        <span class="accordion-btn"></span>
+                                                    </button>
+                                                </h2>
+                                                <div id="order__collapse_three" class="accordion-collapse collapse" aria-labelledby="order_three" data-bs-parent="#general_faqaccordion">
+                                                    <div class="accordion-body tp-faq-details-para">
+                                                        <p>Our clients include small businesses, startups, established brands, educational consultancies, boutiques, resorts, professionals, and e-commerce brands, anyone looking to grow digitally with a strong online presence.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                    
+                                            <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                                <h2 class="accordion-header p-relative" id="order_four">
+                                                    <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_four" aria-expanded="false" aria-controls="order__collapse_four">
+                                                        <span class="tp-faq-ai-count">04</span>
+                                                        Do you offer customized marketing packages?
+                                                        <span class="accordion-btn"></span>
+                                                    </button>
+                                                </h2>
+                                                <div id="order__collapse_four" class="accordion-collapse collapse" aria-labelledby="order_four" data-bs-parent="#general_faqaccordion">
+                                                    <div class="accordion-body tp-faq-details-para">
+                                                        <p>Yes. Every business has different needs, and we tailor our packages based on your goals, budget, competition, and industry requirements.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                    
+                                            <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                                <h2 class="accordion-header p-relative" id="order_five">
+                                                    <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_five" aria-expanded="false" aria-controls="order__collapse_five">
+                                                        <span class="tp-faq-ai-count">05</span>
+                                                        How does your onboarding process work?
+                                                        <span class="accordion-btn"></span>
+                                                    </button>
+                                                </h2>
+                                                <div id="order__collapse_five" class="accordion-collapse collapse" aria-labelledby="order_five" data-bs-parent="#general_faqaccordion">
+                                                    <div class="accordion-body tp-faq-details-para">
+                                                        <p>We begin with a consultation to understand your goals. Then we audit your digital presence, build a strategy, share a roadmap, finalize deliverables, and start execution with regular updates and reporting.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tp-cta-area tp-bg-common-black-5 section-m-spacing p-relative z-index-1">
+                        <img class="tp-faq-ai-noise" src="{% static 'assets/img/body/noise.webp' %}" alt="">
+                        <div class="container-fluid container-1824">
+                            <div class="tp-cta-ai-bg bg-position tp-image-distortion z-index-1" data-background="{% static 'assets/img/service/ai/cover_page.jpg' %}">
+                                <div class="row justify-content-center">
+                                    <div class="col-12">
+                                        <div class="tp-cta-ai-wrap text-center">
+                                            <h2 class="tp-ff-inter fw-600 fs-62 fs-md-50 fs-sm-40 fs-xs-30 ls-m-4 lh-120-per tp-text-grey-5 mb-65 tp_fade_anim" data-delay=".3">
+                                                Get Your Free Growth Strategy
+                                            </h2>
+                                            <div class="tp_fade_anim" data-delay=".5" data-fade-from="bottom" data-ease="bounce">
+                                                <a href="{% url 'contact' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                                                    <span class="d-flex align-items-center justify-content-center">
+                                                        <span class="btn-text">Get Started Now</span>
+                                                        <span class="btn-icon">
+                                                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                            </svg>
+                                                        </span>
+                                                        <span class="btn-icon">
+                                                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                            </svg>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+
+                     <div class="tp-blog-area pt-155 tp-bg-common-black-5 section-m-spacing p-relative z-index-1 pb-130" >
+    <img class="tp-faq-ai-noise" src="{% static 'assets/img/body/noise.webp' %}" alt="">
+    <div class="container-fluid container-1524">
+        <div class="row align-items-end mb-40">
+            <div class="col-lg-8">
+                <div class="tp-testimonial-ai-title-wrap mb-30">
+                    <span class="text-anim tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-grey-5 mb-10 d-inline-block">/ Our Blog /</span>
+                    <h2 class="text-anim tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-jakarta tp-text-grey-5">
+                        Insights, Ideas & Inspiration for Brands That Mean Business
+
+                    </h2>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="tp-service-ai-btn mb-40 text-lg-end tp_fade_anim" data-delay=".5" data-fade-from="top" data-ease="bounce">
+                    <a href="{% url 'blog' %}" class="tp-btn-ai careers-btn tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm">
+                        <span class="d-flex align-items-center justify-content-center">
+                            <span class="btn-text">See All Blogs</span>
+                            
+                            <span class="btn-icon ml-10">
+                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                </svg>
+                            </span>
+            
+                            <span class="btn-icon">
+                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+    {% for blog in blogs %}
+    <div class="col-xl-4 col-lg-6 col-md-6 d-flex">
+        <div class="tp-blog-ai-item tp-round-24 mb-30 tp_fade_anim w-100 d-flex flex-column"
+             data-delay=".4" data-fade-from="left" data-ease="bounce"
+             style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+            
+            <a href="{% url 'blog_details' blog.slug %}" class="tp-round-24 w-100 tp--hover-item fix p-relative d-inline-block" style="flex-shrink: 0;">
+                <div class="tp-blog-ai-thumb w-100 tp--hover-img tp-round-24"
+                     data-displacement="{% static 'assets/img/blog/ai/thumb.webp' %}"
+                     data-intensity="0.6" data-speedin="1" data-speedout="1"> 
+
+                    {% if blog.image %}
+                        <img class="tp-round-24 w-100" src="{{ blog.image.url }}" alt="{{ blog.name }}"
+                             style="width: 100%; height: 350px; object-fit: cover; border-radius: 10px;">
+                    {% else %}
+                        <img class="tp-round-24 w-100" src="{% static 'assets/img/blog/default.jpg' %}" alt="No image"
+                             style="width: 100%; height: 400px; object-fit: cover; border-radius: 10px;">
+                    {% endif %}
+                </div>
+            </a>
+
+            <div class="tp-blog-ai-content d-flex flex-column justify-content-between" style="flex-grow: 1; height: 100%;">
+                <div>
+                    <span class="tp-blog-ai-dates tp-round-32 tp-ff-dm mb-15 fw-500 fs-16 tp-text-grey-5 d-inline-block">
+                        <svg class="mr-5" width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 12.0683C0.000926244 12.8416 0.308512 13.5829 0.855289 14.1297C1.40207 14.6765 2.14339 14.984 2.91665 14.985H11.0833C11.8565 14.984 12.5978 14.6765 13.1446 14.1297C13.6914 13.5829 13.999 12.8416 13.9999 12.0683V6.81836H0V12.0683Z" fill="currentColor"/>
+                        </svg>
+                        {{ blog.created_date|date:"M d, Y" }}
+                    </span>
+                    <h4 class="tp-blog-ai-title tp-ff-jakarta fs-24 fs-md-22 lh-140-per ls-m-4 tp-text-grey-5">
+                        <a href="{% url 'blog_details' blog.slug %}" class="underline-white">{{ blog.name }}</a>
+                    </h4>
+                    
+                </div>
+
+                <div class="tp-blog-ai-btn d-flex justify-content-between mt-auto pt-3">
+                    <a href="{% url 'blog_details' blog.slug %}" class="tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-grey-5 lh-1 fs-16 fw-700 tp-ff-dm">
+                        <span class="d-flex align-items-center justify-content-center">
+                            <span class="btn-text">Read More</span>
+                            <span class="btn-icon">
+                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+    </div>
+</div>
+
+<footer>
+    
+    <div class="tp-footer-area pt-155 bg-position" data-background="{% static 'assets/img/footer/ai/bg.webp' %}">
+        <div class="container-fluid container-1524">
+            <div class="row">
+                
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-widget mb-40 tp_fade_anim" data-delay=".3">
+                        <h5 class="tp-ff-jakarta fw-600 fs-18 lh-140-per ls-m-2 text-uppercase tp-text-common-black-5 mb-15">Verify Certificate</h5>
+                        <p class="tp-ff-dm fs-15 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 mb-20">
+                            Enter your certificate ID to verify authenticity
+                        </p>
+
+                        <form method="post" action="{% url 'verify_certificate' %}" class="tp-footer-verify-form mb-20">
+                            {% csrf_token %}
+                            <div class="tp-footer-verify-input-wrap mb-15">
+                                <input 
+                                    type="text" 
+                                    name="id1" 
+                                    placeholder="Certificate ID" 
+                                    class="tp-footer-verify-input w-100 tp-ff-dm fw-400 fs-15 ls-m-2 tp-text-common-black-5"
+                                    style="padding: 12px 15px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff;"
+                                    autocomplete="off"
+                                    required
+                                >
+                            </div>
+                            <button type="submit" class="tp-footer-verify-btn w-100 tp-ff-dm fw-600 fs-15 text-uppercase tp-text-common-white" 
+                                    style="padding: 12px; background: #111112; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">
+                                <span class="d-flex align-items-center justify-content-center gap-2">
+                                    <span>Verify Now</span>
+                                    <svg width="16" height="10" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <p class="tp-ff-dm fs-13 ls-m-1 tp-text-common-black-5 opacity-6 d-flex align-items-start gap-1">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="min-width: 14px; margin-top: 2px;">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>All certificates are cryptographically secured</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-widget mb-40 tp_fade_anim" data-delay=".5">
+                        <h5 class="tp-ff-jakarta fw-600 fs-18 lh-140-per ls-m-2 text-uppercase tp-text-common-black-5 mb-15">Location</h5>
+                        <a href="#" class="tp-ff-dm fs-18 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 underline-black">
+                            5/257A8, FACT Kalamassery <br> Kochi, Kerala 683104, India
+                        </a>
+                       
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-menu mb-40 tp_fade_anim" data-delay=".7">
+                        <ul>
+                            <li>
+                                <a href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li class="has-dropdown">
+                                <a href="{% url 'careers' %}">Careers</a>
+
+                                    {% if career_job_count > 0 %}
+                                    <span class="hiring-badge">Hiring</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'portfolio' %}">Portfolio</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-widget mb-40 tp_fade_anim" data-delay=".9">
+                        <h5 class="tp-ff-jakarta fw-600 fs-18 lh-140-per ls-m-2 text-uppercase tp-text-common-black-5 mb-15">Contact</h5>
+                        <div class="mb-10">
+                            <a href="tel:+918590627934" class="tp-ff-dm fs-18 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 underline-black">+91 8590627934</a>
+                        </div>
+                        <div class="mb-25">
+                            <a href="mailto:support@vynzora.com" class="tp-ff-dm fs-18 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 underline-black">support@vynzora.com</a>
+                        </div>
+
+                        <div class="tp-footer-wd-social tp-footer-ai-social d-flex">
+                            <div class="tp_fade_anim" data-delay=".9" data-fade-from="top" data-ease="bounce">
+                                <a href="https://www.linkedin.com/company/vynzora/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </a>
+                            </div>
+                            <div class="tp_fade_anim" data-delay=".7" data-fade-from="top" data-ease="bounce">
+                                <a href="https://www.instagram.com/vynzora/?hl=en" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                            </div>
+                            <div class="tp_fade_anim" data-delay=".5" data-fade-from="top" data-ease="bounce">
+                                <a href="https://www.facebook.com/profile.php?id=61566425547531" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                            </div>
+                            <div class="tp_fade_anim" data-delay=".3" data-fade-from="top" data-ease="bounce">
+                                <a href="https://wa.me/918590627934" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="tp-footer-ai-title-wrap text-center pt-35 pb-80 tp_fade_anim" data-fade-from="top" data-delay=".7" data-ease="bounce">
+                        <h2 class="tp-footer-ai-bigtitle tp-ff-jakarta fw-800 text-uppercase tp-text-common-black-5">
+                            <a href="#" class="text-scale-anim">Vynzora</a>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tp-footer-ai-copyright-border">
+    <div class="container">
+        <div class="row align-items-center justify-content-between">
+
+            <div class="col-md-6">
+                <div class="tp-footer-ai-copyright text-start">
+                    <p class="tp-ff-dm fw-500 tp-text-common-black-5">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0.875 7C0.875 8.62445 1.52031 10.1824 2.66897 11.331C3.81763 12.4797 5.37555 13.125 7 13.125C8.62445 13.125 10.1824 12.4797 11.331 11.331C12.4797 10.1824 13.125 8.62445 13.125 7C13.125 5.37555 12.4797 3.81763 11.331 2.66897C10.1824 1.52031 8.62445 0.875 7 0.875C5.37555 0.875 3.81763 1.52031 2.66897 2.66897C1.52031 3.81763 0.875 5.37555 0.875 7ZM14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7ZM7.12775 4.368C6.06725 4.368 5.44162 5.173 5.44162 6.55725V7.48475C5.44162 8.85938 6.05675 9.639 7.12775 9.639C7.98438 9.639 8.56363 9.12625 8.64062 8.39825H9.77375V8.47962C9.68625 9.74662 8.589 10.6383 7.1225 10.6383C5.29288 10.6383 4.26213 9.46925 4.26213 7.48563V6.54675C4.26213 4.56838 5.313 3.3635 7.12337 3.3635C8.59425 3.3635 9.6915 4.28575 9.77375 5.614V5.691H8.64062C8.56363 4.92188 7.96863 4.368 7.12775 4.368Z" fill="#111112"/>
+                            </svg>
+
+                        </span>
+                        <span id="currentYear"></span> Vynzora. All Rights Reserved. <br>
+                        <small>Designed by <a href="https://vynzora.com/" class="tp-text-common-black-5" style="text-decoration: underline;">Vynzora</a></small>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-end">
+                    <a href="{% url 'terms_and_conditions' %}" class="tp-ff-dm fw-500 tp-text-common-black-5 me-3">
+                        Terms & Conditions
+                        
+                    </a>
+                    <span class="tp-text-common-black-5">|</span>
+                    <a href="{% url 'privacy_and_policy' %}" class="tp-ff-dm fw-500 tp-text-common-black-5 me-3">
+                        Privacy Policy
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    </div>
+    
+</footer>
+
+<style>
+/* Footer Verification Form Styles */
+.tp-footer-verify-input {
+    transition: all 0.3s ease;
+}
+
+.tp-footer-verify-input:focus {
+    outline: none;
+    border-color: #111112 !important;
+    box-shadow: 0 2px 8px rgba(17, 17, 18, 0.1);
+}
+
+.tp-footer-verify-btn:hover {
+    background: #000 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(17, 17, 18, 0.2);
+}
+
+/* Hiring Badge Styles */
+.has-dropdown {
+    position: relative;
+}
+
+.hiring-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    .tp-footer-ai-widget {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    .tp-footer-area {
+        padding-top: 80px;
+    }
+    
+    .tp-footer-verify-form {
+        max-width: 100%;
+    }
+    
+    .tp-footer-ai-menu ul {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .tp-footer-ai-widget h5 {
+        font-size: 16px;
+    }
+    
+    .tp-footer-ai-widget a,
+    .tp-footer-ai-widget p {
+        font-size: 15px;
+    }
+    
+    .tp-footer-verify-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+</style>
+
+                </main>
+
+            </div>
+        </div>
+        <script>
+            // Force mobile navigation links to work
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Only apply on mobile devices
+    if (window.innerWidth <= 768) {
+        
+        // Get all navigation links in mobile menu
+        const mobileLinks = document.querySelectorAll('.mobile-navigation a, .sidebar-menu a, nav a');
+        
+        mobileLinks.forEach(link => {
+            // Remove any blocking event listeners
+            link.style.pointerEvents = 'auto';
+            link.style.position = 'relative';
+            link.style.zIndex = '10000';
+            
+            // Add click handler that forces navigation
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // If it's a valid link
+                if (href && href !== '#' && href !== '') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close mobile menu if open
+                    const mobileNav = document.querySelector('.mobile-navigation, .sidebar-menu');
+                    if (mobileNav) {
+                        mobileNav.classList.remove('active');
+                    }
+                    
+                    // Navigate to the link
+                    window.location.href = href;
+                }
+            }, true); // Use capture phase
+        });
+        
+        // Debug: Log clicks to see if they're being captured
+        document.addEventListener('click', function(e) {
+            console.log('Clicked element:', e.target);
+            console.log('Is link?', e.target.tagName === 'A');
+        }, true);
+    }
+    
+    // Re-apply on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth <= 768) {
+            const mobileLinks = document.querySelectorAll('.mobile-navigation a, .sidebar-menu a, nav a');
+            mobileLinks.forEach(link => {
+                link.style.pointerEvents = 'auto';
+                link.style.zIndex = '10000';
+            });
+        }
+    });
+});
+
+</script>
+<script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+    <script src="{% static 'assets/js/vendor/jquery.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap-bundle.js' %}"></script>
+    <script src="{% static 'assets/js/plugin.js' %}"></script>
+    <script src="{% static 'assets/js/three.js' %}"></script>
+    <script src="{% static 'assets/js/hover-effect.umd.js' %}"></script>
+    <script src="{% static 'assets/js/split-type.js' %}"></script>
+    <script src="{% static 'assets/js/swiper-bundle.js' %}"></script>
+    <script src="{% static 'assets/js/swiper-gl.js' %}"></script>
+    <script src="{% static 'assets/js/effect-slicer.js' %}"></script>
+    <script src="{% static 'assets/js/magnific-popup.js' %}"></script>
+    <script src="{% static 'assets/js/nice-select.js' %}"></script>
+    <script src="{% static 'assets/js/purecounter.js' %}"></script>
+    <script src="{% static 'assets/js/isotope-pkgd.js' %}"></script>
+    <script src="{% static 'assets/js/imagesloaded-pkgd.js' %}"></script>
+    <script src="{% static 'assets/js/backtop.js' %}"></script>
+    <script src="{% static 'assets/js/ajax-form.js' %}"></script>
+    <script src="{% static 'assets/js/slider-init.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="{% static 'assets/js/tp-cursor.js' %}"></script>
+    <script type="module" src="{% static 'assets/js/distortion-img.js' %}"></script>
+
+    </body>
+</html>

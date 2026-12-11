@@ -1,0 +1,2433 @@
+{% extends "admin_home/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  .add-website-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .header-left h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+
+  .header-left p {
+    color: #6c757d;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .btn-back {
+    padding: 12px 24px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-back:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+  }
+
+  .website-form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .website-form-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px 30px;
+    color: white;
+  }
+
+  .website-form-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .website-form-body {
+    padding: 30px;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+
+  .form-label .required {
+    color: #e74c3c;
+    margin-left: 4px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #3498db;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+  }
+
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+  }
+
+  .character-count {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .character-count.warning {
+    color: #e67e22;
+  }
+
+  .character-count.error {
+    color: #e74c3c;
+    font-weight: 600;
+  }
+
+  .file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .file-input-wrapper input[type=file] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .file-input-custom {
+    padding: 20px;
+    border: 2px dashed #e9ecef;
+    border-radius: 10px;
+    background: #f8f9fa;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #6c757d;
+  }
+
+  .file-input-custom:hover {
+    border-color: #3498db;
+    background: #e3f2fd;
+  }
+
+  .file-input-custom.has-file {
+    border-color: #27ae60;
+    background: #e8f5e8;
+    color: #27ae60;
+  }
+
+  .image-preview {
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+  }
+
+  .image-preview.show {
+    display: block;
+  }
+
+  .preview-image {
+    max-width: 200px;
+    max-height: 150px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+  }
+
+  .preview-info {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6c757d;
+  }
+
+  .services-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e9ecef;
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .services-header h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .service-group {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+  }
+
+  .service-group:hover {
+    border-color: #3498db;
+    background: #f1f9fe;
+  }
+
+  .service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .service-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3498db;
+    background: #e3f2fd;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .btn-remove-service {
+    padding: 6px 12px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn-remove-service:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+  }
+
+  .btn-add-service {
+    padding: 12px 24px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-add-service:hover {
+    background: #219653;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e9ecef;
+  }
+
+  .btn-form {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-cancel {
+    background: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .btn-cancel:hover {
+    background: #dee2e6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.2);
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+  }
+
+  .btn-submit:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e9ecef, transparent);
+    margin: 30px 0;
+  }
+
+
+
+    .page-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .website-form-body {
+      padding: 20px;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .btn-form {
+      width: 100%;
+    }
+
+    .service-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+</style>
+
+<div class="add-website-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-left">
+      <h2>Add Website Details</h2>
+      <p>Create a new website entry with comprehensive details</p>
+    </div>
+    <a href="{% url 'view_websites' %}" class="btn-back">
+      <i class="mdi mdi-arrow-left"></i>
+      Back to Websites
+    </a>
+  </div>
+
+  <!-- Website Form Card -->
+  <div class="website-form-card">
+    <div class="website-form-header">
+      <h3>
+        <i class="mdi mdi-web"></i>
+        Website Information
+      </h3>
+    </div>
+
+    <div class="website-form-body">
+      <form class="forms-sample" method="POST" enctype="multipart/form-data" id="websiteForm">
+        {% csrf_token %}
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label">
+            Category<span class="required">*</span>
+          </label>
+          <select class="form-control" id="category" name="category" required>
+            <option value="">Select a category</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Main Title -->
+        <div class="form-group">
+          <label class="form-label">
+            Main Title
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="main_title" 
+            name="main_title" 
+            placeholder="Enter main title"
+            maxlength="200"
+          >
+          <div class="character-count" id="mainTitleCount">0/50 characters</div>
+        </div>
+
+        <!-- Website Name -->
+        <div class="form-group">
+          <label class="form-label">
+            Website Name<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="name" 
+            name="name" 
+            placeholder="Enter website name"
+            required
+            maxlength="100"
+          >
+          <div class="character-count" id="nameCount">0/100 characters</div>
+        </div>
+
+        <!-- Slug -->
+        <div class="form-group">
+          <label class="form-label">
+            Slug<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="slug" 
+            name="slug" 
+            placeholder="Enter URL slug"
+            required
+            maxlength="100"
+          >
+          <div class="character-count" id="slugCount">0/100 characters</div>
+        </div>
+
+        <!-- Meta Title -->
+        <div class="form-group">
+          <label class="form-label">
+            Meta Title<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="meta_title" 
+            name="meta_title" 
+            placeholder="Enter meta title for SEO"
+            required
+            maxlength="60"
+          >
+          <div class="character-count" id="metaTitleCount">0/60 characters</div>
+        </div>
+
+        <!-- Meta Description -->
+        <div class="form-group">
+          <label class="form-label">
+            Meta Description
+          </label>
+          <textarea 
+            class="form-control" 
+            id="meta_description" 
+            name="meta_description" 
+            rows="4" 
+            placeholder="Enter meta description for SEO"
+            maxlength="160"
+          ></textarea>
+          <div class="character-count" id="metaDescriptionCount">0/160 characters</div>
+        </div>
+
+        <!-- Website Description -->
+        <div class="form-group">
+          <label class="form-label">
+            Website Description
+          </label>
+          <textarea 
+            class="form-control rich-editor" 
+            id="description" 
+            name="description" 
+            rows="5" 
+            placeholder="Enter detailed website description"
+            data-ck-skip="1"
+          ></textarea>
+          <div class="character-count" id="descriptionCount">0/1000 characters</div>
+        </div>
+
+        <!-- Additional Name -->
+        <div class="form-group">
+          <label class="form-label">
+            Additional Name<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="add_title" 
+            name="add_title" 
+            placeholder="Enter additional name"
+            required
+            maxlength="100"
+          >
+          <div class="character-count" id="addCount">0/100 characters</div>
+        </div>
+
+        <!-- Additional Description -->
+        <div class="form-group">
+          <label class="form-label">
+            Additional Description
+          </label>
+          <textarea 
+            class="form-control rich-editor" 
+            id="add_description" 
+            name="add_description" 
+            rows="5" 
+            placeholder="Enter additional details"
+            data-ck-skip="1"
+          ></textarea>
+          <div class="character-count" id="addDescriptionCount">0/2000 characters</div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">
+            Website Image<span class="required">*</span>
+          </label>
+          <div class="file-input-wrapper">
+            <input 
+              type="file" 
+              class="form-control" 
+              id="image" 
+              name="image" 
+              accept="image/*"
+              required
+            >
+            <div class="file-input-custom" id="fileInputCustom">
+              <i class="mdi mdi-cloud-upload" style="font-size: 24px; margin-bottom: 8px;"></i>
+              <div>Click to browse or drag & drop website image</div>
+              <small>Supports: JPG, PNG, WebP (Max: 5MB)</small>
+            </div>
+          </div>
+          
+          <div class="image-preview" id="imagePreview">
+            <h4 style="font-size: 14px; color: #2c3e50; margin-bottom: 10px;">Image Preview</h4>
+            <img src="" alt="Preview" class="preview-image" id="previewImage">
+            <div class="preview-info" id="previewInfo"></div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Website Services Section -->
+        <div class="services-section">
+          <div class="services-header">
+            <h5>
+              <i class="mdi mdi-briefcase-outline"></i>
+              Website Services
+            </h5>
+          </div>
+
+          <div id="website-service-container">
+            <div class="service-group website-service-item">
+              <div class="service-header">
+                <span class="service-number">Service #1</span>
+                <button type="button" class="btn-remove-service remove-website-service-btn" style="display: none;">
+                  <i class="mdi mdi-delete"></i>
+                  Remove
+                </button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Heading</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="service_heading[]"
+                  placeholder="Enter service heading"
+                  maxlength="200"
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea
+                  class="form-control rich-editor"
+                  name="service_description[]"
+                  rows="3"
+                  placeholder="Enter service description"
+                  data-ck-skip="1"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-add-service" id="add-website-service">
+            <i class="mdi mdi-plus"></i>
+            Add Another Service
+          </button>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- FAQ Section -->
+        <div class="services-section">
+          <div class="services-header">
+            <h5>
+              <i class="mdi mdi-comment-question-outline"></i>
+              Frequently Asked Questions
+            </h5>
+          </div>
+          
+          <div id="faq-container">
+            <div class="service-group faq-item">
+              <div class="service-header">
+                <span class="service-number">FAQ #1</span>
+                <button type="button" class="btn-remove-service remove-faq-btn" style="display: none;">
+                  <i class="mdi mdi-delete"></i>
+                  Remove
+                </button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Question</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  name="faq_question[]" 
+                  placeholder="Enter FAQ question"
+                  maxlength="255"
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">Answer</label>
+                <textarea 
+                  class="form-control rich-editor" 
+                  name="faq_answer[]" 
+                  rows="3" 
+                  placeholder="Enter FAQ answer"
+                  data-ck-skip="1"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          
+          <button type="button" class="btn-add-service" id="add-faq">
+            <i class="mdi mdi-plus"></i>
+            Add Another FAQ
+          </button>
+        </div>
+
+        <div class="form-actions">
+          <a href="{% url 'view_websites' %}" class="btn-form btn-cancel">
+            <i class="mdi mdi-close"></i>
+            Cancel
+          </a>
+          <button type="submit" class="btn-form btn-submit" id="submitBtn">
+            <i class="mdi mdi-check"></i>
+            Create Website
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // ========== CHARACTER COUNT FUNCTIONALITY ==========
+  function updateCharacterCount(element, countElement, maxLength) {
+    if (!element || !countElement) return;
+    const currentLength = element.value.length;
+    countElement.textContent = currentLength + '/' + maxLength + ' characters';
+    
+    if (currentLength > maxLength * 0.9) {
+      countElement.classList.add('warning');
+      countElement.classList.remove('error');
+    } else if (currentLength > maxLength) {
+      countElement.classList.add('error');
+      countElement.classList.remove('warning');
+    } else {
+      countElement.classList.remove('warning', 'error');
+    }
+  }
+
+  // Setup character counters
+  const mainTitleInput = document.getElementById('main_title');
+  const nameInput = document.getElementById('name');
+  const nameInput1 = document.getElementById('add_title');
+  const slugInput = document.getElementById('slug');
+  const metaTitleInput = document.getElementById('meta_title');
+  const metaDescriptionInput = document.getElementById('meta_description');
+  const descriptionInput = document.getElementById('description');
+  const addDescriptionInput = document.getElementById('add_description');
+
+  if (mainTitleInput) {
+    mainTitleInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('mainTitleCount'), 50);
+    });
+  }
+
+  if (nameInput1) {
+    nameInput1.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('addCount'), 100);
+    });
+  }
+
+  if (slugInput) {
+    slugInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('slugCount'), 100);
+    });
+  }
+
+  if (metaTitleInput) {
+    metaTitleInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('metaTitleCount'), 60);
+    });
+  }
+
+  if (metaDescriptionInput) {
+    metaDescriptionInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('metaDescriptionCount'), 160);
+    });
+  }
+
+  if (descriptionInput) {
+    descriptionInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('descriptionCount'), 1000);
+    });
+  }
+
+  if (addDescriptionInput) {
+    addDescriptionInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('addDescriptionCount'), 2000);
+    });
+  }
+
+  // Auto-generate slug from Website Name
+  if (nameInput) {
+    nameInput.addEventListener('input', function() {
+      updateCharacterCount(this, document.getElementById('nameCount'), 100);
+      
+      const slug = this.value
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      
+      slugInput.value = slug;
+      updateCharacterCount(slugInput, document.getElementById('slugCount'), 100);
+    });
+  }
+
+
+
+  // Store CKEditor instances
+  const editors = new Map();
+
+  // Initialize CKEditor
+  function initCKEditor(element) {
+    if (!element || editors.has(element) || element.dataset.ckReady === '1' || element.dataset.ckReady === 'loading') return;
+    element.dataset.ckReady = 'loading';
+
+    ClassicEditor
+      .create(element, {
+       toolbar: [
+  'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList',
+  '|', 'imageUpload', 'insertTable', 'blockQuote', 'undo', 'redo'
+]
+      })
+      .then(editor => {
+        element.dataset.ckReady = '1';
+        editors.set(element, editor);
+
+        // Update original textarea on change
+        editor.model.document.on('change:data', () => {
+          element.value = editor.getData();
+        });
+
+        // Base64 image upload adapter
+        editor.plugins.get('FileRepository').createUploadAdapter = loader => {
+          return {
+            upload: () => loader.file.then(file => new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve({ default: reader.result });
+              reader.onerror = error => reject(error);
+              reader.readAsDataURL(file);
+            })),
+            abort: () => {}
+          };
+        };
+      })
+      .catch(error => {
+        element.removeAttribute('data-ck-ready');
+        console.error('CKEditor initialization error:', error);
+      });
+  }
+
+  // Initialize all existing rich editors
+  document.querySelectorAll('.rich-editor').forEach(el => {
+    initCKEditor(el);
+  });
+
+  // ========== FAQ FUNCTIONALITY ==========
+  const faqContainer = document.getElementById('faq-container');
+  const addFAQButton = document.getElementById('add-faq');
+
+  function updateFAQNumbers() {
+    const allFAQs = faqContainer.querySelectorAll('.faq-item');
+    allFAQs.forEach(function(faq, index) {
+      faq.querySelector('.service-number').textContent = 'FAQ #' + (index + 1);
+      const removeBtn = faq.querySelector('.remove-faq-btn');
+      if (allFAQs.length === 1) {
+        removeBtn.style.display = 'none';
+      } else {
+        removeBtn.style.display = 'inline-flex';
+      }
+    });
+  }
+
+  if (addFAQButton) {
+    addFAQButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      const firstFAQ = faqContainer.querySelector('.faq-item');
+      const newFAQ = firstFAQ.cloneNode(true);
+      
+      newFAQ.querySelectorAll('textarea').forEach(function(el) {
+        el.value = '';
+        const ckEditorUI = el.parentNode.querySelector('.ck-editor');
+        if (ckEditorUI) {
+          ckEditorUI.remove();
+        }
+        // Reset styles and CKEditor flags from the cloned element
+        el.removeAttribute('style');
+        el.removeAttribute('data-ck-ready');
+        delete el.dataset.ckReady;
+        
+        if (el.classList.contains('rich-editor')) {
+          setTimeout(() => initCKEditor(el), 100);
+        }
+      });
+
+      newFAQ.querySelectorAll('input').forEach(function(el) {
+        el.value = '';
+      });
+      
+      faqContainer.appendChild(newFAQ);
+      updateFAQNumbers();
+    });
+  }
+
+  if (faqContainer) {
+    faqContainer.addEventListener('click', function(e) {
+      if (e.target.closest('.remove-faq-btn')) {
+        e.preventDefault();
+        const allFAQs = faqContainer.querySelectorAll('.faq-item');
+        if (allFAQs.length > 1) {
+          e.target.closest('.faq-item').remove();
+          updateFAQNumbers();
+        }
+      }
+    });
+  }
+
+  // ========== WEBSITE SERVICES FUNCTIONALITY ==========
+  const websiteServiceContainer = document.getElementById('website-service-container');
+  const addWebsiteServiceButton = document.getElementById('add-website-service');
+
+  function updateWebsiteServiceNumbers() {
+    const items = websiteServiceContainer.querySelectorAll('.website-service-item');
+    items.forEach(function(item, index) {
+      item.querySelector('.service-number').textContent = 'Service #' + (index + 1);
+      const removeBtn = item.querySelector('.remove-website-service-btn');
+      removeBtn.style.display = items.length === 1 ? 'none' : 'inline-flex';
+    });
+  }
+
+  if (addWebsiteServiceButton) {
+    addWebsiteServiceButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      const firstItem = websiteServiceContainer.querySelector('.website-service-item');
+      const newItem = firstItem.cloneNode(true);
+      
+      newItem.querySelectorAll('textarea').forEach(function(el) {
+        el.value = '';
+        const ckEditorUI = el.parentNode.querySelector('.ck-editor');
+        if (ckEditorUI) {
+          ckEditorUI.remove();
+        }
+        // Reset styles and CKEditor flags from the cloned element
+        el.removeAttribute('style');
+        el.removeAttribute('data-ck-ready');
+        delete el.dataset.ckReady;
+
+        if (el.classList.contains('rich-editor')) {
+          setTimeout(() => initCKEditor(el), 100);
+        }
+      });
+
+      newItem.querySelectorAll('input').forEach(function(el) {
+        el.value = '';
+      });
+      
+      websiteServiceContainer.appendChild(newItem);
+      updateWebsiteServiceNumbers();
+    });
+  }
+
+  if (websiteServiceContainer) {
+    websiteServiceContainer.addEventListener('click', function(e) {
+      if (e.target.closest('.remove-website-service-btn')) {
+        e.preventDefault();
+        const items = websiteServiceContainer.querySelectorAll('.website-service-item');
+        if (items.length > 1) {
+          e.target.closest('.website-service-item').remove();
+          updateWebsiteServiceNumbers();
+        }
+      }
+    });
+    updateWebsiteServiceNumbers();
+  }
+
+  // ========== IMAGE PREVIEW FUNCTIONALITY ==========
+  const imageInput = document.getElementById('image');
+  const fileInputCustom = document.getElementById('fileInputCustom');
+  const imagePreview = document.getElementById('imagePreview');
+  const previewImage = document.getElementById('previewImage');
+  const previewInfo = document.getElementById('previewInfo');
+
+  function resetImagePreview() {
+    imageInput.value = '';
+    imagePreview.classList.remove('show');
+    previewImage.src = '';
+    fileInputCustom.classList.remove('has-file');
+    fileInputCustom.innerHTML = '<i class="mdi mdi-cloud-upload" style="font-size: 24px; margin-bottom: 8px;"></i><div>Click to browse or drag & drop website image</div><small>Supports: JPG, PNG, WebP (Max: 5MB)</small>';
+  }
+
+  if (imageInput) {
+    imageInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      
+      if (file) {
+        if (!file.type.match('image.*')) {
+          alert('Please select a valid image file (JPEG, PNG, WebP, etc.)');
+          resetImagePreview();
+          return;
+        }
+        
+        if (file.size > 5 * 1024 * 1024) {
+          alert('Image size should be less than 5MB');
+          resetImagePreview();
+          return;
+        }
+        
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          previewImage.src = e.target.result;
+          imagePreview.classList.add('show');
+          fileInputCustom.classList.add('has-file');
+          fileInputCustom.innerHTML = '<i class="mdi mdi-check-circle" style="color: #27ae60; font-size: 24px; margin-bottom: 8px;"></i><div>' + file.name + '</div><small>' + (file.size / 1024 / 1024).toFixed(2) + ' MB</small>';
+          
+          const img = new Image();
+          img.onload = function() {
+            previewInfo.innerHTML = '<div>Dimensions: ' + img.width + ' × ' + img.height + 'px</div><div>Size: ' + (file.size / 1024).toFixed(2) + ' KB</div><div>Type: ' + file.type + '</div>';
+          };
+          img.src = e.target.result;
+        };
+        
+        reader.onerror = function() {
+          alert('Error reading the image file. Please try again.');
+          resetImagePreview();
+        };
+        
+        reader.readAsDataURL(file);
+      } else {
+        resetImagePreview();
+      }
+    });
+  }
+
+  // Drag and drop functionality
+  if (fileInputCustom) {
+    fileInputCustom.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      this.style.borderColor = '#3498db';
+      this.style.background = '#e3f2fd';
+    });
+
+    fileInputCustom.addEventListener('dragleave', function(e) {
+      e.preventDefault();
+      if (!fileInputCustom.classList.contains('has-file')) {
+        this.style.borderColor = '#e9ecef';
+        this.style.background = '#f8f9fa';
+      }
+    });
+
+    fileInputCustom.addEventListener('drop', function(e) {
+      e.preventDefault();
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        imageInput.files = files;
+        const event = new Event('change', { bubbles: true });
+        imageInput.dispatchEvent(event);
+      }
+    });
+  }
+
+  // ========== FORM VALIDATION ==========
+  const websiteForm = document.getElementById('websiteForm');
+  if (websiteForm) {
+    websiteForm.addEventListener('submit', function(e) {
+      // Sync CKEditor data
+      editors.forEach((editor, element) => {
+        element.value = editor.getData();
+      });
+
+      let isValid = true;
+      const requiredFields = this.querySelectorAll('[required]');
+      requiredFields.forEach(function(field) {
+        if (!field.value.trim()) {
+          isValid = false;
+          field.style.borderColor = '#e74c3c';
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+      
+      if (!isValid) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+      }
+    });
+  }
+
+  // ========== CHARACTER COUNT ==========
+  const charInputs = [
+    { id: 'name', countId: 'nameCount', max: 100 },
+    { id: 'main_title', countId: 'mainTitleCount', max: 50 },
+    { id: 'add_title', countId: 'addCount', max: 100 },
+    { id: 'slug', countId: 'slugCount', max: 100 },
+    { id: 'meta_title', countId: 'metaTitleCount', max: 60 },
+    { id: 'meta_description', countId: 'metaDescriptionCount', max: 160 },
+    { id: 'description', countId: 'descriptionCount', max: 1000 },
+    { id: 'add_description', countId: 'addDescriptionCount', max: 2000 }
+  ];
+
+
+
+  charInputs.forEach(item => {
+    const el = document.getElementById(item.id);
+    const countEl = document.getElementById(item.countId);
+    if (el && countEl) {
+      el.addEventListener('input', () => updateCharacterCount(el, countEl, item.max));
+      updateCharacterCount(el, countEl, item.max);
+    }
+  });
+
+
+});
+</script>
+
+{% comment %} 
+
+
+<script>
+  // Initialize CKEditor and store the instance
+    let descriptionEditor;
+
+    // Initialize CKEditor
+    ClassicEditor
+        .create(document.querySelector('#description'), {
+            toolbar: [
+                'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList',
+                '|', 'insertTable', 'blockQuote', 'undo', 'redo', 'imageUpload'
+            ]
+        })
+        .then(editor => {
+            descriptionEditor = editor;
+
+            // Base64 image upload adapter
+            editor.plugins.get('FileRepository').createUploadAdapter = loader => {
+                return {
+                    upload: () => loader.file.then(file => new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve({ default: reader.result });
+                        reader.onerror = error => reject(error);
+                        reader.readAsDataURL(file);
+                    })),
+                    abort: () => {}
+                };
+            };
+
+            console.log('CKEditor initialized successfully');
+        })
+        .catch(error => {
+            console.error('CKEditor initialization error:', error);
+        });
+</script> {% endcomment %}
+
+
+{% comment %} <style>
+  .add-website-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .header-left h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+
+  .header-left p {
+    color: #6c757d;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .btn-back {
+    padding: 12px 24px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-back:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+  }
+
+  .website-form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .website-form-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px 30px;
+    color: white;
+  }
+
+  .website-form-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .website-form-body {
+    padding: 30px;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+
+  .form-label .required {
+    color: #e74c3c;
+    margin-left: 4px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #3498db;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+  }
+
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+  }
+
+  .character-count {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .character-count.warning {
+    color: #e67e22;
+  }
+
+  .character-count.error {
+    color: #e74c3c;
+    font-weight: 600;
+  }
+
+  /* File input styling */
+  .file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .file-input-wrapper input[type=file] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .file-input-custom {
+    padding: 20px;
+    border: 2px dashed #e9ecef;
+    border-radius: 10px;
+    background: #f8f9fa;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #6c757d;
+  }
+
+  .file-input-custom:hover {
+    border-color: #3498db;
+    background: #e3f2fd;
+  }
+
+  .file-input-custom.has-file {
+    border-color: #27ae60;
+    background: #e8f5e8;
+    color: #27ae60;
+  }
+
+  .image-preview {
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+  }
+
+  .image-preview.show {
+    display: block;
+  }
+
+  .preview-image {
+    max-width: 200px;
+    max-height: 150px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+  }
+
+  .preview-info {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6c757d;
+  }
+
+  /* Services Section */
+  .services-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e9ecef;
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .services-header h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .service-group {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+  }
+
+  .service-group:hover {
+    border-color: #3498db;
+    background: #f1f9fe;
+  }
+
+  .service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .service-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3498db;
+    background: #e3f2fd;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .btn-remove-service {
+    padding: 6px 12px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn-remove-service:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+  }
+
+  .btn-add-service {
+    padding: 12px 24px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-add-service:hover {
+    background: #219653;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e9ecef;
+  }
+
+  .btn-form {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-cancel {
+    background: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .btn-cancel:hover {
+    background: #dee2e6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.2);
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+  }
+
+  .btn-submit:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e9ecef, transparent);
+    margin: 30px 0;
+  }
+
+  /* CKEditor Styling */
+  .ck-editor {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .ck.ck-editor__editable:not(.ck-editor__nested-editable) {
+    min-height: 200px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .ck.ck-editor__editable:not(.ck-editor__nested-editable):focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .add-website-container {
+      margin: 0 15px;
+    }
+
+    .page-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .website-form-body {
+      padding: 20px;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .btn-form {
+      width: 100%;
+    }
+
+    .service-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .preview-image {
+      max-width: 150px;
+      max-height: 120px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .header-left h2 {
+      font-size: 20px;
+    }
+
+    .website-form-header {
+      padding: 20px;
+    }
+
+    .website-form-header h3 {
+      font-size: 16px;
+    }
+
+    .service-group {
+      padding: 15px;
+    }
+  }
+</style>
+<style>
+  /* Video Preview Section */
+        .video-preview-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+
+        .video-preview-section.active {
+            background: #f0f4ff;
+            border-color: #667eea;
+        }
+
+        .video-preview-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .video-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .video-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 140px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumbnail iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        .video-info {
+            padding: 10px;
+        }
+
+        .video-type {
+            font-size: 11px;
+            font-weight: 600;
+            color: #667eea;
+            background: #f0f4ff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .video-url {
+            font-size: 11px;
+            color: #6c757d;
+            word-break: break-all;
+            margin-bottom: 8px;
+            max-height: 30px;
+            overflow: hidden;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #2980b9;
+        }
+
+        .btn-remove-video {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-remove-video:hover {
+            background: #c0392b;
+        }
+
+        .no-videos {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1976d2;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .website-form-body {
+                padding: 20px;
+            }
+        }
+
+</style>
+
+<div class="add-website-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-left">
+      <h2>Add Website Details</h2>
+      <p>Create a new website entry with comprehensive details</p>
+    </div>
+    <a href="{% url 'view_websites' %}" class="btn-back">
+      <i class="mdi mdi-arrow-left"></i>
+      Back to Websites
+    </a>
+  </div>
+
+  <!-- Website Form Card -->
+  <div class="website-form-card">
+    <div class="website-form-header">
+      <h3>
+        <i class="mdi mdi-web"></i>
+        Website Information
+      </h3>
+    </div>
+
+    <div class="website-form-body">
+      <form class="forms-sample" method="POST" enctype="multipart/form-data" id="websiteForm">
+        {% csrf_token %}
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label">
+            Category<span class="required">*</span>
+          </label>
+          <select class="form-control" id="category" name="category" required>
+            <option value="">Select a category</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Main Title -->
+        <div class="form-group">
+          <label class="form-label">
+            Main Title
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="main_title" 
+            name="main_title" 
+            placeholder="Enter main title"
+            maxlength="200"
+          >
+          <div class="character-count" id="mainTitleCount">0/50 characters</div>
+        </div>
+
+        <!-- Website Name -->
+        <div class="form-group">
+          <label class="form-label">
+            Website Name<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="name" 
+            name="name" 
+            placeholder="Enter website name"
+            required
+            maxlength="100"
+          >
+          <div class="character-count" id="nameCount">0/100 characters</div>
+        </div>
+
+        <!-- Slug -->
+        <div class="form-group">
+          <label class="form-label">
+            Slug<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="slug" 
+            name="slug" 
+            placeholder="Enter URL slug"
+            required
+            maxlength="100"
+          >
+          <div class="character-count" id="slugCount">0/100 characters</div>
+        </div>
+
+        <!-- Meta Title -->
+        <div class="form-group">
+          <label class="form-label">
+            Meta Title<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="meta_title" 
+            name="meta_title" 
+            placeholder="Enter meta title for SEO"
+            required
+            maxlength="60"
+          >
+          <div class="character-count" id="metaTitleCount">0/60 characters</div>
+        </div>
+
+        <!-- Meta Description -->
+        <div class="form-group">
+          <label class="form-label">
+            Meta Description
+          </label>
+          <textarea 
+            class="form-control" 
+            id="meta_description" 
+            name="meta_description" 
+            rows="4" 
+            placeholder="Enter meta description for SEO"
+            maxlength="160"
+          ></textarea>
+          <div class="character-count" id="metaDescriptionCount">0/160 characters</div>
+        </div>
+
+        <!-- Website Description -->
+        <div class="form-group">
+          <label class="form-label">
+            Website Description
+          </label>
+          <textarea 
+            class="form-control" 
+            id="description" 
+            name="description" 
+            rows="5" 
+            placeholder="Enter detailed website description"
+            maxlength="130"
+          ></textarea>
+          <div class="character-count" id="descriptionCount">0/130 characters</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            Additional Name<span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="add_title" 
+            name="add_title" 
+            placeholder="Enter additinal name"
+            required
+            maxlength="100"
+          >
+          <div class="character-count" id="addCount">0/100 characters</div>
+        </div>
+
+        <!-- Additional Description -->
+        <div class="form-group">
+          <label class="form-label">
+            Additional Description
+          </label>
+          <textarea 
+            class="form-control" 
+            id="add_description" 
+            name="add_description" 
+            rows="5" 
+            placeholder="Enter additional details (supports rich text)"
+          ></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">
+            Website Image<span class="required">*</span>
+          </label>
+          <div class="file-input-wrapper">
+            <input 
+              type="file" 
+              class="form-control" 
+              id="image" 
+              name="image" 
+              accept="image/*"
+              required
+            >
+            <div class="file-input-custom" id="fileInputCustom">
+              <i class="mdi mdi-cloud-upload" style="font-size: 24px; margin-bottom: 8px;"></i>
+              <div>Click to browse or drag & drop website image</div>
+              <small>Supports: JPG, PNG, WebP (Max: 5MB)</small>
+            </div>
+          </div>
+          
+          <div class="image-preview" id="imagePreview">
+            <h4 style="font-size: 14px; color: #2c3e50; margin-bottom: 10px;">Image Preview</h4>
+            <img src="" alt="Preview" class="preview-image" id="previewImage">
+            <div class="preview-info" id="previewInfo"></div>
+          </div>
+        </div>
+
+        <!-- Videos Input -->
+        <div>
+  <label>Video URLs (one per line)</label>
+  <textarea id="videos" name="videos" rows="5" placeholder="Paste YouTube links here..."></textarea>
+  <small id="videosCount" style="color: gray;">0 videos detected</small>
+</div>
+
+<div id="videoPreviewContainer" style="margin-top: 20px;">
+</div>
+
+
+<style>
+#videoPreview {
+    border-radius: 18px;
+    overflow: hidden;   /* IMPORTANT — makes iframe corners rounded */
+    max-width: 100%;
+}
+
+#videoFrame {
+    border-radius: 18px;
+}
+</style> {% endcomment %}
+
+
+         {% comment %} <div class="form-group">
+  <label class="form-label">
+    Website Videos
+  </label>
+  <textarea 
+    class="form-control" 
+    id="videos" 
+    name="videos" 
+    rows="4" 
+    placeholder="Add video URLs or iframe embed codes. For multiple videos, separate with commas.
+
+Examples:
+- YouTube: https://www.youtube.com/watch?v=VIDEO_ID or https://youtu.be/VIDEO_ID
+- YouTube Embed: https://www.youtube.com/embed/VIDEO_ID
+- Vimeo: https://vimeo.com/VIDEO_ID
+- Direct: https://example.com/video.mp4"
+  ></textarea>
+  <div class="character-count" id="videosCount">0/5000 characters</div>
+  <small style="color: #6c757d; display: block; margin-top: 8px;">
+    💡 Tip: Paste YouTube/Vimeo URLs. Separate multiple videos with commas.
+  </small>
+</div>
+
+<!-- VIDEO PREVIEW SECTION -->
+<div class="video-preview-container" id="videoPreviewContainer" style="margin-top: 20px; display: none;">
+  <div style="display: flex; align-items: center; margin-bottom: 15px; gap: 8px;">
+    <i class="mdi mdi-play-circle" style="font-size: 20px; color: #667eea;"></i>
+    <h5 style="margin: 0; font-size: 16px; color: #2c3e50; font-weight: 600;">Video Previews</h5>
+  </div>
+  
+  <div class="video-grid" id="videoGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;"></div>
+</div> {% endcomment %}
+{% comment %} 
+        <div class="section-divider"></div>
+
+        <!-- FAQ Section -->
+        <div class="services-section">
+          <div class="services-header">
+            <h5>
+              <i class="mdi mdi-comment-question-outline"></i>
+              Frequently Asked Questions
+            </h5>
+          </div>
+          
+          <div id="faq-container">
+            <div class="service-group faq-item">
+              <div class="service-header">
+                <span class="service-number">FAQ #1</span>
+                <button type="button" class="btn-remove-service remove-faq-btn" style="display: none;">
+                  <i class="mdi mdi-delete"></i>
+                  Remove
+                </button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Question</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  name="faq_question[]" 
+                  placeholder="Enter FAQ question"
+                  maxlength="255"
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">Answer</label>
+                <textarea 
+                  class="form-control" 
+                  name="faq_answer[]" 
+                  rows="3" 
+                  placeholder="Enter FAQ answer"
+                  maxlength="1000"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          
+          <button type="button" class="btn-add-service" id="add-faq">
+            <i class="mdi mdi-plus"></i>
+            Add Another FAQ
+          </button>
+        </div>
+
+        <div class="form-actions">
+          <a href="{% url 'view_websites' %}" class="btn-form btn-cancel">
+            <i class="mdi mdi-close"></i>
+            Cancel
+          </a>
+          <button type="submit" class="btn-form btn-submit" id="submitBtn">
+            <i class="mdi mdi-check"></i>
+            Create Website
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> {% endcomment %}
+
+{% comment %} <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const videosInput = document.getElementById('videos');
+  const videosCount = document.getElementById('videosCount');
+  const videoPreviewContainer = document.getElementById('videoPreviewContainer');
+
+  function extractYouTubeId(url) {
+    try {
+      const urlObj = new URL(url.trim());
+      if (urlObj.hostname.includes('youtube.com') && urlObj.searchParams.get('v')) {
+        return urlObj.searchParams.get('v');
+      }
+      if (urlObj.hostname.includes('youtu.be')) {
+        return urlObj.pathname.substring(1);
+      }
+    } catch (error) {
+      return null;
+    }
+    return null;
+  }
+
+  function updateVideoPreview() {
+    const lines = videosInput.value.split('\n').map(line => line.trim()).filter(line => line !== "");
+    videoPreviewContainer.innerHTML = ''; // clear
+    let validCount = 0;
+
+    lines.forEach(url => {
+      const videoId = extractYouTubeId(url);
+      if (videoId) {
+        validCount++;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${videoId}`;
+        iframe.width = "300";
+        iframe.height = "180";
+        iframe.style.borderRadius = "12px";
+        iframe.style.margin = "10px";
+        iframe.allowFullscreen = true;
+
+        videoPreviewContainer.appendChild(iframe);
+      }
+    });
+
+    videosCount.innerText = `${validCount} video${validCount !== 1 ? 's' : ''} detected`;
+  }
+
+  videosInput.addEventListener('input', updateVideoPreview);
+});
+</script>
+
+<!-- ADD THIS CSS TO YOUR STYLE BLOCK -->
+<style>
+  .video-preview-container {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f0f4ff;
+    border-radius: 10px;
+    border: 2px solid #667eea;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+  }
+
+  @media (max-width: 768px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style> {% endcomment %}
+{% comment %} 
+<script>
+  // Add this code in your existing script section (after the other character count setup)
+
+// Character count for videos field
+const videosInput = document.getElementById('videos');
+
+if (videosInput) {
+  videosInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('videosCount'), 5000);
+  });
+}
+
+// Optional: Video URL validation helper
+function validateVideoURL(url) {
+  const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube|youtu|youtube-nocookie)\.(com|be)\//;
+  const vimeoRegex = /^(https?:\/\/)?(www\.)?vimeo\.com\//;
+  const iframeRegex = /<iframe[\s\S]*?src=["']([^"']+)["'][\s\S]*?<\/iframe>/;
+  
+  return youtubeRegex.test(url) || vimeoRegex.test(url) || iframeRegex.test(url);
+}
+</script> {% endcomment %}
+{% comment %} <script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize CKEditor
+  if (typeof ClassicEditor !== 'undefined') {
+    ClassicEditor
+      .create(document.querySelector('#add_description'), {
+        toolbar: [
+          'heading', '|',
+          'bold', 'italic', 'underline', 'strikethrough', 'link', '|',
+          'bulletedList', 'numberedList', 'blockQuote', '|',
+          'insertTable', 'imageUpload', 'mediaEmbed', 'undo', 'redo'
+        ],
+        simpleUpload: {
+          uploadUrl: '{% url "ckeditor_upload" %}',
+          headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+          }
+        }
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  }
+
+  // Character count functionality
+  function updateCharacterCount(element, countElement, maxLength) {
+    const currentLength = element.value.length;
+    countElement.textContent = currentLength + '/' + maxLength + ' characters';
+    
+    if (currentLength > maxLength * 0.9) {
+      countElement.classList.add('warning');
+      countElement.classList.remove('error');
+    } else if (currentLength > maxLength) {
+      countElement.classList.add('error');
+      countElement.classList.remove('warning');
+    } else {
+      countElement.classList.remove('warning', 'error');
+    }
+  }
+
+  // Setup character counters
+  const mainTitleInput = document.getElementById('main_title');
+  const nameInput = document.getElementById('name');
+  const nameInput1 = document.getElementById('add_title');
+  const slugInput = document.getElementById('slug');
+  const metaTitleInput = document.getElementById('meta_title');
+  const metaDescriptionInput = document.getElementById('meta_description');
+  const descriptionInput = document.getElementById('description');
+
+  mainTitleInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('mainTitleCount'), 50);
+  });
+
+  nameInput1.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('addCount'), 100);
+  });
+
+  slugInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('slugCount'), 100);
+  });
+
+  metaTitleInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('metaTitleCount'), 60);
+  });
+
+  metaDescriptionInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('metaDescriptionCount'), 160);
+  });
+
+  descriptionInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('descriptionCount'), 1000);
+  });
+
+  // FIX 1: Auto-generate slug from Website Name as user types
+  nameInput.addEventListener('input', function() {
+    updateCharacterCount(this, document.getElementById('nameCount'), 100);
+    
+    // Generate slug automatically
+    const slug = this.value
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/[\s_-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    
+    slugInput.value = slug;
+    updateCharacterCount(slugInput, document.getElementById('slugCount'), 100);
+  });
+
+  // FIX 2: FAQ functionality - Add and Remove
+  const faqContainer = document.getElementById('faq-container');
+  const addFAQButton = document.getElementById('add-faq');
+  let faqCount = 1;
+
+  // Function to update FAQ numbers and remove buttons
+  function updateFAQNumbers() {
+    const allFAQs = faqContainer.querySelectorAll('.faq-item');
+    allFAQs.forEach(function(faq, index) {
+      faq.querySelector('.service-number').textContent = 'FAQ #' + (index + 1);
+      const removeBtn = faq.querySelector('.remove-faq-btn');
+      if (allFAQs.length === 1) {
+        removeBtn.style.display = 'none';
+      } else {
+        removeBtn.style.display = 'inline-flex';
+      }
+    });
+  }
+
+  // Add new FAQ
+  addFAQButton.addEventListener('click', function(e) {
+    e.preventDefault();
+    faqCount++;
+    
+    const firstFAQ = faqContainer.querySelector('.faq-item');
+    const newFAQ = firstFAQ.cloneNode(true);
+    
+    // Clear input values
+    newFAQ.querySelectorAll('input, textarea').forEach(function(input) {
+      input.value = '';
+    });
+    
+    // Add to container
+    faqContainer.appendChild(newFAQ);
+    
+    // Update numbers
+    updateFAQNumbers();
+  });
+
+  // Remove FAQ using event delegation
+  faqContainer.addEventListener('click', function(e) {
+    if (e.target.closest('.remove-faq-btn')) {
+      e.preventDefault();
+      const allFAQs = faqContainer.querySelectorAll('.faq-item');
+      if (allFAQs.length > 1) {
+        e.target.closest('.faq-item').remove();
+        updateFAQNumbers();
+      }
+    }
+  });
+
+  // FIX 3: Image preview functionality
+  const imageInput = document.getElementById('image');
+  const fileInputCustom = document.getElementById('fileInputCustom');
+  const imagePreview = document.getElementById('imagePreview');
+  const previewImage = document.getElementById('previewImage');
+  const previewInfo = document.getElementById('previewInfo');
+
+  function resetImagePreview() {
+    imageInput.value = '';
+    imagePreview.classList.remove('show');
+    previewImage.src = '';
+    fileInputCustom.classList.remove('has-file');
+    fileInputCustom.innerHTML = '<i class="mdi mdi-cloud-upload" style="font-size: 24px; margin-bottom: 8px;"></i><div>Click to browse or drag & drop website image</div><small>Supports: JPG, PNG, WebP (Max: 5MB)</small>';
+  }
+
+  imageInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    
+    if (file) {
+      // Validate file type
+      if (!file.type.match('image.*')) {
+        alert('Please select a valid image file (JPEG, PNG, WebP, etc.)');
+        resetImagePreview();
+        return;
+      }
+      
+      // Validate file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Image size should be less than 5MB');
+        resetImagePreview();
+        return;
+      }
+      
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        // Set preview image source
+        previewImage.src = e.target.result;
+        
+        // Show preview immediately
+        imagePreview.classList.add('show');
+        
+        // Update file input display
+        fileInputCustom.classList.add('has-file');
+        fileInputCustom.innerHTML = '<i class="mdi mdi-check-circle" style="color: #27ae60; font-size: 24px; margin-bottom: 8px;"></i><div>' + file.name + '</div><small>' + (file.size / 1024 / 1024).toFixed(2) + ' MB</small>';
+        
+        // Load image to get dimensions
+        const img = new Image();
+        img.onload = function() {
+          previewInfo.innerHTML = '<div>Dimensions: ' + img.width + ' × ' + img.height + 'px</div><div>Size: ' + (file.size / 1024).toFixed(2) + ' KB</div><div>Type: ' + file.type + '</div>';
+        };
+        img.src = e.target.result;
+      };
+      
+      reader.onerror = function() {
+        alert('Error reading the image file. Please try again.');
+        resetImagePreview();
+      };
+      
+      reader.readAsDataURL(file);
+    } else {
+      resetImagePreview();
+    }
+  });
+
+  // Drag and drop functionality
+  fileInputCustom.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    this.style.borderColor = '#3498db';
+    this.style.background = '#e3f2fd';
+  });
+
+  fileInputCustom.addEventListener('dragleave', function(e) {
+    e.preventDefault();
+    if (!fileInputCustom.classList.contains('has-file')) {
+      this.style.borderColor = '#e9ecef';
+      this.style.background = '#f8f9fa';
+    }
+  });
+
+  fileInputCustom.addEventListener('drop', function(e) {
+    e.preventDefault();
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      imageInput.files = files;
+      const event = new Event('change', { bubbles: true });
+      imageInput.dispatchEvent(event);
+    }
+  });
+
+  // Form validation
+  document.getElementById('websiteForm').addEventListener('submit', function(e) {
+    let isValid = true;
+    
+    const requiredFields = this.querySelectorAll('[required]');
+    requiredFields.forEach(function(field) {
+      if (!field.value.trim()) {
+        isValid = false;
+        field.style.borderColor = '#e74c3c';
+      } else {
+        field.style.borderColor = '';
+      }
+    });
+    
+    if (!isValid) {
+      e.preventDefault();
+      alert('Please fill in all required fields.');
+    }
+  });
+});
+</script>
+ {% endcomment %}
+
+
+
+{% endblock %}

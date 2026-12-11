@@ -1,0 +1,1245 @@
+{% extends "home/base.html" %}
+{% load static %}
+{% block content %}
+
+<div id="smooth-wrapper">
+   <div id="smooth-content">
+      <main>
+
+         <style>
+            /* ===== Global Partner Page Styles ===== */
+            .partner-page * {
+               font-family: 'DM Sans', sans-serif;
+            }
+
+            /* ===== Hero Section ===== */
+            .tp-partner-hero {
+               padding: 160px 0 100px;
+               background: #fff;
+            }
+
+            .tp-partner-hero-subtitle {
+               font-family: 'DM Sans', sans-serif;
+               font-weight: 500;
+               font-size: 18px;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               margin-bottom: 10px;
+               display: inline-block;
+            }
+
+            .tp-partner-hero-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 72px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               line-height: 1.1;
+               margin-bottom: 30px;
+            }
+
+            .tp-partner-hero-desc {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 22px;
+               font-weight: 400;
+               letter-spacing: -0.2px;
+               line-height: 1.5;
+               color: #1a1a2e;
+               margin-bottom: 55px;
+               max-width: 600px;
+            }
+
+            /* ===== Brand Slider Section ===== */
+            .tp-brand-section {
+               padding: 80px 0;
+               background: #fff;
+            }
+
+            .tp-brand-wrap {
+               text-align: center;
+            }
+
+            .tp-brand-item img {
+               max-height: 70px;
+               width: auto;
+               object-fit: contain;
+               filter: grayscale(100%);
+               transition: all 0.3s ease;
+            }
+
+            .tp-brand-item img:hover {
+               filter: grayscale(0);
+               transform: scale(1.08);
+            }
+
+            .tp-brand-slide-active .swiper-slide {
+               display: flex;
+               justify-content: center;
+               align-items: center;
+            }
+
+            /* ===== Partner Grid Section ===== */
+            .tp-partner-grid {
+               padding: 120px 0;
+               background: #f8f9fa;
+            }
+
+            .tp-partner-grid-header {
+               text-align: center;
+               margin-bottom: 80px;
+            }
+
+            .tp-partner-grid-subtitle {
+               font-family: 'DM Sans', sans-serif;
+               display: inline-flex;
+               align-items: center;
+               gap: 10px;
+               font-size: 18px;
+               font-weight: 500;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               margin-bottom: 15px;
+            }
+
+            .tp-partner-grid-subtitle::before,
+            .tp-partner-grid-subtitle::after {
+               content: '/';
+               color: #1a1a2e;
+            }
+
+            .tp-partner-grid-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 60px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               margin-bottom: 20px;
+               line-height: 1.1;
+            }
+
+            .tp-partner-grid-desc {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 20px;
+               font-weight: 400;
+               color: #64748b;
+               max-width: 600px;
+               margin: 0 auto;
+               line-height: 1.5;
+            }
+
+            /* Partner Cards */
+            .tp-partner-card {
+               background: #fff;
+               border-radius: 20px;
+               padding: 50px 40px;
+               text-align: center;
+               position: relative;
+               overflow: hidden;
+               border: 1px solid #e2e8f0;
+               transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+               height: 100%;
+               display: flex;
+               flex-direction: column;
+            }
+
+            .tp-partner-card::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               right: 0;
+               height: 4px;
+               background: linear-gradient(90deg, #1a1a2e 0%, #3b82f6 50%, #1a1a2e 100%);
+               transform: scaleX(0);
+               transform-origin: left;
+               transition: transform 0.4s ease;
+            }
+
+            .tp-partner-card:hover::before {
+               transform: scaleX(1);
+            }
+
+            .tp-partner-card:hover {
+               transform: translateY(-10px);
+               box-shadow: 0 25px 50px rgba(26, 26, 46, 0.1);
+               border-color: transparent;
+            }
+
+            .tp-partner-card-icon {
+               height: 100px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               margin-bottom: 30px;
+            }
+
+            .tp-partner-card-icon img {
+               max-height: 80px;
+               width: auto;
+               object-fit: contain;
+            }
+
+            .tp-partner-card-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 28px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               margin-bottom: 15px;
+            }
+
+            .tp-partner-card-desc {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 16px;
+               font-weight: 400;
+               color: #64748b;
+               line-height: 1.7;
+               margin-bottom: 30px;
+            }
+
+            .tp-partner-features {
+               display: flex;
+               flex-direction: column;
+               gap: 12px;
+               align-items: flex-start;
+               text-align: left;
+               margin-top: auto;
+               padding-top: 30px;
+               border-top: 1px solid #e2e8f0;
+            }
+
+            .tp-partner-feature {
+               font-family: 'DM Sans', sans-serif;
+               display: flex;
+               align-items: center;
+               gap: 12px;
+               font-size: 15px;
+               font-weight: 500;
+               color: #475569;
+               width: 100%;
+            }
+
+            .tp-partner-feature-icon {
+               width: 22px;
+               height: 22px;
+               background: rgba(26, 26, 46, 0.08);
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               flex-shrink: 0;
+            }
+
+            .tp-partner-feature-icon svg {
+               width: 12px;
+               height: 12px;
+            }
+
+            .tp-partner-cta {
+               margin-top: 30px;
+            }
+
+            .tp-partner-cta a {
+               font-family: 'DM Sans', sans-serif;
+               display: inline-block;
+               padding: 14px 32px;
+               background: #1a1a2e;
+               color: #fff;
+               border-radius: 30px;
+               font-weight: 600;
+               font-size: 15px;
+               letter-spacing: -0.2px;
+               text-decoration: none;
+               transition: all 0.3s ease;
+               border: 2px solid #1a1a2e;
+            }
+
+            .tp-partner-cta a:hover {
+               background: transparent;
+               color: #1a1a2e;
+               transform: translateY(-2px);
+            }
+
+            /* ===== Benefits Section ===== */
+            .tp-partner-benefits {
+               padding: 120px 0 100px;
+               background: #1a1a2e;
+            }
+
+            .tp-partner-benefits-header {
+               text-align: center;
+               margin-bottom: 60px;
+            }
+
+            .tp-partner-benefits-subtitle {
+               font-family: 'DM Sans', sans-serif;
+               font-weight: 500;
+               font-size: 18px;
+               color: rgba(255, 255, 255, 0.7);
+               margin-bottom: 15px;
+               display: inline-block;
+            }
+
+            .tp-partner-benefits-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 50px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #fff;
+               margin-bottom: 20px;
+               line-height: 1.1;
+            }
+
+            .tp-partner-benefits-desc {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 18px;
+               font-weight: 400;
+               color: rgba(255, 255, 255, 0.7);
+               max-width: 600px;
+               margin: 0 auto;
+               line-height: 1.5;
+            }
+
+            .tp-benefit-card {
+               background: rgba(255, 255, 255, 0.05);
+               border: 1px solid rgba(255, 255, 255, 0.1);
+               border-radius: 16px;
+               padding: 40px 35px;
+               text-align: center;
+               transition: all 0.4s ease;
+               height: 100%;
+            }
+
+            .tp-benefit-card:hover {
+               background: rgba(255, 255, 255, 0.08);
+               border-color: rgba(255, 255, 255, 0.2);
+               transform: translateY(-5px);
+            }
+
+            .tp-benefit-icon {
+               width: 80px;
+               height: 80px;
+               background: rgba(196, 238, 24, 0.1);
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               margin: 0 auto 25px;
+            }
+
+            .tp-benefit-icon svg {
+               width: 40px;
+               height: 40px;
+            }
+
+            .tp-benefit-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 24px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #fff;
+               margin-bottom: 15px;
+            }
+
+            .tp-benefit-desc {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 16px;
+               font-weight: 400;
+               color: rgba(255, 255, 255, 0.7);
+               line-height: 1.6;
+            }
+
+            /* ===== FAQ Section ===== */
+            .tp-partner-faq {
+               padding: 120px 0 100px;
+               background: #fff;
+            }
+
+            .tp-partner-faq-header {
+               margin-bottom: 50px;
+            }
+
+            .tp-partner-faq-subtitle {
+               font-family: 'DM Sans', sans-serif;
+               font-weight: 500;
+               font-size: 18px;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               margin-bottom: 10px;
+               display: inline-block;
+            }
+
+            .tp-partner-faq-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 60px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               line-height: 1.1;
+            }
+
+            .tp-partner-accordion .accordion-item {
+               border: none;
+               border-bottom: 1px solid #e2e8f0;
+               background: transparent;
+            }
+
+            .tp-partner-accordion .accordion-item:last-child {
+               border-bottom: none;
+            }
+
+            .tp-partner-accordion .tp-faq-btn {
+               font-family: 'DM Sans', sans-serif;
+               width: 100%;
+               padding: 25px 0;
+               background: transparent;
+               border: none;
+               text-align: left;
+               font-size: 20px;
+               font-weight: 500;
+               color: #1a1a2e;
+               display: flex;
+               align-items: center;
+               gap: 20px;
+               cursor: pointer;
+               transition: all 0.3s ease;
+            }
+
+            .tp-partner-accordion .tp-faq-btn:hover {
+               color: #3b82f6;
+            }
+
+            .tp-partner-accordion .tp-faq-count {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 16px;
+               font-weight: 600;
+               color: #94a3b8;
+               min-width: 30px;
+            }
+
+            .tp-partner-accordion .accordion-body {
+               font-family: 'DM Sans', sans-serif;
+               padding: 0 0 25px 50px;
+               font-size: 16px;
+               font-weight: 400;
+               color: #64748b;
+               line-height: 1.7;
+            }
+
+            .tp-partner-accordion .accordion-btn {
+               margin-left: auto;
+               width: 40px;
+               height: 40px;
+               background: #f1f5f9;
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               transition: all 0.3s ease;
+               position: relative;
+            }
+
+            .tp-partner-accordion .accordion-btn::before,
+            .tp-partner-accordion .accordion-btn::after {
+               content: '';
+               position: absolute;
+               background: #1a1a2e;
+               transition: all 0.3s ease;
+            }
+
+            .tp-partner-accordion .accordion-btn::before {
+               width: 12px;
+               height: 2px;
+            }
+
+            .tp-partner-accordion .accordion-btn::after {
+               width: 2px;
+               height: 12px;
+            }
+
+            .tp-partner-accordion .tp-faq-btn:not(.collapsed) .accordion-btn::after {
+               transform: rotate(90deg);
+               opacity: 0;
+            }
+
+            .tp-partner-accordion .tp-faq-btn:not(.collapsed) .accordion-btn {
+               background: #1a1a2e;
+            }
+
+            .tp-partner-accordion .tp-faq-btn:not(.collapsed) .accordion-btn::before {
+               background: #fff;
+            }
+
+            /* ===== CTA Section ===== */
+            .tp-partner-cta-section {
+               padding: 120px 0;
+               background: #f8f9fa;
+            }
+
+            .tp-partner-cta-content {
+               text-align: center;
+            }
+
+            .tp-partner-cta-title {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 60px;
+               font-weight: 600;
+               letter-spacing: -0.4px;
+               color: #1a1a2e;
+               margin-bottom: 25px;
+               line-height: 1.1;
+            }
+
+            .tp-partner-cta-desc {
+               font-family: 'DM Sans', sans-serif;
+               font-size: 20px;
+               font-weight: 400;
+               color: #64748b;
+               max-width: 650px;
+               margin: 0 auto 40px;
+               line-height: 1.5;
+            }
+
+            /* ===== Responsive Styles ===== */
+            @media (max-width: 1200px) {
+               .tp-partner-hero-title,
+               .tp-partner-grid-title,
+               .tp-partner-faq-title,
+               .tp-partner-cta-title {
+                  font-size: 50px;
+               }
+
+               .tp-partner-benefits-title {
+                  font-size: 42px;
+               }
+            }
+
+            @media (max-width: 992px) {
+               .tp-partner-hero-title,
+               .tp-partner-grid-title,
+               .tp-partner-faq-title,
+               .tp-partner-cta-title {
+                  font-size: 42px;
+               }
+
+               .tp-partner-benefits-title {
+                  font-size: 36px;
+               }
+
+               .tp-partner-hero-desc,
+               .tp-partner-grid-desc {
+                  font-size: 18px;
+               }
+
+               .tp-partner-hero {
+                  padding: 120px 0 80px;
+               }
+
+               .tp-partner-grid,
+               .tp-partner-benefits,
+               .tp-partner-faq,
+               .tp-partner-cta-section {
+                  padding: 80px 0;
+               }
+
+               .tp-partner-card {
+                  padding: 40px 30px;
+               }
+            }
+
+            @media (max-width: 768px) {
+               .tp-partner-hero-title,
+               .tp-partner-grid-title,
+               .tp-partner-faq-title,
+               .tp-partner-cta-title {
+                  font-size: 36px;
+               }
+
+               .tp-partner-benefits-title {
+                  font-size: 32px;
+               }
+
+               .tp-partner-hero-desc {
+                  font-size: 16px;
+               }
+
+               .tp-partner-card-title {
+                  font-size: 24px;
+               }
+
+               .tp-partner-accordion .tp-faq-btn {
+                  font-size: 18px;
+                  gap: 15px;
+               }
+
+               .tp-partner-accordion .accordion-body {
+                  padding-left: 45px;
+               }
+
+               .tp-benefit-card {
+                  padding: 30px 25px;
+               }
+            }
+
+            @media (max-width: 576px) {
+               .tp-partner-hero-title,
+               .tp-partner-grid-title,
+               .tp-partner-faq-title,
+               .tp-partner-cta-title {
+                  font-size: 32px;
+               }
+
+               .tp-partner-benefits-title {
+                  font-size: 28px;
+               }
+
+               .tp-partner-hero {
+                  padding: 100px 0 60px;
+               }
+
+               .tp-partner-grid,
+               .tp-partner-benefits,
+               .tp-partner-faq,
+               .tp-partner-cta-section {
+                  padding: 60px 0;
+               }
+
+               .tp-partner-card {
+                  padding: 35px 25px;
+               }
+
+               .tp-partner-card-title {
+                  font-size: 22px;
+               }
+
+               .tp-partner-accordion .tp-faq-btn {
+                  font-size: 16px;
+               }
+
+               .tp-partner-accordion .accordion-body {
+                  padding-left: 0;
+                  font-size: 15px;
+               }
+            }
+            /* Light FAQ Section Button Styling */
+.faq-large-btn-light {
+    background-color: #001448 !important; /* Navy Background */
+    color: #ffffff !important;           /* White Text */
+    padding: 18px 40px !important;
+    border-radius: 50px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(0, 20, 72, 0.2) !important;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out !important;
+}
+
+.faq-large-btn-light:hover {
+    background-color: #0a45b5 !important; /* Royal Blue */
+    color: #ffffff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(10, 69, 181, 0.3) !important;
+}
+
+/* Force Text & Icons to White */
+.faq-large-btn-light .btn-text,
+.faq-large-btn-light svg path {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
+
+         </style>
+         
+         <div class="partner-page">
+
+            <section class="tp-partner-hero"  style="background-image: url('{% static 'assets/img/banner/ai/partners.jpg' %}'); background-size: cover; background-position: center;">
+               <div class="container">
+                  <div class="row align-items-center">
+                     <div class="col-xl-8 col-lg-10">
+                        <span class="tp-partner-hero-subtitle">/ Our Partners /</span>
+                        <h1 class="tp-partner-hero-title">
+                           Powered by the <br> Best in the World.
+<br> Delivered in Kerala.
+
+                        </h1>
+                        <p class="tp-partner-hero-desc">
+                           As a web development, software development, <br> digital marketing, and branding agency in Kerala,  Vynzora holds certified partnerships with the world's leading technology platforms, so your business gets  enterprise grade solutions with local expertise and accountability.
+
+                        </p>
+                        <a href="{% url 'contact' %}" 
+                           class="tp-btn-ai tp-btn-switch-2-animation  p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                           <span class="d-flex align-items-center justify-content-center">
+                              <span class="btn-text">See All Partners</span>
+                              <span class="btn-icon">
+                                 <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                 </svg>
+                              </span>
+                              <span class="btn-icon">
+                                 <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                     <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                 </svg>
+                             </span>
+                           </span>
+                        </a>
+                     </div>
+                  </div>
+
+               </div>
+            </section>
+            <style>
+                .tp-partner-grid {
+            padding: 120px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tp-partner-grid-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .tp-partner-grid-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.4px;
+            color: #3b82f6;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .tp-partner-grid-subtitle::before,
+        .tp-partner-grid-subtitle::after {
+            content: '/';
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .tp-partner-grid-title {
+            font-size: 56px;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .tp-partner-grid-desc {
+            font-size: 20px;
+            font-weight: 400;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Horizontal Partner Cards */
+        .tp-partner-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            min-height: 320px;
+        }
+
+        .tp-partner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #023e9eff 0%, #290088ff 50%, #102a72ff 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .tp-partner-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tp-partner-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(59, 130, 246, 0.15);
+            border-color: transparent;
+        }
+
+        .tp-partner-card-left {
+            flex: 0 0 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 0;
+            min-height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tp-partner-card-left::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 1px;
+            background: linear-gradient(180deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+        }
+
+        .tp-partner-card-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .tp-partner-card:hover .tp-partner-card-icon {
+            transform: scale(1.05);
+        }
+
+        .tp-partner-card-right {
+            flex: 1;
+            padding: 45px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tp-partner-card-title {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: #1a1a2e;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .tp-partner-card-desc {
+            font-size: 17px;
+            font-weight: 400;
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .tp-partner-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .tp-partner-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .tp-partner-feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #023e9eff 0%, #130041ff 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tp-partner-feature-icon svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Alternating card style */
+        .tp-partner-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .tp-partner-card:nth-child(even) .tp-partner-card-left::after {
+            right: auto;
+            left: 0;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .tp-partner-grid-title {
+                font-size: 42px;
+            }
+
+            .tp-partner-card {
+                flex-direction: column !important;
+                min-height: auto;
+            }
+
+            .tp-partner-card-left {
+                flex: 0 0 auto;
+                min-height: 280px;
+                padding: 0;
+            }
+
+            .tp-partner-card-left::after {
+                display: none;
+            }
+
+            .tp-partner-card-right {
+                padding: 35px 40px 45px;
+            }
+
+            .tp-partner-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tp-partner-grid {
+                padding: 80px 20px;
+            }
+
+            .tp-partner-grid-title {
+                font-size: 36px;
+            }
+
+            .tp-partner-grid-desc {
+                font-size: 18px;
+            }
+
+            .tp-partner-card-title {
+                font-size: 26px;
+            }
+
+            .tp-partner-card-desc {
+                font-size: 16px;
+            }
+
+            .tp-partner-card-left {
+                min-height: 240px;
+                padding: 0;
+            }
+
+            .tp-partner-card-right {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tp-partner-grid-title {
+                font-size: 32px;
+            }
+
+            .tp-partner-card-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+         <section class="tp-partner-grid">
+    <div class="container">
+        <div class="tp-partner-grid-header">
+            <span class="tp-partner-hero-subtitle">/ Our Partnership /</span>
+            <h2 class="tp-partner-grid-title">Certified Technology Partners in Kerala
+            </h2>
+            <p class="tp-partner-grid-desc">
+               These aren't just integrations - they are official, certified partnerships that give Vynzora's clients direct access to the best tools, priority support, and proven solutions for web development, software development, digital marketing, and branding in Kerala.
+
+            </p>
+        </div>
+
+        {% for partner in partners %}
+        <div class="tp-partner-card">
+            <div class="tp-partner-card-left">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" 
+                     alt="{{ partner.name }}" 
+                     class="tp-partner-card-icon">
+                {% else %}
+                <img src="{% static 'assets/img/team/team-inner-2/team-inner-thumb-3.jpg' %}" 
+                     alt="{{ partner.name }}" 
+                     class="tp-partner-card-icon">
+                {% endif %}
+            </div>
+
+            <div class="tp-partner-card-right">
+                <h3 class="tp-partner-card-title">{{ partner.name }}</h3>
+                <p class="tp-partner-card-desc">{{ partner.description|safe }}</p>
+
+                 <div class="tp-partner-features">
+                              <div class="tp-partner-feature">
+                                 <span class="tp-partner-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffffff" stroke-width="3">
+                                       <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                 </span>
+                                 {{ partner.point1 }}
+                              </div>
+                              <div class="tp-partner-feature">
+                                 <span class="tp-partner-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffffff" stroke-width="3">
+                                       <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                 </span>
+                                   {{ partner.point2 }}
+                              </div>
+                              <div class="tp-partner-feature">
+                                 <span class="tp-partner-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffffff" stroke-width="3">
+                                       <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                 </span>
+                                  {{ partner.point3 }}
+                              </div>
+                              <div class="tp-partner-feature">
+                                 <span class="tp-partner-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffffff" stroke-width="3">
+                                       <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                 </span>
+                              {{ partner.point4 }}
+                              </div>
+                              <div class="tp-partner-feature">
+                                 <span class="tp-partner-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffffff" stroke-width="3">
+                                       <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                 </span>
+                              {{ partner.point5 }}
+                              </div>
+                              <div class="tp-partner-feature">
+                                 <span class="tp-partner-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffffff" stroke-width="3">
+                                       <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                 </span>
+                              {{ partner.point6 }}
+                              </div>
+                           </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+            <div class="tp-service-area tp-bg-common-black pt-110 pb-100">
+               <div class="container">
+                  <div class="row justify-content-center mb-60">
+                     <div class="col-lg-8">
+                        <div class="text-center">
+                           <span class="tp-section-pp-subtitle mb-15 tp-ff-heading fw-500 fs-18 tp-text-common-white d-inline-block">Why Choose Us</span>
+                           <h2 class="fs-50 fs-xl-45 fs-sm-35 fw-600 tp-text-common-white mb-20">Partnership Benefits</h2>
+                           <p class="fs-18 lh-150-per tp-text-grey-2">Leverage our certified expertise and strategic partnerships for your success</p>
+                        </div>
+                     </div>
+                  </div>
+                  
+                  <div class="row">
+                     <div class="col-lg-4 col-md-6">
+                        <div class="tp-about-pp-skill-wrap text-center mb-40" style="padding: 40px 30px;">
+                           <div class="mb-30">
+                              <span style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: rgba(196, 238, 24, 0.1); border-radius: 50%;">
+                                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 0C8.97 0 0 8.97 0 20C0 31.03 8.97 40 20 40C31.03 40 40 31.03 40 20C40 8.97 31.03 0 20 0ZM16 30L6 20L8.83 17.17L16 24.34L31.17 9.17L34 12L16 30Z" fill="#ffffffff"/>
+                                 </svg>
+                              </span>
+                           </div>
+                           <h3 class="fs-25 tp-text-common-white lh-140-per mb-20">Certified Experts</h3>
+                           <p class="fs-16 lh-150-per tp-text-grey-2">Our team holds official certifications from Google Cloud, AWS, and Shopify</p>
+                        </div>
+                     </div>
+                     
+                     <div class="col-lg-4 col-md-6">
+                        <div class="tp-about-pp-skill-wrap text-center mb-40" style="padding: 40px 30px;">
+                           <div class="mb-30">
+                              <span style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: rgba(196, 238, 24, 0.1); border-radius: 50%;">
+                                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M35 5H5C2.24 5 0 7.24 0 10V30C0 32.76 2.24 35 5 35H35C37.76 35 40 32.76 40 30V10C40 7.24 37.76 5 35 5ZM35 30H5V15H35V30ZM35 12.5H5V10H35V12.5Z" fill="#ffffffff"/>
+                                 </svg>
+                              </span>
+                           </div>
+                           <h3 class="fs-25 tp-text-common-white lh-140-per mb-20">Proven Solutions</h3>
+                           <p class="fs-16 lh-150-per tp-text-grey-2">Implement battle-tested architectures and best practices from industry leaders</p>
+                        </div>
+                     </div>
+                     
+                     <div class="col-lg-4 col-md-6">
+                        <div class="tp-about-pp-skill-wrap text-center mb-40" style="padding: 40px 30px;">
+                           <div class="mb-30">
+                              <span style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: rgba(196, 238, 24, 0.1); border-radius: 50%;">
+                                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 0C8.95 0 0 8.95 0 20C0 31.05 8.95 40 20 40C31.05 40 40 31.05 40 20C40 8.95 31.05 0 20 0ZM20 6C23.31 6 26 8.69 26 12C26 15.31 23.31 18 20 18C16.69 18 14 15.31 14 12C14 8.69 16.69 6 20 6ZM20 34.4C15 34.4 10.58 31.84 8 27.98C8.06 23.99 16 21.8 20 21.8C23.98 21.8 31.94 23.99 32 27.98C29.42 31.84 25 34.4 20 34.4Z" fill="#ffffffff"/>
+                                 </svg>
+                              </span>
+                           </div>
+                           <h3 class="fs-25 tp-text-common-white lh-140-per mb-20">24/7 Support</h3>
+                           <p class="fs-16 lh-150-per tp-text-grey-2">Access to premium support channels and dedicated account management</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <div class="tp-faq-area p-relative z-index-1 pt-155 pb-100">
+               <div class="container">
+                   <div class="row align-items-end mb-50">
+                       <div class="col-lg-7">
+                           <div class="tp-faq-ai-title-wrap mb-0">
+                               <span class="text-anim tp-ff-dm fw-500 fs-18 ls-m-4 tp-text-common-black-1 mb-10 d-inline-block">/ FAQ /</span>
+                               <h2 class="text-anim tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-dm tp-text-common-black-1">
+                                 Questions About <br> Our Partnerships
+
+                               </h2>
+                           </div>
+                       </div>
+           
+                       <div class="col-lg-5 text-lg-end mt-40 mt-lg-0">
+                        <div class="tp_fade_anim" data-delay=".5" data-fade-from="right" data-ease="bounce">
+                           <a href="{% url 'contact' %}" class="tp-btn-ai faq-large-btn-light tp-btn-switch-2-animation p-relative d-inline-block text-uppercase lh-1 fw-700 tp-ff-dm">
+                               <span class="d-flex align-items-center justify-content-center">
+                                   <span class="btn-text">Ask a Question</span>
+                                   
+                                   <span class="btn-icon ml-10">
+                                       <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                           <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                       </svg>
+                                   </span>
+                       
+                                   <span class="btn-icon">
+                                       <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                           <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                       </svg>
+                                   </span>
+                               </span>
+                           </a>
+                       </div>
+                   </div>
+           
+                   <div class="row">
+                       <div class="col-12">
+                           <div class="tp-faq-wrap tp-faq-cst-tab-content tp-faq-cst-tab-content-2 tp-faq-ai-tab-content">
+                               <div class="accordion mb-60" id="general_faqaccordion">
+                                   <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                       <h2 class="accordion-header p-relative" id="order_one">
+                                           <button class="tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_one" aria-expanded="true" aria-controls="order__collapse_one">
+                                               <span class="tp-faq-ai-count">01</span>
+                                               What does it mean that Vynzora is a Google Partner in Kerala?
+
+                                               <span class="accordion-btn"></span>
+                                           </button>
+                                       </h2>
+                                       <div id="order__collapse_one" class="accordion-collapse collapse show" aria-labelledby="order_one" data-bs-parent="#general_faqaccordion">
+                                           <div class="accordion-body tp-faq-details-para">
+                                               <p>Google Partner status means our digital marketing team in Kerala has passed Google's official certification exams and meets Google's performance requirements for managing Google Ads campaigns. It confirms that our team has verified expertise in Search, Display, YouTube, Shopping, and Performance Max advertising — and that we consistently deliver strong results for our clients across Kochi and Kerala.
+                                             </p>
+                                           </div>
+                                       </div>
+                                   </div>
+                                   <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                    <h2 class="accordion-header p-relative" id="order_three">
+                                        <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_three" aria-expanded="false" aria-controls="order__collapse_three">
+                                            <span class="tp-faq-ai-count">02</span>
+                                            What industries does Vynzora serve across Kerala and Kochi?
+
+                                            <span class="accordion-btn"></span>
+                                        </button>
+                                    </h2>
+                                    <div id="order__collapse_three" class="accordion-collapse collapse" aria-labelledby="order_three" data-bs-parent="#general_faqaccordion">
+                                        <div class="accordion-body tp-faq-details-para">
+                                            <p>Our web development, software development, digital marketing, and branding teams in Kerala work across a wide range of industries — including real estate, healthcare, education, restaurants, ecommerce, retail, B2B, startups, hospitality, and professional services. We have dedicated experience in each sector and tailor our strategies to your specific market in Kochi and Kerala.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                   <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                       <h2 class="accordion-header p-relative" id="order_two">
+                                           <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_two" aria-expanded="false" aria-controls="order__collapse_two">
+                                               <span class="tp-faq-ai-count">03</span>
+                                               ⁠Why does it matter that Vynzora is an AWS Partner for web and software development in Kochi?
+
+                                               <span class="accordion-btn"></span>
+                                           </button>
+                                       </h2>
+                                       <div id="order__collapse_two" class="accordion-collapse collapse" aria-labelledby="order_two" data-bs-parent="#general_faqaccordion">
+                                           <div class="accordion-body tp-faq-details-para">
+                                               <p>Being an AWS Partner means our web development and software development team in Kerala builds on Amazon's enterprise-grade cloud infrastructure. This translates to faster, more secure, and highly reliable platforms for your business — with automatic backups, 99.9% uptime, and the ability to scale as your business grows. It also means our developers follow AWS best practices for security and architecture.
+                                             </p>
+                                           </div>
+                                       </div>
+                                   </div>
+                                   
+                                   <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                       <h2 class="accordion-header p-relative" id="order_four">
+                                           <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_four" aria-expanded="false" aria-controls="order__collapse_four">
+                                               <span class="tp-faq-ai-count">04</span>
+                                               Do you provide ongoing support after web development or software development projects in Kerala?
+                                               <span class="accordion-btn"></span>
+                                           </button>
+                                       </h2>
+                                       <div id="order__collapse_four" class="accordion-collapse collapse" aria-labelledby="order_four" data-bs-parent="#general_faqaccordion">
+                                           <div class="accordion-body tp-faq-details-para">
+                                               <p>Yes. All web development and software development projects by Vynzora in Kochi include post-launch support, bug fixing, security monitoring, and maintenance packages. Our AWS partnership ensures server-level monitoring and automated alerts — and our team in Kerala is available for ongoing updates, feature additions, and platform scaling as your business grows.
+                                             </p>
+                                           </div>
+                                       </div>
+                                   </div>
+                                   <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                       <h2 class="accordion-header p-relative" id="order_five">
+                                           <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_five" aria-expanded="false" aria-controls="order__collapse_five">
+                                               <span class="tp-faq-ai-count">05</span>
+                                               Can Vynzora handle both digital marketing and web development together for my business in Kerala?
+
+                                               <span class="accordion-btn"></span>
+                                           </button>
+                                       </h2>
+                                       <div id="order__collapse_five" class="accordion-collapse collapse" aria-labelledby="order_five" data-bs-parent="#general_faqaccordion">
+                                           <div class="accordion-body tp-faq-details-para">
+                                               <p>Absolutely - and this is one of Vynzora's biggest advantages as a full-service agency in Kerala. We handle web development, software development, digital marketing, branding, SEO, advertising, and video production all under one roof in Kochi. This means better coordination, faster execution, and consistent brand experience across every channel — without the complexity of managing multiple vendors.
+                                             </p>
+                                           </div>
+                                       </div>
+                                   </div>
+                                   <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                       <h2 class="accordion-header p-relative" id="order_six">
+                                           <button class="collapsed tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_six" aria-expanded="false" aria-controls="order__collapse_six">
+                                               <span class="tp-faq-ai-count">06</span>
+                                               ⁠How long does a typical web development or digital marketing project take with Vynzora in Kochi?
+
+                                               <span class="accordion-btn"></span>
+                                           </button>
+                                       </h2>
+                                       <div id="order__collapse_six" class="accordion-collapse collapse" aria-labelledby="order_six" data-bs-parent="#general_faqaccordion">
+                                           <div class="accordion-body tp-faq-details-para">
+                                               <p>Timelines depend on project scope. A standard business website typically takes 3–6 weeks. A custom ecommerce or software development project takes 6–16 weeks. For digital marketing and SEO campaigns, initial results are visible within 4–8 weeks, with significant organic growth typically achieved within 4–6 months. We provide detailed project timelines at the start of every engagement with our clients in Kerala.
+                                             </p>
+                                           </div>
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+
+         </div>
+
+      </main>
+   </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,220 @@
+
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ blog.meta_title }} 
+{% endblock %}
+
+{% block meta_description %}{{ blog.meta_description|truncatechars:160 }}{% endblock %}
+
+{% block content %}
+
+            <div class="tp-service-hero-area tp-service-hero-spacing p-relative z-index-1">
+               <span class="tp-service-hero-shape-2 p-absolute">
+                  <svg class="line-2" viewBox="0 0 402 339" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <circle cx="413.5" cy="413.5" r="353.5" transform="matrix(-1 0 0 1 820 0)" stroke="#F0F0F0" stroke-width="120" />
+                  </svg>
+               </span>
+               <div class="container">
+                  <div class="row pb-45">
+                     <div class="col-lg-7">
+                        <div class="tp-service-hero-left p-relative z-index-1 mb-40">
+                           <h2 class="fs-70 fs-lg-60 fs-xs-40">In-Depth Insight &<br> Analysis</h2>
+                           <div class="tp-service-details-icon">
+                              <img class="tp-live-anim-spin" src="{% static 'assets/img/breadcrumb/icon.webp' %}" alt="">
+                           </div>
+                           <span class="tp-service-hero-shape tpswing d-none d-sm-inline-block">
+                              <svg width="52" height="94" viewBox="0 0 52 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                 <path d="M1 16.1098C5.58433 24.0984 22.6118 44.5692 38.3295 38.0785C46.3521 34.5835 58.2264 23.6551 45.206 5.12554C40.2943 -1.86444 30.6673 -0.666183 25.559 14.1127C22.6118 22.6393 15.2441 43.0714 22.612 61.0456C26.5006 70.5321 38.1332 85.2111 49.1356 90.0043M49.1356 90.0043C44.0601 87.3414 32.8285 84.2126 28.5061 93M49.1356 90.0043C45.8611 88.1736 40.0979 80.8174 43.2414 66.0385M10.2322 38.0785C9.38015 41.6962 8.2675 54.4237 15.144 64.4094" stroke="#030303" stroke-width="1.5" />
+                              </svg>
+                           </span>
+                        </div>
+                     </div>
+                     <div class="col-lg-5">
+                        <div class="tp-service-hero-right mt-135">
+                           <p class="fs-20 lh-140-per">A brief introduction explaining what type of<br> content users can expect, such as industry<br> trends, agency updates, success stories, and <br> expert insights.</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="tp-breadcrumb-wrap">
+                  <div class="container">
+                     <div class="row">
+                        <div class="col-12">
+                           <div class="tp-breadcrumb-list">
+                              <ul>
+                                 <li><a href="index.html">Home</a></li>
+                                 <li><span></span></li>
+                                 <li>{{ blog.name}}</li>
+                              </ul>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <div class="tp-blog-banner-area tp-about-me-banner scale-up-img">
+               <img data-speed="0.4" class="img-cover scale-up" src="{{ blog.image.url }}" alt="">
+            </div>
+
+             <div class="tp-blog-details-area pt-140 pb-90">
+   <div class="container">
+      <div class="row">
+         <div class="col-lg-8">
+            <div class="tp-postbox-wrapper mr-110 mb-50">
+               <h2 class="fs-50 fs-sm-40 fs-xs-30 lh-120-per mb-55">{{ blog.name }}</h2>
+               <div class="tp-blog-details-link-wrap mb-25">
+                  <div class="tp-blog-details-dates mr-20 mb-10">
+                     
+                     <span class="borders"></span>
+                     <span>{{blog.created_date|date}}</span>
+                  </div>
+                  <div class="tp-blog-details-link mb-10">
+                     <a href="#" id="shareBtn" title="Share this blog">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                           <path d="M12.6875 10.375C11.7612 10.375 10.945 10.8307 10.4323 11.5236L5.99969 9.25387C6.07328 9.00303 6.125 8.74306 6.125 8.46875C6.125 8.09669 6.04872 7.74297 5.91694 7.41762L10.5558 4.62612C11.0721 5.232 11.8309 5.625 12.6875 5.625C14.2384 5.625 15.5 4.36341 15.5 2.8125C15.5 1.26159 14.2384 0 12.6875 0C11.1366 0 9.875 1.26159 9.875 2.8125C9.875 3.16991 9.94859 3.50894 10.0707 3.82369L5.41797 6.62337C4.90216 6.0355 4.15428 5.65625 3.3125 5.65625C1.76159 5.65625 0.5 6.91784 0.5 8.46875C0.5 10.0197 1.76159 11.2812 3.3125 11.2812C4.25406 11.2812 5.08409 10.8122 5.59484 10.0998L10.0128 12.3622C9.93147 12.6248 9.875 12.8984 9.875 13.1875C9.875 14.7384 11.1366 16 12.6875 16C14.2384 16 15.5 14.7384 15.5 13.1875C15.5 11.6366 14.2384 10.375 12.6875 10.375Z" fill="currentColor"/>
+                        </svg>
+                     </a>
+                  </div>
+               </div>
+               <div class="tp-blog-details-content mb-70">
+                  <div class="blog-description">
+                     {{ blog.description|safe }}
+                   </div>
+                   <style>
+                     .blog-description {
+                        color: #555555 !important;
+                        line-height: 1.8 !important;
+                        font-size: 20px !important;   /* increased */
+                        text-align: justify !important;
+                      }
+                      
+                      /* paragraphs */
+                      .blog-description p {
+                        color: #555555 !important;
+                        line-height: 1.8 !important;
+                        font-size: 20px !important;   /* increased */
+                        margin-bottom: 20px;
+                        text-align: justify !important;
+                      }
+                      
+                      /* links */
+                      .blog-description a {
+                        color: #0752c5 !important;   /* your theme blue */
+                        text-decoration: underline;
+                        cursor: pointer;
+                      }
+                      
+                      .blog-description a:hover {
+                        opacity: 0.8;
+                      }
+                      .blog-description h3 {
+                        font-size: 30px !important;
+                        line-height: 1.4;
+                        margin-top: 20px;
+                        margin-bottom: 8px;
+                        font-weight: 600;
+                        color: #000000;
+                      }
+                      
+                   </style>             
+                  
+               </div>
+
+            </div>
+         </div>
+         <div class="col-lg-4">
+            <div class="tp-sidebar-wrap mb-50">
+
+               <div class="tp-sidebar-widget mb-30">
+    <h3 class="tp-sidebar-widget-title mb-25">Recent Post</h3>
+
+    {% for recent in recent_posts %}
+    <div class="tp-sidebar-rc-post mb-15">
+        
+        <h4 class="tp-sidebar-rc-post-title">
+            <a class="underline-black" href="{% url 'blog_details' slug=recent.slug %}">{{ recent.name }}</a>
+        </h4>
+        <span class="tp-sidebar-rc-post-dates">{{ recent.created_date|date }}</span>
+        {% if not forloop.last %}
+        <span class="tp-sidebar-rc-border d-block mt-5">
+            <svg viewBox="0 0 364 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 2.5L0 0.113249V5.88675L5 3.5V2.5ZM359 3.5L364 5.88675V0.113249L359 2.5V3.5ZM4.5 3.5H359.5V2.5H4.5V3.5Z" fill="#EEEEEE" />
+            </svg>
+        </span>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+</div>
+
+               <div class="tp-sidebar-banner bg-position" data-background="{% static 'assets/img/blog/postbox/bgs.jpg' %}"  style="border-radius: 20px; overflow: hidden;">
+                  <img class="mb-25" src="assets/img/blog/postbox/user.png" alt="">
+                  <h4 class="tp-text-common-white fs-25 mb-65">Ready to optimize your marketing funnel for growth?</h4>
+                  
+                 <a href="{% url 'contact' %}" class="tp-btn-ai tp-btn-switch-2-animation  p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                     <span class="mr10 td-text d-inline-block mr-5">Let's Talk</span>
+                     <span class="tp-arrow-angle">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                           <path fill-rule="evenodd" clip-rule="evenodd" d="M2.41379 3.30208C5.97452 3.05821 10.6092 1.55558 14 0C12.4438 3.39014 10.9406 8.02425 10.6973 11.585L8.35765 6.59331L1.14783 13.8037C1.02165 13.9295 0.850656 14.0001 0.672431 14C0.539461 14 0.409486 13.9605 0.298934 13.8866C0.188382 13.8128 0.102217 13.7077 0.0513353 13.5849C0.000453949 13.462 -0.0128613 13.3269 0.013072 13.1965C0.0390053 13.066 0.103024 12.9462 0.197034 12.8522L7.40683 5.64241L2.41379 3.30208Z" fill="currentColor"/>
+                        </svg>
+                     </span>
+                  </a>
+
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<style>
+   .lets-talk-btn {
+  color: #fff !important;
+  background-color: #00162eff; /* your theme blue */
+  transition: all 0.3s ease;
+}
+
+.lets-talk-btn:hover {
+  background-color: #00142aff; /* darker blue on hover */
+  color: #fff !important; /* keep text white */
+}
+
+.lets-talk-btn svg path {
+  transition: all 0.3s ease;
+}
+
+.lets-talk-btn:hover svg path {
+  color: #fff; /* make arrow stay visible */
+  fill: currentColor;
+}
+
+</style>
+
+<script>
+// Share Button
+document.getElementById('shareBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    const blogUrl = window.location.href;
+    if (navigator.share) {
+        navigator.share({
+            title: document.title,
+            url: blogUrl
+        }).catch(err => console.log('Error sharing:', err));
+    } else {
+        // fallback: open a simple social share popup
+        const shareWindow = window.open(
+            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogUrl)}`, 
+            '_blank',
+            'width=600,height=400'
+        );
+        if (!shareWindow) alert('Please allow popups for sharing.');
+    }
+});
+
+</script>
+
+{% endblock %}
+

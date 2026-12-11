@@ -1,0 +1,2371 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>{{  website.meta_title  }}</title>
+        <meta name="description" content="{{ website.meta_description }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+
+        <script>
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-572V4DS5');
+      </script>
+
+        <link rel="dns-prefetch" href="//www.youtube.com">
+        <link rel="dns-prefetch" href="//i.ytimg.com">
+        <link rel="dns-prefetch" href:"//s.ytimg.com">
+
+        {% if video_id %}
+        <link rel="preload" href="https://www.youtube.com/embed/{{ video_id }}" as="document">
+        {% endif %}
+
+        <link rel="stylesheet" href="{% static 'assets/css/bootstrap.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/swiper-bundle.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/font-awesome-pro.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/spacing.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+
+        <link rel="canonical" href="https://www.vynzora.com/{{ category.slug }}/{{ website.slug }}/" />
+
+        <style>
+            .tp-hero-2-title {
+    word-spacing: 0.2em !important;
+}
+            .tp-hero-2-impact-wrap .shape img {
+                width: 120px;
+                height: 120px;
+                object-fit: contain;
+                filter: brightness(2) contrast(1.2);
+            }
+
+            .video-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.3);
+                pointer-events: none;
+            }
+
+            /* Google Review Badge Styles */
+            .vynzora-google-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                background: rgba(255, 255, 255, 0.08);
+                padding: 10px 20px 10px 10px;
+                border-radius: 50px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                margin-bottom: 30px;
+            }
+
+            .g-icon-box {
+                width: 36px;
+                height: 36px;
+                background: #fff;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .g-rating-info {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.2;
+            }
+
+            .g-top-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .g-score {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                color: #fff;
+                font-size: 16px;
+            }
+
+            .g-stars {
+                display: flex;
+                gap: 2px;
+            }
+
+            .g-reviews-text {
+                font-size: 12px;
+                color: #b0b0b0;
+                font-weight: 400;
+            }
+
+            @keyframes spin-globe {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+
+            .rotate-globe {
+                animation: spin-globe 15s linear infinite;
+            }
+
+            .hero-btn-wrapper .tp-btn-ai::before,
+            .hero-btn-wrapper .tp-btn-ai::after {
+                display: none !important;
+            }
+
+            .hero-btn-wrapper .tp-btn-ai {
+                background: rgba(255, 255, 255, 0.08) !important;
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+                backdrop-filter: blur(10px) !important;
+                color: #ffffff !important;
+            }
+
+            .hero-btn-wrapper .tp-btn-ai:hover {
+                background: rgba(255, 255, 255, 0.18) !important;
+                border-color: rgba(255, 255, 255, 0.35) !important;
+                color: #ffffff !important;
+            }
+
+            .tp-hero-2-customer,
+            .tp-hero-2-author > p,
+            .tp-hero-2-author > a {
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                padding: 0;
+                backdrop-filter: none;
+            }
+
+            .tp-hero-2-author .tp-hero-2-combined-box {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 16px;
+                padding: 20px;
+                backdrop-filter: blur(10px);
+            }
+
+            @media (max-width: 991px) {
+                .tp-hero-area.tp-hero-2-spacing {
+                    min-height: 100svh;
+                    padding-top: calc(132px + env(safe-area-inset-top)) !important;
+                    padding-bottom: 20px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .container-fluid.container-1800.containers > .row {
+                    min-height: calc(100svh - 152px - env(safe-area-inset-top));
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: flex-end;
+                    gap: 10px;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-video-container,
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-video-container video {
+                    height: 100%;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-video-container video {
+                    width: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-title-wrap {
+                    padding-top: 26px !important;
+                    margin-bottom: 20px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-title {
+                    font-size: clamp(42px, 12.5vw, 64px) !important;
+                    line-height: 1.02 !important;
+                    letter-spacing: -0.01em;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .hero-btn-wrapper {
+                    margin-top: 20px !important;
+                    gap: 10px !important;
+                    flex-wrap: wrap;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .hero-btn-wrapper .tp-btn-ai {
+                    padding: 11px 16px !important;
+                    font-size: 13px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-impact-wrap {
+                    display: none !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-author {
+                    margin-top: 14px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .vynzora-google-badge {
+                    margin-bottom: 12px !important;
+                    padding: 8px 14px 8px 8px;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-combined-box {
+                    padding: 14px !important;
+                    margin-bottom: 12px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-customer p {
+                    font-size: 13px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-combined-box > p {
+                    font-size: 14px !important;
+                    line-height: 1.45 !important;
+                    margin-bottom: 12px !important;
+                }
+
+                .tp-hero-area.tp-hero-2-spacing .tp-hero-2-bottom-shape {
+                    display: none !important;
+                }
+            }
+        </style>
+       
+    </head>
+    <body class="tp-magic-cursor loaded">
+        <div class="tp-hero-ai-body-overlay"></div>
+        <!--[if lte IE 9]>
+      <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+      <![endif]-->
+        
+        <div class="loader-wrap">
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <path id="svg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
+            </svg>
+                    <div class="loader-wrap-heading">
+                <div class="load-text">
+                    <span>V</span>
+                    <span>y</span>
+                    <span>n</span>
+                    <span>z</span>
+                    <span>o</span>
+                    <span>r</span>
+                    <span>a</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="magic-cursor" class="cursor-black-bg">
+            <div id="ball"></div>
+        </div>
+
+        <div class="scrollToTop scrollToTop-3">
+            <div class="arrowUp">
+                <i class="fa-light fa-arrow-up"></i>
+            </div>
+            <div class="water">
+                <svg viewBox="0 0 560 20" class="water_wave water_wave_back">
+                    <use xlink:href="#wave"></use>
+                </svg>
+                <svg viewBox="0 0 560 20" class="water_wave water_wave_front">
+                    <use xlink:href="#wave"></use>
+                </svg>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 20" style="display: none;">
+                    <symbol id="wave">
+                        <path d="M420,20c21.5-0.4,38.8-2.5,51.1-4.5c13.4-2.2,26.5-5.2,27.3-5.4C514,6.5,518,4.7,528.5,2.7c7.1-1.3,17.9-2.8,31.5-2.7c0,0,0,0,0,0v20H420z" fill="#"></path>
+                        <path d="M420,20c-21.5-0.4-38.8-2.5-51.1-4.5c-13.4-2.2-26.5-5.2-27.3-5.4C326,6.5,322,4.7,311.5,2.7C304.3,1.4,293.6-0.1,280,0c0,0,0,0,0,0v20H420z" fill="#"></path>
+                        <path d="M140,20c21.5-0.4,38.8-2.5,51.1-4.5c13.4-2.2,26.5-5.2,27.3-5.4C234,6.5,238,4.7,248.5,2.7c7.1-1.3,17.9-2.8,31.5-2.7c0,0,0,0,0,0v20H140z" fill="#"></path>
+                        <path d="M140,20c-21.5-0.4-38.8-2.5-51.1-4.5c-13.4-2.2-26.5-5.2-27.3-5.4C46,6.5,42,4.7,31.5,2.7C24.3,1.4,13.6-0.1,0,0c0,0,0,0,0,0l0,20H140z" fill="#"></path>
+                    </symbol>
+                </svg>
+            </div>
+        </div>
+
+         <div class="tp-offcanvas-area">
+            <div class="tp-offcanvas">
+                <div class="tp-offcanvas-top d-flex align-items-center justify-content-between">
+                    <div class="tp-offcanvas-logo">
+                        <a href="{% url 'index' %}" class="logo">
+                                    <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="logo">
+                        </a>
+                    </div>
+                    <div class="tp-offcanvas-close-btn">
+                        <button class="close-btn">
+                            <svg width="37" height="38" viewBox="0 0 37 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.19141 9.80762L27.5762 28.1924" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.19141 28.1924L27.5762 9.80761" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="tp-offcanvas-content d-none d-xl-block">
+                    <h3 class="tp-offcanvas-title">Welcome!</h3>
+                    <p>Explore our website.</p>
+                </div>
+                <div class="tp-offcanvas-menu d-xl-none">
+                    <nav></nav>
+                </div>
+                
+                <div class="tp-offcanvas-contact">
+                    <h3 class="tp-offcanvas-title sm">Information</h3>
+                    <ul>
+                        <li>
+                            <a href="tel:1245654">+91 8590627934</a>
+                        </li>
+                        <li>
+                            <a href="mailto:support@vynzora.com">support@vynzora.com</a>
+                        </li>
+                        <li>
+                            <a href="#">5/257A8, FACT Kalamassery
+Kochi, Kerala 683104, India</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tp-offcanvas-social">
+                    
+                    <ul>
+                        <li>
+                            <a href="https://www.instagram.com/vynzora/?hl=en">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.25 1.5H4.75C2.95507 1.5 1.5 2.95507 1.5 4.75V11.25C1.5 13.0449 2.95507 14.5 4.75 14.5H11.25C13.0449 14.5 14.5 13.0449 14.5 11.25V4.75C14.5 2.95507 13.0449 1.5 11.25 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10.6016 7.5907C10.6818 8.13166 10.5894 8.68414 10.3375 9.16955C10.0856 9.65497 9.68711 10.0486 9.19862 10.2945C8.71014 10.5404 8.15656 10.6259 7.61663 10.5391C7.0767 10.4522 6.57791 10.1972 6.19121 9.81055C5.80451 9.42385 5.54959 8.92506 5.46271 8.38513C5.37583 7.8452 5.46141 7.29163 5.70728 6.80314C5.95315 6.31465 6.34679 5.91613 6.83221 5.66425C7.31763 5.41238 7.87011 5.31998 8.41107 5.4002C8.96287 5.48202 9.47372 5.73915 9.86817 6.1336C10.2626 6.52804 10.5197 7.0389 10.6016 7.5907Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.5742 4.42578H11.5842" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+  <a href="https://www.linkedin.com/company/vynzora/posts/?feedView=all" aria-label="LinkedIn">
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      width="16" 
+      height="16" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      stroke-width="1.5" 
+      stroke-linecap="round" 
+      stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M8 11v5"></path>
+      <path d="M8 8h.01"></path>
+      <path d="M12 11v5"></path>
+      <path d="M12 13a2 2 0 0 1 4 0v3"></path>
+    </svg>
+  </a>
+</li>
+
+                            <li>
+                                <a href="https://www.facebook.com/profile.php?id=61566425547531" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="https://wa.me/918590627934" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            <li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="body-overlay"></div>
+        
+         <style>
+            .logo img {
+    filter: brightness(0) saturate(100%) invert(8%) sepia(28%) saturate(1470%) hue-rotate(200deg) brightness(90%);
+}
+
+         </style>
+
+         <header>
+            
+            <div id="header-sticky" class="tp-header-area pre-header sticky-white-bg tp-header-ai-wrap header-transparent">
+                
+                <div class="container-fluid container-1824">
+                    
+                    <div class="tp-header-ai-bg">
+                        
+                        <div class="row align-items-center">
+                            
+                            <div class="col-xxl-3 col-xl-2 col-lg-4 col-md-4 col-sm-4 col-6">
+                                <div class="tp-header-logo">
+                                    <a href="{% url 'index' %}" class="logo">
+                                        <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="logo">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-xl-7 d-none d-xl-block">
+                                <div class="tp-main-menu tp-main-menu-ai tp-header-dropdown dropdown-white-bg d-flex justify-content-center">
+                                    <nav class="tp-mobile-menu-active">
+                                        <ul>
+                                            <li class="has-dropdown p-inherit">
+                                                <a href="{% url 'index' %}">
+                                                    Home
+
+                                                </a>
+                                                
+                                            <li class="has-dropdown">
+                                                <a href="#">
+                                                    About
+                                    
+                                                    <span>
+                                                        <svg width="7" height="6" viewBox="0 0 7 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M2.7 4.93333L0.2 1.6C-0.294427 0.940764 0.175955 0 1 0H6C6.82405 0 7.29443 0.940764 6.8 1.6L4.3 4.93333C3.9 5.46667 3.1 5.46667 2.7 4.93333Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                </a>
+                                                <ul class="tp-submenu submenu">
+                                                    <li>
+                                                        <a href="{% url 'about' %}">Our Story</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'partners' %}">Our Partners</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'team' %}">Team</a>
+                                                    </li>
+
+                                                </ul>
+                                            </li>
+
+                                                 <li class="has-dropdown">
+    <a href="#">
+        Services
+        <span>
+            <svg width="7" height="6" viewBox="0 0 7 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.7 4.93333L0.2 1.6C-0.294427 0.940764 0.175955 0 1 0H6C6.82405 0 7.29443 0.940764 6.8 1.6L4.3 4.93333C3.9 5.46667 3.1 5.46667 2.7 4.93333Z" fill="currentColor"/>
+            </svg>
+        </span>
+    </a>
+
+    <ul class="tp-submenu submenu">
+        {% for s in services %}
+        <li>
+             <a href="{% url 'service_detail' s.slug %}">{{ s.name }}</a>
+        </li>
+        {% empty %}
+        <li><a href="#">No Services available</a></li>
+        {% endfor %}
+    </ul>
+</li>
+
+                                            <li class="has-dropdown p-inherit">
+                                                <a href="{% url 'portfolio' %}">
+                                                    Works
+
+                                                </a>
+                                                                                            </li>
+                                             <li class="has-dropdown">
+                                                <a href="{% url 'blog' %}">
+                                                    Blogs
+
+                                                </a>
+                                                
+                                            </li>
+
+<li class="has-dropdown">
+     {% if career_job_count > 0 %}
+        <span class="hiring-badges">HIRING</span>
+        {% endif %}
+    <a href="{% url 'careers' %}" class="career-nav-link">
+        Careers
+       
+    </a>
+</li>
+
+<style>
+
+/* Make parent control absolute children */
+.has-dropdown {
+    position: relative;
+}
+
+/* Career Navigation with Hiring Badge */
+.career-nav-link {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.hiring-badges {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    animation: hiring-pulse 2s ease-in-out infinite;
+
+    position: absolute;
+    top: 15px;
+    right: -15px;
+
+    z-index: 9999; /* FIX — stays above hover */
+}
+
+/* Pulse animation */
+@keyframes hiring-pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 2px 12px rgba(16, 185, 129, 0.5);
+        transform: scale(1.05);
+    }
+}
+
+/* Glow effect */
+.hiring-badges::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
+    border-radius: 12px;
+    animation: glow-pulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Hover effect */
+.has-dropdown:hover .hiring-badges {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Mobile fixes */
+.tp-mobile-menu-active .career-nav-link {
+    display: flex !important;
+    align-items: center;
+}
+
+.tp-mobile-menu-active .hiring-badges {
+    margin-left: auto;
+}
+
+</style>
+
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-xl-3 col-lg-8 col-md-8 col-sm-8 col-6">
+                                <div class="tp-header-right d-flex align-items-center justify-content-end">
+                                    <div class="tp-header-btn d-none d-sm-inline-block">
+                                       <a href="{% url 'contact' %}" 
+   class="tp-btn-ai p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+   Contact Us
+</a>
+
+                                    </div>
+                                    <button class="tp-menu-bar tp-header-sidebar-btn tp-header-2-menu-btn tp-header-ai-menu-btn ml-20">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </button>
+                                    
+                                </div>
+                                
+                                <style>
+                                    .tp-btn-ai {
+    color: white; /* default text color */
+    text-decoration: none; /* optional, remove underline */
+}
+
+/* Keep the color white even when hovered */
+.tp-btn-ai:hover {
+    color: white;
+}
+
+/* Keep the color white when focused (after click) */
+.tp-btn-ai:focus {
+    color: white;
+    outline: none; /* removes default focus outline if you want */
+}
+
+/* Keep the color white when active (during click) */
+.tp-btn-ai:active {
+    color: white;
+}
+
+                                </style>
+                                
+                            </div>
+                            <style>
+                                .tp-text-common-blacks {
+                                    color:white;
+                                }
+                            </style>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+        <div id="smooth-wrapper">
+            <div id="smooth-content">
+           
+                <main>
+
+                <div class="tp-hero-area pre-header tp-hero-2-spacing fix p-relative z-index-1">
+                    <div class="tp-hero-2-video-container">
+                        <video loop="" muted="" autoplay="" playsinline="">
+                            <source src="{% static 'new_one.mp4' %}" type="video/mp4">
+                        </video>
+                        <div class="video-overlay"></div>
+                    </div>
+
+                    <div class="container-fluid container-1800 containers">
+                        <div class="row">
+
+                            <div class="col-lg-9">
+                                <div class="tp-hero-2-left">
+                                    <div class="row">
+                                        <div class="col-lg-9">
+                                            <div class="tp-hero-2-title-wrap pt-115 mb-40">
+                                                <h1 class="tp-hero-2-title tp-ff-funnel fw-600 fs-100 tp-text-common-white lh-1">
+                                                {{ website.name }}
+                                                    </h1>
+
+                                                <div class="vynzora-google-badge hero-mobile-google-badge d-lg-none mb-20">
+                                                    <div class="g-icon-box">
+                                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="g-rating-info">
+                                                        <div class="g-top-row">
+                                                            <span class="g-score">5.0</span>
+                                                            <div class="g-stars">
+                                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                            </div>
+                                                        </div>
+                                                        <span class="g-reviews-text">Based on 25+ Reviews</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="hero-btn-wrapper d-flex align-items-center gap-3 mt-50 tp_fade_anim" data-delay=".5">
+                                                    <a href="{% url 'contact' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm">
+                                                        <span class="d-flex align-items-center justify-content-center">
+                                                            <span class="btn-text">Get Started</span>
+                                                            <span class="btn-icon ml-10">
+                                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                                </svg>
+                                                            </span>
+                                                            <span class="btn-icon">
+                                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                                </svg>
+                                                            </span>
+                                                        </span>
+                                                    </a>
+                                                    <a href="{% url 'portfolio' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm glass-btn">
+                                                        <span class="d-flex align-items-center justify-content-center">
+                                                            <span class="btn-text">View Works</span>
+                                                            <span class="btn-icon ml-10">
+                                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                                </svg>
+                                                            </span>
+                                                            <span class="btn-icon">
+                                                                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                                </svg>
+                                                            </span>
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3">
+                                            <div class="tp-hero-2-impact-wrap p-relative d-flex align-items-center mb-40">
+                                                <div class="shape mr-10">
+                                                    <img src="{% static 'globe.png' %}" alt="Globe" class="rotate-globe">
+                                                </div>
+                                                <div class="tp-hero-2-impact-text lh-1">
+                                                    <span class="fw-500 fs-18 tp-text-grey-2 ls-0" style="color:#fff;">
+                                                        We Build Unique</span>
+                                                    <span class="tp-lines">
+                                                        <svg width="239" height="6" viewBox="0 0 239 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M5 2.5L0 0.113249V5.88675L5 3.5V2.5ZM234 3.5L239 5.88675V0.113249L234 2.5V3.5ZM4.5 3V3.5H234.5V3V2.5H4.5V3Z" fill="#999999" fill-opacity="0.3" />
+                                                        </svg>
+                                                    </span>
+                                                    <span class="fw-500 fs-18 mt-5 ls-0 d-inline-block tp-text-grey-2" style="color:#fff;">
+                                                        Strategy+Creativity = IMPACT
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <div class="tp-hero-2-author mb-40">
+
+                                    <div class="vynzora-google-badge d-none d-lg-inline-flex mb-30 tp_fade_anim" data-delay=".3">
+                                        <div class="g-icon-box">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                                            </svg>
+                                        </div>
+                                        <div class="g-rating-info">
+                                            <div class="g-top-row">
+                                                <span class="g-score">5.0</span>
+                                                <div class="g-stars">
+                                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 0L8.23491 4.35645L13 5.05573L9.75 8.18855L10.4698 13L6.5 10.8564L2.53015 13L3.25 8.18855L0 5.05573L4.76509 4.35645L6.5 0Z" fill="#fff"/></svg>
+                                                </div>
+                                            </div>
+                                            <span class="g-reviews-text">Based on 25+ Reviews</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="tp-hero-2-combined-box mb-40">
+                                        <div class="tp-hero-2-customer d-flex align-items-center mb-20">
+                                            <img class="mr-20" src="{% static 'assets/img/hero/avatar-2.webp' %}" alt="">
+                                            <p class="fw-500 fs-16 tp-text-common-white lh-130-per mb-0 d-inline-block">We have <b>250+</b><br>
+                                                customers in world-wide.</p>
+                                        </div>
+                                        <p class="fw-400 fs-20 tp-text-common-white mb-20">Awe-inspiring, Responsive, and Easy To Use Websites built to Suit your Business objectives. Let's build a Digital experience your users will love.</p>
+                                        <a href="{% url 'portfolio' %}" class="tp-left-right fw-500 fs-15 tp-text-common-white text-uppercase hover-text-white">
+                                            <span class="mr10 td-text d-inline-block mr-5">See Our Work</span>
+                                            <span class="tp-arrow-angle">
+                                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.41379 3.30208C5.97452 3.05821 10.6092 1.55558 14 0C12.4438 3.39014 10.9406 8.02425 10.6973 11.585L8.35765 6.59331L1.14783 13.8037C1.02165 13.9295 0.850656 14.0001 0.672431 14C0.539461 14 0.409486 13.9605 0.298934 13.8866C0.188382 13.8128 0.102217 13.7077 0.0513353 13.5849C0.000453949 13.462 -0.0128613 13.3269 0.013072 13.1965C0.0390053 13.066 0.103024 12.9462 0.197034 12.8522L7.40683 5.64241L2.41379 3.30208Z" fill="currentColor" />
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.41379 3.30208C5.97452 3.05821 10.6092 1.55558 14 0C12.4438 3.39014 10.9406 8.02425 10.6973 11.585L8.35765 6.59331L1.14783 13.8037C1.02165 13.9295 0.850656 14.0001 0.672431 14C0.539461 14 0.409486 13.9605 0.298934 13.8866C0.188382 13.8128 0.102217 13.7077 0.0513353 13.5849C0.000453949 13.462 -0.0128613 13.3269 0.013072 13.1965C0.0390053 13.066 0.103024 12.9462 0.197034 12.8522L7.40683 5.64241L2.41379 3.30208Z" fill="currentColor" />
+                                                </svg>
+                                            </span>
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="tp-hero-2-bottom-shape d-none d-sm-inline-block">
+                        <div class="p-relative">
+                            <img src="{% static 'assets/img/hero/hero-2/bottom-shape.webp' %}" alt="">
+                            <div class="tp-hero-2-bottom-scrool">
+                                <a href="#service" class="tp-smooth">
+                                    <svg width="22" height="30" viewBox="0 0 22 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="0.5" y="0.5" width="21" height="29" rx="10.5" stroke="black" />
+                                        <rect class="upslide-1" x="9" y="10" width="4" height="10" rx="2" fill="#030303" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="tp-about-area pt-150 pb-130 p-relative z-index-1">
+                        <img class="tp-about-ai-ring p-absolute" src="{% static 'assets/img/about/ai/ring.webp' %}" alt="">
+                        <div class="container-fluid container-1524">
+                            <div class="row align-items-center">
+                                <div class="col-lg-5">
+                                    <div class="tp-about-ai-subtitle mb-30 text-lg-center tp_fade_anim" data-delay=".3">
+                                        <span class="tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-black-5">/ Description /</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="tp-about-ai-content mb-30">
+                                        <h2 class="tp-about-ai-title fw-600 tp-ff-jakarta ls-m-4 d-flex align-items-start mb-35 tp_fade_anim" data-delay=".3">
+                                            <span class="title-slide-gradient">{{ website.name }}</span>
+</h2>
+    <style>
+      
+   /* FIX CLIPPED TEXT */
+
+.tp-about-ai-title {
+    overflow: visible !important;
+    line-height: 1.15 !important;
+}
+
+.title-slide-gradient {
+    overflow: visible !important;
+    line-height: 1.15 !important;
+    padding-bottom: 6px !important;
+    display: inline-block !important;
+    padding-right: 8px; 
+    font-size: 60px;
+    word-spacing: 0.2em !important;
+    letter-spacing: -0.01em !important;
+}
+/* Parent containers sometimes clip animated text */
+.col-lg-7,
+.tp-about-ai-content,
+.tp-about-ai-subtitle {
+    overflow: visible !important;
+}
+
+/* DARK BLACK + DARK BLUE TEXT GRADIENT */
+.title-slide-gradient {
+    background: linear-gradient(90deg, #000000 0%, #001a66 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Mobile Optimization */
+@media (max-width: 576px) {
+    .tp-about-ai-title {
+        display: block !important;
+        text-align: center;
+        font-size: 50px;
+        line-height: 1.2;
+    }
+
+    .title-slide-gradient {
+        display: inline-block;
+        font-size: 50px;
+    }
+
+}
+.add-title-gradient {
+    font-size: 48px;
+    line-height: 1.15;
+    background: linear-gradient(90deg, #000000 0%, #001a66 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+@media (max-width: 576px) { .add-title-gradient { font-size: 36px; } }
+
+.tp-about-ai-para img { max-width: 100%; height: auto; border-radius: 12px; margin: 20px 0; }
+.tp-about-ai-para figure.image { margin: 20px 0; }
+.tp-about-ai-para ul,
+.tp-about-ai-para ol {
+    font-size: 22px !important;
+    line-height: 1.5 !important;
+}
+.tp-about-ai-para ul li,
+.tp-about-ai-para ol li,
+.tp-about-ai-para ul li:last-child,
+.tp-about-ai-para ol li:last-child,
+.tp-about-ai-para ul li:last-of-type,
+.tp-about-ai-para ul li *,
+.tp-about-ai-para ol li * {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 22px !important;
+    line-height: 1.5 !important;
+    letter-spacing: normal !important;
+    margin-bottom: 0 !important;
+}
+.tp-about-ai-para ul li p,
+.tp-about-ai-para ol li p {
+    margin: 0 !important;
+}
+.tp-about-ai-para strong,
+.tp-about-ai-para b,
+.tp-about-ai-para ul li strong,
+.tp-about-ai-para ul li b,
+.tp-about-ai-para ol li strong,
+.tp-about-ai-para ol li b {
+    font-weight: 700 !important;
+    font-synthesis: weight !important;
+    color: #111 !important;
+}
+@media (max-width: 576px) {
+    .tp-about-ai-para ul,
+    .tp-about-ai-para ol,
+    .tp-about-ai-para ul li,
+    .tp-about-ai-para ul li *,
+    .tp-about-ai-para ol li,
+    .tp-about-ai-para ol li * {
+        font-size: 18px !important;
+    }
+}
+
+    </style>
+                                        <div class="tp_fade_anim" data-delay=".5">
+                                            <div class="tp-about-ai-para tp-ff-dm mb-55 fw-400 fs-22 ls-m-2 lh-150-per tp-text-common-black-6">
+                                                {{ website.description|safe }}
+                                        </div>
+                                        </div>
+                                        <div class="tp_fade_anim" data-delay=".7" data-fade-from="bottom" data-ease="bounce">
+                                            <a href="{% url 'about' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-common-black-6 lh-1 fs-16 fw-700 tp-ff-dm">
+                                                <span class="d-flex align-items-center justify-content-center">
+                                                    <span class="btn-text">Get started</span>
+                                                    <span class="btn-icon">
+                                                        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="btn-icon">
+                                                        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+{% if website.add_title or website.add_description %}
+<div class="tp-about-area pb-130 p-relative z-index-1">
+    <div class="container-fluid container-1524">
+        <div class="row align-items-start">
+            <div class="col-lg-5">
+                <div class="tp-about-ai-subtitle mb-30 text-lg-center">
+                    <span class="tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-black-5">/ More Details /</span>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                {% if website.add_title %}
+                <h2 class="tp-ff-jakarta fw-600 ls-m-4 mb-35 add-title-gradient">{{ website.add_title }}</h2>
+                {% endif %}
+                {% if website.add_description %}
+                <div class="tp-about-ai-para tp-ff-dm fw-400 fs-22 ls-m-2 lh-150-per tp-text-common-black-6">
+                    {{ website.add_description|safe }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+                    <div class="tp-banner-ai-thumb section-triger">
+                        <div class="box h-100">
+                            <img data-speed=".8" class="img-cover myimg" src="{{ website.image.url }}"  alt="">
+                            <div class="uncover">
+                                <div class="uncover_slice"></div>
+                                <div class="uncover_slice"></div>
+                                <div class="uncover_slice"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <style>
+                        .tp-portfolio-creative-wrap .tp-portfolio-creative-item {
+                            min-height: 280px;
+                            position: relative;
+                        }
+                        .tp-portfolio-creative-wrap .tp-portfolio-creative-link {
+                            position: absolute;
+                            inset: 0;
+                            z-index: 2;
+                        }
+                        .tp-portfolio-creative-wrap .tp-portfolio-creative-content {
+                            position: relative;
+                            z-index: 3;
+                        }
+                        @media (max-width: 991px) {
+                            .tp-portfolio-creative-wrap .tp-portfolio-creative-item {
+                                min-height: 350px;
+                            }
+                        }
+                        .tp-portfolio-creative-wrap {
+                            background: #000;
+                        }
+                        .tp-portfolio-mix-button-prev,
+                        .tp-portfolio-mix-button-next {
+                            color: #fff;
+                        }
+                        .tp-portfolio-creative-wrap .swiper-pagination-bullet .fp-arc-loader .path,
+                        .tp-portfolio-creative-wrap .swiper-pagination-bullet .fp-arc-loader circle {
+                            stroke: #fff !important;
+                            fill: #fff !important;
+                        }
+                        .tp-portfolio-creative-slider-main .swiper-pagination span svg circle {
+                            stroke: #fff !important;
+                            fill: #fff !important;
+                        }
+                    </style>
+                    <div id="services-section" class="tp-portfolio-creative-wrap fix p-relative">
+                        <div class="tp-portfolio-creative-slider-main">
+                            <div class="container-fluid container-1800">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="swiper tp-portfolio-creative-slider-active">
+                                            <div class="swiper-wrapper">
+                                                {% for s in services %}
+                                                <div class="swiper-slide">
+                                                    <div class="tp-portfolio-creative-item bg-position"
+                                                         data-background="{% if s.image %}{{ s.image.url }}{% else %}{% static 'assets/img/portfolio/mix/thumb.jpg' %}{% endif %}">
+                                                        <a class="tp-portfolio-creative-link" href="{% url 'service_detail' s.slug %}" aria-label="{{ s.name }}"></a>
+                                                        <div class="tp-portfolio-creative-content">
+                                                            <span class="tp-portfolio-slicer-category">Service</span>
+                                                            <h2 class="tp-portfolio-slicer-title">
+                                                                <a href="{% url 'service_detail' s.slug %}">{{ s.name }}</a>
+                                                            </h2>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tp-portfolio-mix-slider-navigation navigation-white overflow-hidden">
+                                <div class="container-fluid container-1800">
+                                    <div class="slider-nav">
+                                        <div class="tp-portfolio-mix-button-prev nav-icon">
+                                            <i class="fa-solid fa-angle-left"></i>Prev
+                                        </div>
+                                        <div class="tp-portfolio-mix-button-next nav-icon">
+                                            Next<i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="tp-service-area tp-bg-common-black pt-90 pb-250">
+                        <div class="container-fluid p-0">
+                            <div class="tp-service-pp-title-box">
+                                <div class="row">
+                                    <div class="col-lg-5 col-12">
+                                        <div class="tp-about-pp-title-wrap mb-40">
+                                            <span class="tp-section-pp-subtitle mb-15 tp-ff-heading fw-500 fs-18 tp-text-common-white d-inline-block">Website Services</span>
+                                            <h2 class="tp-section-pp-title fw-500 fs-80 fs-xl-65 fs-md-40 fs-xs-30 text-uppercase tp-text-common-white lh-1 mb-0">
+                                                Working Process
+                                            </h2>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-7 col-12">
+                                        <div class="tp-about-pp-title-wrap mb-20 text-lg-end text-start pt-lg-45">
+                                            <h2 class="tp-section-pp-title fw-400 fs-50 fs-lg-42 fs-xs-30 lh-120-per tp_text_invert">
+                                                Working Process <br>Included In This <br> Website
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tp-service-pp-pin">
+                                {% for s in website_services %}
+                                <div class="tp-service-pp-item tp-service-pp-panel">
+                                    <div class="row">
+                                        <div class="col-xxl-3 col-xl-2 col-lg-1 col-md-1 service-col-number">
+                                            <div class="tp-service-pp-number">
+                                                <span class="fw-500 fs-20 tp-text-common-white text-uppercase">
+                                                    {{ forloop.counter|stringformat:"02d" }}.
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-9 col-xl-10 col-lg-11 col-md-11 service-col-content">
+                                            <div class="tp-service-pp-content">
+                                                <h4 class="tp-section-title text-uppercase tp-text-common-white fs-80 fs-xl-65 fs-md-40 fw-500 mb-55">
+                                                    <span class="tp_text_invert">{{ s.heading }}</span>
+                                                </h4>
+                                                <p class="fs-18 tp-text-grey-2 mb-55">
+                                                    {{ s.description|safe }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="tp-service-mobile-dots" aria-label="Service slide pagination"></div>
+                        </div>
+                    </div>
+                    <style>
+                        .tp-service-pp-description {
+                            margin-bottom: 60px;
+                        }
+
+                        .tp-service-pp-desc-text p {
+                            color: var(--tp-grey-2);
+                            margin-bottom: 18px;
+                            line-height: 1.6;
+                        }
+
+                        .tp-service-pp-desc-text strong {
+                            color: var(--tp-common-white);
+                            font-weight: 700;
+                        }
+
+                        .tp-service-pp-desc-text ul {
+                            margin: 0 0 20px 20px;
+                            padding: 0;
+                        }
+
+                        .tp-service-pp-desc-text li {
+                            margin-bottom: 12px;
+                            color: var(--tp-grey-2);
+                        }
+
+                        .tp-service-pp-desc-text a {
+                            color: var(--tp-common-white);
+                            text-decoration: underline;
+                        }
+
+                        .tp-service-pp-btn .tp-btn-white:hover {
+                            background-color: transparent !important;
+                            color: #fff !important;
+                            border-color: #fff !important;
+                        }
+
+                        .tp-service-area .tp-service-pp-pin .tp-service-pp-thumb {
+                            width: min(100%, 430px);
+                            margin-left: auto;
+                        }
+
+                        .tp-service-area .tp-service-pp-pin .tp-service-pp-thumb .service-pp-thumb-img {
+                            width: 100%;
+                            aspect-ratio: 4 / 3;
+                            object-fit: cover;
+                            object-position: center;
+                            border-radius: 18px;
+                            display: block;
+                        }
+
+                        .tp-service-pp-btn-mobile,
+                        .tp-service-mobile-dots {
+                            display: none;
+                        }
+
+                        @media (max-width: 991px) {
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll {
+                                display: flex;
+                                gap: 14px;
+                                overflow-x: auto;
+                                overflow-y: hidden;
+                                scroll-snap-type: x mandatory;
+                                scroll-padding-left: 16px;
+                                -webkit-overflow-scrolling: touch;
+                                padding: 0 16px 8px 16px;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll::-webkit-scrollbar {
+                                height: 5px;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item {
+                                flex: 0 0 88vw;
+                                max-width: 460px;
+                                scroll-snap-align: start;
+                                border: 1px dashed #8d838373;
+                                border-radius: 18px;
+                                display: flex;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item:last-child {
+                                border-bottom: 1px dashed #8d838373;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item .row {
+                                margin: 0;
+                                width: 100%;
+                                display: flex;
+                                flex-direction: column;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-item [class*="col-"] {
+                                padding-left: 0;
+                                padding-right: 0;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-content .tp-service-pp-content {
+                                display: flex;
+                                flex-direction: column;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-content .tp-service-pp-content h4 {
+                                margin-bottom: 14px !important;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-content .tp-service-pp-content p {
+                                margin-bottom: 0 !important;
+                                display: -webkit-box;
+                                -webkit-line-clamp: 3;
+                                -webkit-box-orient: vertical;
+                                overflow: hidden;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .service-col-media {
+                                margin-top: 14px;
+                            }
+
+                            .tp-service-area .tp-service-mobile-dots {
+                                display: none;
+                            }
+
+                            .tp-service-area .tp-service-mobile-dot {
+                                width: 8px;
+                                height: 8px;
+                                border-radius: 50%;
+                                border: 0;
+                                background: rgba(255, 255, 255, 0.35);
+                                padding: 0;
+                                transition: all 0.25s ease;
+                            }
+
+                            .tp-service-area .tp-service-mobile-dot.active {
+                                width: 22px;
+                                border-radius: 999px;
+                                background: #1b56d2;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin .tp-service-pp-thumb {
+                                width: 100%;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-content > .tp-service-pp-btn {
+                                display: none !important;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin .tp-service-pp-thumb .service-pp-thumb-img {
+                                aspect-ratio: 16 / 10;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-thumb {
+                                position: relative;
+                                margin-top: 18px;
+                                text-align: left !important;
+                                display: flex;
+                                flex-direction: column;
+                                justify-content: flex-end;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-pp-btn-mobile {
+                                display: flex;
+                                align-items: center;
+                                gap: 8px;
+                                margin-top: 10px;
+                                flex-wrap: nowrap;
+                            }
+
+                            .tp-service-area .tp-service-pp-pin.is-mobile-scroll .tp-service-mobile-btn {
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                height: 34px;
+                                min-width: 108px;
+                                padding: 0 12px;
+                                border-radius: 999px;
+                                border: 1px solid rgba(255, 255, 255, 0.35);
+                                background: rgba(1, 13, 41, 0.82);
+                                color: #fff;
+                                font-size: 11px;
+                                font-weight: 600;
+                                letter-spacing: 0.02em;
+                                text-transform: uppercase;
+                                text-decoration: none;
+                                white-space: nowrap;
+                            }
+
+                            .tp-service-area {
+                                padding-bottom: 120px !important;
+                            }
+
+                            .tp-service-area .tp-service-pp-item {
+                                padding: 28px 16px;
+                            }
+
+                            .tp-service-area .tp-service-pp-content h4 {
+                                margin-bottom: 20px !important;
+                            }
+
+                            .tp-service-area .tp-service-pp-content p {
+                                margin-bottom: 24px !important;
+                            }
+
+                            .tp-service-area .tp-service-pp-content .tp-service-pp-btn {
+                                padding-bottom: 0 !important;
+                                flex-wrap: wrap;
+                            }
+
+                            .tp-service-area .tp-service-pp-content .tp-service-pp-btn .tp-btn-lg {
+                                width: 100%;
+                                justify-content: center;
+                            }
+
+                            .tp-service-area .tp-service-pp-thumb {
+                                margin-top: 22px;
+                                text-align: left !important;
+                            }
+                        }
+                    </style>
+
+                                <div class="tp-testimonial-area pt-155 tp-bg-common-white pb-120 p-relative z-index-1">
+    <img class="tp-testimonial-ai-shape p-absolute" src="{% static 'assets/img/pricing/shape.webp' %}" alt="">
+    <div class="container-fluid container-1524">
+        <div class="row align-items-end mb-35">
+            <div class="col-lg-7">
+                <div class="tp-testimonial-ai-title-wrap mb-40">
+                    <span class="tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-black-5 mb-10 d-inline-block tp_fade_anim" data-delay=".3">/ Our Testimonial /</span>
+                    <h2 class="tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-jakarta tp-text-common-black-6 tp_fade_anim" data-delay=".5">
+                        What People Say
+                    </h2>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="d-flex justify-content-lg-end tp_fade_anim" data-delay=".7" data-fade-from="bottom" data-ease="bounce">
+                    <div class="tp-testimonial-it-ratings-wrap d-flex align-items-center mb-50">
+                        <span class="mr-15">
+                            <svg width="34" height="38" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M34 31.2752C30.4497 35.2736 25.2088 37.8026 19.3628 37.8026C8.66901 37.8026 0 29.3402 0 18.9013C0 8.4624 8.66901 0 19.3628 0C25.2087 0 30.4495 2.52892 33.9998 6.52719L28.4236 11.2411C26.2258 8.76607 22.9816 7.20058 19.3628 7.20058C12.7428 7.20058 7.37627 12.4392 7.37627 18.9014C7.37627 25.3636 12.7428 30.6022 19.3628 30.6022C22.9818 30.6022 26.2262 29.0366 28.4239 26.5613L34 31.2752Z" fill="#10302A"/>
+                                <path d="M19.3625 25.2024C22.927 25.2024 25.8167 22.3816 25.8167 18.902C25.8167 15.4224 22.927 12.6016 19.3625 12.6016C15.7979 12.6016 12.9082 15.4224 12.9082 18.902C12.9082 22.3816 15.7979 25.2024 19.3625 25.2024Z" fill="#EF2B10"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="tp-testimonial-it-icon d-flex align-items-center">
+                                <span class="tp-ff-inter fw-600 fs-16 lh-1 ls-m-4 text-uppercase tp-text-common-black-1 mr-10">5/5 </span>
+                                <div class="tp-testimonial-it-star lh-1">
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                    <i class="fa-solid fa-star-sharp"></i>
+                                </div>
+                            </div>
+                            <span class="tp-ff-inter fw-500 fs-13 ls-m-1 tp-text-common-black-1 lh-1">Based on 24 reviews on Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 p-relative">
+                <div class="swiper tp-testimonial-ai-slide-active">
+                    <div class="swiper-wrapper slide-transtion">
+                        
+                        {% for rev in testimonials %}
+                        <div class="swiper-slide tp-bg-common-white">
+                            <div class="row align-items-center">
+                                <div class="col-xxl-5 col-xl-4">
+                                    <div class="tp-testimonial-ai-avatar mb-30 text-center">
+                                        <img src="{{ rev.client_image.url }}" alt="{{ rev.client_name }}"
+                                            style="width:220px; height:220px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 15px auto;">
+
+                                        <h3 class="tp-ff-jakarta fw-600 fs-28 ls-m-3 tp-text-common-black-5 mb-10" 
+                                            style="margin: 0; text-align: center;">
+                                            {{ rev.client_name }}
+                                        </h3>
+
+                                        <span class="tp-testimonial-ai-profeson d-inline-block tp-round-36 tp-bg-common-black-5 tp-ff-dm fw-500 fs-18 ls-m-2 tp-text-grey-5" 
+                                            style="display:inline-block; margin-top:5px; text-align:center;">
+                                            {{ rev.designation }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-xxl-7 col-xl-8">
+                                    <div class="tp-testimonial-ai-content ml-35 mr-60">
+                                        <div class="d-sm-flex">
+                                            <span class="mr-30">
+                                                <svg width="60" height="48" viewBox="0 0 60 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M12.3589 19.1764C13.0909 14.575 18.8427 9.65983 23.3395 9.55525C23.6532 9.55525 23.967 9.45068 24.1761 9.24152C24.3853 9.13694 24.5944 9.03237 24.699 8.71863C26.2677 5.79047 25.431 3.48977 22.8166 1.60738C19.7839 -0.588741 14.9733 1.60738 12.568 3.59435C6.50256 8.61406 0.332502 17.2938 0.646233 25.5556C-0.399539 31.0983 -0.190385 37.0591 1.37827 41.9742C2.42405 45.1115 5.45679 46.6802 8.5941 46.8893C11.7314 47.0987 18.2152 48.0397 21.0388 46.1575C23.8624 44.2749 24.0715 40.6147 24.3853 37.4776C24.699 34.0265 25.6402 27.5425 22.712 24.8235C19.7839 22.2091 11.4177 25.0327 12.3589 19.1764ZM46.8694 19.1764C47.6014 14.575 53.353 9.65983 57.85 9.55525C58.1637 9.55525 58.4774 9.45068 58.6866 9.24152C58.8959 9.13694 59.1049 9.03237 59.2097 8.71863C60.7783 5.79047 59.9417 3.48977 57.3273 1.60738C54.2945 -0.588741 49.484 1.60738 47.0785 3.59435C41.0131 8.61406 34.843 17.294 35.1567 25.5556C34.111 31.0983 34.3201 37.0591 35.8886 41.9742C36.9344 45.1115 39.9671 46.6802 43.1046 46.8893C46.2419 47.0987 52.7257 48.0397 55.5493 46.1575C58.3727 44.2749 58.582 40.6147 58.8958 37.4776C59.2095 34.0265 60.1507 27.5425 57.2225 24.8235C54.2944 22.2091 45.8236 25.0327 46.8694 19.1764Z" fill="#111112"/>
+                                                </svg>
+                                            </span>
+
+                                            <div class="position-relative w-100">
+                                                <p class="pt-10 tp-ff-dm fw-400 fs-32 fs-sm-25 fs-xs-20 ls-m-4 lh-150-per tp-text-border-2 mb-0">
+                                                    {{ rev.review|safe }}
+                                                </p>
+                                                
+                                                <span class="position-absolute" style="bottom: 0; right: 0;  transform: translateY(30%);">
+                                                    <svg width="60" height="47" viewBox="0 0 60 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M47.6411 27.9464C46.9091 32.5172 41.1573 37.3997 36.6605 37.5036C36.3468 37.5036 36.033 37.6075 35.8239 37.8153C35.6147 37.9191 35.4056 38.023 35.301 38.3347C33.7323 41.2434 34.569 43.5288 37.1834 45.3987C40.2161 47.5802 45.0267 45.3987 47.432 43.4249C53.4974 38.4386 59.6675 29.8165 59.3538 21.6096C60.3995 16.1036 60.1904 10.1825 58.6217 5.3C57.576 2.18351 54.5432 0.625275 51.4059 0.417507C48.2686 0.209576 41.7848 -0.725197 38.9612 1.14452C36.1376 3.01458 35.9285 6.65047 35.6147 9.76678C35.301 13.1949 34.3598 19.6358 37.288 22.3367C40.2161 24.9338 48.5823 22.129 47.6411 27.9464ZM13.1306 27.9464C12.3986 32.5172 6.64701 37.3997 2.15002 37.5036C1.83628 37.5036 1.52255 37.6075 1.3134 37.8153C1.10408 37.9191 0.895092 38.023 0.79034 38.3347C-0.778316 41.2434 0.0583 43.5288 2.67273 45.3987C5.70547 47.5802 10.516 45.3987 12.9215 43.4249C18.9869 38.4386 25.157 29.8163 24.8433 21.6096C25.889 16.1036 25.6799 10.1825 24.1114 5.3C23.0656 2.18351 20.0329 0.625275 16.8954 0.417507C13.7581 0.209576 7.2743 -0.725197 4.45071 1.14452C1.6273 3.01458 1.41798 6.65047 1.10424 9.76678C0.790512 13.1949 -0.150684 19.6358 2.77748 22.3367C5.70564 24.9338 14.1764 22.129 13.1306 27.9464Z" fill="#111112"/>
+                                                    </svg>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                    </div>
+
+                    <div class="tp-testimonial-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Wait for DOM to be fully loaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTestimonialSlider);
+    } else {
+        initTestimonialSlider();
+    }
+    
+    function initTestimonialSlider() {
+        // Only target the specific testimonial slider
+        var testimonialSlider = document.querySelector('.tp-testimonial-ai-slide-active');
+        
+        if (!testimonialSlider) {
+            console.warn('Testimonial slider not found');
+            return;
+        }
+        
+        // Check if Swiper is already initialized on this element
+        if (testimonialSlider.swiper) {
+            testimonialSlider.swiper.destroy(true, true);
+        }
+        
+        // Count total slides
+        var totalSlides = testimonialSlider.querySelectorAll('.swiper-slide').length;
+        
+        // Initialize Swiper only for testimonial section
+        var testimonialSwiper = new Swiper('.tp-testimonial-ai-slide-active', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: false,
+            autoplay: {
+                delay: 6000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            },
+            speed: 1000,
+            pagination: {
+                el: '.tp-testimonial-ai-slide-active .tp-testimonial-pagination',
+                clickable: true,
+                dynamicBullets: false,
+                renderBullet: function (index, className) {
+                    return '<span class="' + className + '" data-index="' + index + '"></span>';
+                }
+            },
+            watchSlidesProgress: true,
+            watchSlidesVisibility: true,
+            observer: true,
+            observeParents: true,
+            on: {
+                init: function() {
+                    console.log('Testimonial slider initialized with ' + totalSlides + ' slides');
+                },
+                slideChange: function() {
+                    console.log('Current slide: ' + (this.activeIndex + 1) + ' of ' + totalSlides);
+                },
+                reachEnd: function() {
+                    var swiper = this;
+                    setTimeout(function() {
+                        swiper.autoplay.stop();
+                        swiper.slideTo(0, 1000);
+                        setTimeout(function() {
+                            swiper.autoplay.start();
+                        }, 1000);
+                    }, 6000);
+                }
+            }
+        });
+    }
+})();
+</script>
+
+<style>
+/* Testimonial pagination styling - scoped to testimonial section only */
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination {
+    text-align: center;
+    position: relative;
+    margin-top: 50px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: #d1d5db;
+    opacity: 0.4;
+    margin: 0;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    display: inline-block;
+}
+
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination .swiper-pagination-bullet:hover {
+    opacity: 0.7;
+    transform: scale(1.15);
+}
+
+.tp-testimonial-ai-slide-active .tp-testimonial-pagination .swiper-pagination-bullet-active {
+    background: #111112;
+    opacity: 1;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: scale(1.4);
+}
+
+/* Ensure content doesn't break - scoped to testimonial only */
+.tp-testimonial-ai-slide-active .tp-testimonial-ai-content p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Smooth transitions - scoped to testimonial only */
+.tp-testimonial-ai-slide-active .swiper-slide {
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.tp-testimonial-ai-slide-active .swiper-slide-active {
+    opacity: 1;
+}
+
+/* Prevent layout shifts */
+.tp-testimonial-ai-slide-active {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Position closing quotation at top right */
+.tp-testimonial-ai-slide-active .position-relative {
+    position: relative;
+}
+
+.tp-testimonial-ai-slide-active .position-absolute {
+    position: absolute;
+}
+
+.tp-testimonial-ai-slide-active .w-100 {
+    width: 100%;
+}
+</style>
+
+
+                     <div class="tp-cta-area tp-bg-common-black-5 section-m-spacing pt-120 p-relative z-index-1">
+                        <img class="tp-faq-ai-noise" src="{% static 'assets/img/body/noise.webp' %}" alt="">
+                        <div class="container-fluid container-1824">
+                            <div class="tp-cta-ai-bg bg-position tp-image-distortion z-index-1" data-background="{% static 'assets/img/service/ai/five.jpg' %}">
+                                <div class="row justify-content-center">
+                                    <div class="col-12">
+                                        <div class="tp-cta-ai-wrap text-center">
+                                            <h2 class="tp-ff-inter fw-600 fs-62 fs-md-50 fs-sm-40 fs-xs-30 ls-m-4 lh-120-per tp-text-grey-5 mb-65 tp_fade_anim" data-delay=".3">
+                                                Transform Ideas into <br>Intelligent Solutions with Us
+                                            </h2>
+                                            <div class="tp_fade_anim" data-delay=".5" data-fade-from="bottom" data-ease="bounce">
+                                                <a href="{% url 'contact' %}" class="tp-btn-ai tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                                                    <span class="d-flex align-items-center justify-content-center">
+                                                        <span class="btn-text">Get Starteed Now</span>
+                                                        <span class="btn-icon">
+                                                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                            </svg>
+                                                        </span>
+                                                        <span class="btn-icon">
+                                                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                            </svg>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tp-blog-area pt-155 tp-bg-common-black-5 section-m-spacing p-relative z-index-1 pb-130">
+                        <div class="container-fluid container-1524">
+                            <div class="row align-items-end mb-40">
+                                <div class="col-lg-8">
+                                    <div class="tp-testimonial-ai-title-wrap mb-30">
+                                        <span class="text-anim tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-grey-5 mb-10 d-inline-block">/ Our Blog /</span>
+                                        <h2 class="text-anim tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-jakarta tp-text-grey-5">
+                                            Insights, Ideas & Inspiration for Brands That Mean Business
+                                        </h2>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="tp-service-ai-btn mb-40 text-lg-end tp_fade_anim" data-delay=".5" data-fade-from="top" data-ease="bounce">
+                                        <a href="{% url 'blog' %}" class="tp-btn-ai careers-btn tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm">
+                                            <span class="d-flex align-items-center justify-content-center">
+                                                <span class="btn-text">See All Blogs</span>
+                                                <span class="btn-icon ml-10">
+                                                    <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="btn-icon">
+                                                    <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                {% for blog in blogs %}
+                                <div class="col-xl-4 col-lg-6 col-md-6 d-flex">
+                                    <div class="tp-blog-ai-item tp-round-24 mb-30 tp_fade_anim w-100 d-flex flex-column" data-delay=".4" data-fade-from="left" data-ease="bounce" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                                        <a href="{% url 'blog_details' blog.slug %}" class="tp-round-24 w-100 tp--hover-item fix p-relative d-inline-block" style="flex-shrink: 0;">
+                                            <div class="tp-blog-ai-thumb w-100 tp--hover-img tp-round-24" data-displacement="{% static 'assets/img/blog/ai/thumb.webp' %}" data-intensity="0.6" data-speedin="1" data-speedout="1">
+                                                {% if blog.image %}
+                                                    <img class="tp-round-24 w-100" src="{{ blog.image.url }}" alt="{{ blog.name }}" style="width: 100%; height: 350px; object-fit: cover; border-radius: 10px;">
+                                                {% else %}
+                                                    <img class="tp-round-24 w-100" src="{% static 'assets/img/blog/default.jpg' %}" alt="No image" style="width: 100%; height: 400px; object-fit: cover; border-radius: 10px;">
+                                                {% endif %}
+                                            </div>
+                                        </a>
+                                        <div class="tp-blog-ai-content d-flex flex-column justify-content-between" style="flex-grow: 1; height: 100%;">
+                                            <div>
+                                                <span class="tp-blog-ai-dates tp-round-32 tp-ff-dm mb-15 fw-500 fs-16 tp-text-grey-5 d-inline-block">
+                                                    <svg class="mr-5" width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0 12.0683C0.000926244 12.8416 0.308512 13.5829 0.855289 14.1297C1.40207 14.6765 2.14339 14.984 2.91665 14.985H11.0833C11.8565 14.984 12.5978 14.6765 13.1446 14.1297C13.6914 13.5829 13.999 12.8416 13.9999 12.0683V6.81836H0V12.0683Z" fill="currentColor"/>
+                                                    </svg>
+                                                    {{ blog.created_date|date:"M d, Y" }}
+                                                </span>
+                                                <h4 class="tp-blog-ai-title tp-ff-jakarta fs-24 fs-md-22 lh-140-per ls-m-4 tp-text-grey-5">
+                                                    <a href="{% url 'blog_details' blog.slug %}" class="underline-white">{{ blog.name }}</a>
+                                                </h4>
+                                            </div>
+                                            <div class="tp-blog-ai-btn d-flex justify-content-between mt-auto pt-3">
+                                                <a href="{% url 'blog_details' blog.slug %}" class="tp-btn-switch-2-animation p-relative hover-text-white d-inline-block text-uppercase tp-text-grey-5 lh-1 fs-16 fw-700 tp-ff-dm">
+                                                    <span class="d-flex align-items-center justify-content-center">
+                                                        <span class="btn-text">Read More</span>
+                                                        <span class="btn-icon">
+                                                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                            </svg>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tp-faq-area tp-bg-common-black-5 pt-155 pb-100 p-relative z-index-1">
+                        <div class="container">
+                            <div class="row align-items-end mb-35">
+                                <div class="col-lg-8">
+                                    <div class="tp-faq-ai-title-wrap mb-0">
+                                        <span class="text-anim tp-ff-inter fw-500 fs-18 ls-m-4 tp-text-common-white mb-10 d-inline-block">/ FAQ /</span>
+                                        <h2 class="text-anim tp-section-ai-title fs-72 fs-xl-65 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-jakarta tp-text-common-white">
+                                            Explore Answers to<br>Our Most Asked Questions
+                                        </h2>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 text-lg-end mt-40 mt-lg-0">
+                                    <div class="tp_fade_anim" data-delay=".5" data-fade-from="right" data-ease="bounce">
+                                        <a href="{% url 'contact' %}" class="tp-btn-ai faq-large-btn tp-btn-switch-2-animation p-relative d-inline-block text-uppercase lh-1 fw-700 tp-ff-dm">
+                                            <span class="d-flex align-items-center justify-content-center">
+                                                <span class="btn-text">Ask a Question</span>
+                                                <span class="btn-icon ml-10">
+                                                    <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="btn-icon">
+                                                    <svg width="24" height="14" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% if website.faqs.all %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="tp-faq-wrap tp-faq-cst-tab-content tp-faq-ai-tab-content">
+                                        <div class="accordion mb-60" id="general_faqaccordion">
+                                            {% for faq in website.faqs.all %}
+                                            <div class="accordion-item tp_fade_anim" data-delay=".3">
+                                                <h2 class="accordion-header p-relative" id="order_{{ forloop.counter }}">
+                                                    <button class="tp-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#order__collapse_{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="order__collapse_{{ forloop.counter }}">
+                                                        <span class="tp-faq-ai-count">{{ forloop.counter|stringformat:"02d" }}</span>
+                                                        {{ faq.question }}
+                                                        <span class="accordion-btn"></span>
+                                                    </button>
+                                                </h2>
+                                                <div id="order__collapse_{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" aria-labelledby="order_{{ forloop.counter }}" data-bs-parent="#general_faqaccordion">
+                                                    <div class="accordion-body tp-faq-details-para">
+                                                        <p>{{ faq.answer|safe }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="tp-no-faq-message text-center py-50">
+                                <p class="tp-ff-inter fw-500 fs-18 tp-text-common-black-5 opacity-7">No FAQs available at the moment.</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <style>
+                        .faq-large-btn {
+                            padding: 22px 50px !important;
+                            font-size: 18px !important;
+                            border-radius: 60px !important;
+                            background-color: #001448 !important;
+                            color: #ffffff !important;
+                            border: none !important;
+                            display: inline-flex !important;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+                            transition: all 0.3s ease-in-out !important;
+                            overflow: hidden;
+                        }
+
+                        .faq-large-btn .btn-text,
+                        .faq-large-btn svg path {
+                            color: #ffffff !important;
+                            fill: #ffffff !important;
+                        }
+
+                        .faq-large-btn:hover {
+                            background-color: #0a45b5 !important;
+                            color: #ffffff !important;
+                            transform: translateY(-5px);
+                            box-shadow: 0 15px 40px rgba(10, 69, 181, 0.4) !important;
+                        }
+
+                        @keyframes btn-pulse {
+                            0% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+                            50% { box-shadow: 0 10px 35px rgba(0, 20, 72, 0.4); }
+                            100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+                        }
+
+                        .faq-large-btn {
+                            animation: btn-pulse 3s infinite ease-in-out;
+                        }
+
+                        @media (max-width: 991px) {
+                            .faq-large-btn {
+                                padding: 18px 40px !important;
+                                font-size: 16px !important;
+                                margin-bottom: 20px !important;
+                                width: auto;
+                            }
+                        }
+                    </style>
+
+                                  </main>
+                <div class="tp-brand-area tp-brand-cst-spacing tp-bg-common-white z-index-1 p-relative">
+               <div class="tp-section-title-area text-center pb-40">
+   <h2 class="fw-600 fs-50 tp-ff-dm tp-text-common-black-1">
+      Our Trusted Partners
+   </h2>
+   <p class="tp-ff-dm fs-18 tp-text-common-3 mt-10">
+      Brands that believe in our digital expertise and continue to grow with us.
+   </p>
+</div>
+               <div class="container-fluid container-1524">
+                  <div class="row">
+                     <div class="tp-brand-wrap">
+                        <div class="swiper tp-brand-slide-active">
+                           <div class="swiper-wrapper slide-transtion">
+                              {% for client in client_logos %}
+                              <div class="swiper-slide">
+                                 <div class="tp-brand-item">
+                                    <a href="#">
+                                      
+                                       <img src="{{ client.logo.url }}" alt="">
+                                    </a>
+                                 </div>
+                              </div>
+                              {% endfor %}
+                              
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <style>
+               /* Brand Section Fix */
+.tp-brand-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    min-height: 140px; /* ensures equal height for all items */
+}
+
+/* Brand Section Updated Size */
+.tp-brand-item img {
+    width: 150px; /* Previously 120px */
+    height: 75px; /* Previously 60px */
+    object-fit: contain;
+    margin-top: 10px;
+}
+
+.tp-brand-item p {
+    font-size: 18px; /* Previously 16px */
+    font-weight: 700; /* Slightly bolder for better emphasis */
+    text-align: center;
+    margin: 0;
+    line-height: 1.25;
+}
+
+/* Make swiper slide centered properly */
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+}
+
+            </style>
+
+<footer>
+    
+    <div class="tp-footer-area pt-155 bg-position" data-background="{% static 'assets/img/footer/ai/bg.webp' %}">
+        <div class="container-fluid container-1524">
+            <div class="row">
+                
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-widget mb-40 tp_fade_anim" data-delay=".3">
+                        <h5 class="tp-ff-jakarta fw-600 fs-18 lh-140-per ls-m-2 text-uppercase tp-text-common-black-5 mb-15">Verify Certificate</h5>
+                        <p class="tp-ff-dm fs-15 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 mb-20">
+                            Enter your certificate ID to verify authenticity
+                        </p>
+
+                        <form method="post" action="{% url 'verify_certificate' %}" class="tp-footer-verify-form mb-20">
+                            {% csrf_token %}
+                            <div class="tp-footer-verify-input-wrap mb-15">
+                                <input 
+                                    type="text" 
+                                    name="id1" 
+                                    placeholder="Certificate ID" 
+                                    class="tp-footer-verify-input w-100 tp-ff-dm fw-400 fs-15 ls-m-2 tp-text-common-black-5"
+                                    style="padding: 12px 15px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff;"
+                                    autocomplete="off"
+                                    required
+                                >
+                            </div>
+                            <button type="submit" class="tp-footer-verify-btn w-100 tp-ff-dm fw-600 fs-15 text-uppercase tp-text-common-white" 
+                                    style="padding: 12px; background: #111112; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">
+                                <span class="d-flex align-items-center justify-content-center gap-2">
+                                    <span>Verify Now</span>
+                                    <svg width="16" height="10" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <p class="tp-ff-dm fs-13 ls-m-1 tp-text-common-black-5 opacity-6 d-flex align-items-start gap-1">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="min-width: 14px; margin-top: 2px;">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>All certificates are cryptographically secured</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-widget mb-40 tp_fade_anim" data-delay=".5">
+                        <h5 class="tp-ff-jakarta fw-600 fs-18 lh-140-per ls-m-2 text-uppercase tp-text-common-black-5 mb-15">Location</h5>
+                        <a href="#" class="tp-ff-dm fs-18 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 underline-black">
+                            5/257A8, FACT Kalamassery <br> Kochi, Kerala 683104, India
+                        </a>
+                        
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-menu mb-40 tp_fade_anim" data-delay=".7">
+                        <ul>
+                            <li>
+                                <a href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li class="has-dropdown">
+                                <a href="{% url 'careers' %}" class="career-nav-link">
+                                    Careers
+                                    {% if career_job_count > 0 %}
+                                    <span class="hiring-badge">Hiring</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'portfolio' %}">Portfolio</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-ai-widget mb-40 tp_fade_anim" data-delay=".9">
+                        <h5 class="tp-ff-jakarta fw-600 fs-18 lh-140-per ls-m-2 text-uppercase tp-text-common-black-5 mb-15">Contact</h5>
+                        <div class="mb-10">
+                            <a href="tel:+918590627934" class="tp-ff-dm fs-18 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 underline-black">+91 8590627934</a>
+                        </div>
+                        <div class="mb-25">
+                            <a href="mailto:support@vynzora.com" class="tp-ff-dm fs-18 lh-140-per ls-m-2 tp-text-common-black-5 opacity-8 underline-black">support@vynzora.com</a>
+                        </div>
+
+                        <div class="tp-footer-wd-social tp-footer-ai-social d-flex">
+                            <div class="tp_fade_anim" data-delay=".9" data-fade-from="top" data-ease="bounce">
+                                <a href="https://www.linkedin.com/company/vynzora/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </a>
+                            </div>
+                            <div class="tp_fade_anim" data-delay=".7" data-fade-from="top" data-ease="bounce">
+                                <a href="https://www.instagram.com/vynzora/?hl=en" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                            </div>
+                            <div class="tp_fade_anim" data-delay=".5" data-fade-from="top" data-ease="bounce">
+                                <a href="https://www.facebook.com/profile.php?id=61566425547531" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                            </div>
+                            <div class="tp_fade_anim" data-delay=".3" data-fade-from="top" data-ease="bounce">
+                                <a href="https://wa.me/918590627934" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="tp-footer-ai-title-wrap text-center pt-35 pb-80 tp_fade_anim" data-fade-from="top" data-delay=".7" data-ease="bounce">
+                        <h2 class="tp-footer-ai-bigtitle tp-ff-jakarta fw-800 text-uppercase tp-text-common-black-5">
+                            <a href="#" class="text-scale-anim">Vynzora</a>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tp-footer-ai-copyright-border">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="tp-footer-ai-copyright text-start">
+                            <p class="tp-ff-dm fw-500 tp-text-common-black-5">
+                                <span>
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0.875 7C0.875 8.62445 1.52031 10.1824 2.66897 11.331C3.81763 12.4797 5.37555 13.125 7 13.125C8.62445 13.125 10.1824 12.4797 11.331 11.331C12.4797 10.1824 13.125 8.62445 13.125 7C13.125 5.37555 12.4797 3.81763 11.331 2.66897C10.1824 1.52031 8.62445 0.875 7 0.875C5.37555 0.875 3.81763 1.52031 2.66897 2.66897C1.52031 3.81763 0.875 5.37555 0.875 7ZM14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7ZM7.12775 4.368C6.06725 4.368 5.44162 5.173 5.44162 6.55725V7.48475C5.44162 8.85938 6.05675 9.639 7.12775 9.639C7.98438 9.639 8.56363 9.12625 8.64062 8.39825H9.77375V8.47962C9.68625 9.74662 8.589 10.6383 7.1225 10.6383C5.29288 10.6383 4.26213 9.46925 4.26213 7.48563V6.54675C4.26213 4.56838 5.313 3.3635 7.12337 3.3635C8.59425 3.3635 9.6915 4.28575 9.77375 5.614V5.691H8.64062C8.56363 4.92188 7.96863 4.368 7.12775 4.368Z" fill="#111112"/>
+                                    </svg>
+                                </span>
+                                <span id="currentYear"></span> Vynzora. All Rights Reserved.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-md-end text-start">
+                            <a href="{% url 'terms_and_conditions' %}" class="tp-ff-dm fw-500 tp-text-common-black-5 me-3">
+                                Terms & Conditions
+                            </a>
+                            <span class="tp-text-common-black-5">|</span>
+                            <a href="{% url 'privacy_and_policy' %}" class="tp-ff-dm fw-500 tp-text-common-black-5 ms-3">
+                                Privacy Policy
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</footer>
+
+  <style>
+     /* Reduce overall padding */
+.tp-brand-area {
+  padding-top: 100px !important;   /* was larger before */
+  padding-bottom: 80px !important;
+}
+
+/* Subtitle spacing adjustment */
+.tp-section-title-area {
+  margin-bottom: 30px !important; /* reduced from 40px */
+}
+
+/* Brand card styling */
+.tp-brand-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  background-color: #fff;
+  border-radius: 10px;
+  min-height: 120px; /* previously 140px — now tighter */
+}
+
+/* Logo size increased slightly */
+.tp-brand-item img {
+  width: 165px;  /* previously 150px */
+  height: 95px;  /* previously 75px */
+  object-fit: contain;
+  transition: .3s ease;
+}
+
+/* Optional hover effect (clean + premium) */
+.tp-brand-item img:hover {
+  transform: scale(1.05);
+  opacity: .9;
+}
+
+/* Swiper alignment */
+.swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+            </style>
+
+<style>
+/* Footer Verification Form Styles */
+.tp-footer-verify-input {
+    transition: all 0.3s ease;
+}
+
+.tp-footer-verify-input:focus {
+    outline: none;
+    border-color: #111112 !important;
+    box-shadow: 0 2px 8px rgba(17, 17, 18, 0.1);
+}
+
+.tp-footer-verify-btn:hover {
+    background: #000 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(17, 17, 18, 0.2);
+}
+
+/* Hiring Badge Styles */
+.has-dropdown {
+    position: relative;
+}
+
+.hiring-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    .tp-footer-ai-widget {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    .tp-footer-area {
+        padding-top: 80px;
+    }
+    
+    .tp-footer-verify-form {
+        max-width: 100%;
+    }
+    
+    .tp-footer-ai-menu ul {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .tp-footer-ai-widget h5 {
+        font-size: 16px;
+    }
+    
+    .tp-footer-ai-widget a,
+    .tp-footer-ai-widget p {
+        font-size: 15px;
+    }
+    
+    .tp-footer-verify-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+</style>
+            </div>
+        </div>
+        <script>
+            // Force mobile navigation links to work
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Only apply on mobile devices
+    if (window.innerWidth <= 768) {
+        
+        // Get all navigation links in mobile menu
+        const mobileLinks = document.querySelectorAll('.mobile-navigation a, .sidebar-menu a, nav a');
+        
+        mobileLinks.forEach(link => {
+            // Remove any blocking event listeners
+            link.style.pointerEvents = 'auto';
+            link.style.position = 'relative';
+            link.style.zIndex = '10000';
+            
+            // Add click handler that forces navigation
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // If it's a valid link
+                if (href && href !== '#' && href !== '') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close mobile menu if open
+                    const mobileNav = document.querySelector('.mobile-navigation, .sidebar-menu');
+                    if (mobileNav) {
+                        mobileNav.classList.remove('active');
+                    }
+                    
+                    // Navigate to the link
+                    window.location.href = href;
+                }
+            }, true); // Use capture phase
+        });
+        
+        // Debug: Log clicks to see if they're being captured
+        document.addEventListener('click', function(e) {
+            console.log('Clicked element:', e.target);
+            console.log('Is link?', e.target.tagName === 'A');
+        }, true);
+    }
+    
+    // Re-apply on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth <= 768) {
+            const mobileLinks = document.querySelectorAll('.mobile-navigation a, .sidebar-menu a, nav a');
+            mobileLinks.forEach(link => {
+                link.style.pointerEvents = 'auto';
+                link.style.zIndex = '10000';
+            });
+        }
+    });
+});
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var staticHeroSwiper = new Swiper('.static-hero-carousel', {
+                slidesPerView: 1,
+                loop: true,
+                speed: 800,   // slide transition speed
+                
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+        
+                // Optional navigation
+               // navigation: {
+                    //nextEl: '.swiper-button-next',
+                  //  prevEl: '.swiper-button-prev',
+               // },
+        
+                // Optional pagination dots
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                }
+            });
+        });
+        </script>
+        
+        <script>
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+        </script>
+
+    <script src="{% static 'assets/js/vendor/jquery.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap-bundle.js' %}"></script>
+    <script src="{% static 'assets/js/plugin.js' %}"></script>
+    <script src="{% static 'assets/js/three.js' %}"></script>
+    <script src="{% static 'assets/js/hover-effect.umd.js' %}"></script>
+    <script src="{% static 'assets/js/split-type.js' %}"></script>
+    <script src="{% static 'assets/js/swiper-bundle.js' %}"></script>
+    <script src="{% static 'assets/js/swiper-gl.js' %}"></script>
+    <script src="{% static 'assets/js/effect-slicer.js' %}"></script>
+    <script src="{% static 'assets/js/magnific-popup.js' %}"></script>
+    <script src="{% static 'assets/js/nice-select.js' %}"></script>
+    <script src="{% static 'assets/js/purecounter.js' %}"></script>
+    <script src="{% static 'assets/js/isotope-pkgd.js' %}"></script>
+    <script src="{% static 'assets/js/imagesloaded-pkgd.js' %}"></script>
+    <script src="{% static 'assets/js/backtop.js' %}"></script>
+    <script src="{% static 'assets/js/ajax-form.js' %}"></script>
+    <script src="{% static 'assets/js/slider-init.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script>
+    // Services slider GSAP pin + accordion scroll-jump fix
+    // This script MUST load after main.js so that ScrollSmoother is already initialized.
+    // Using the GSAP/ScrollTrigger already bundled in plugin.js (v3.11.4) — no CDN needed.
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // === 1. Create the services slider ScrollTrigger pin ===
+        if (window.gsap && window.ScrollTrigger) {
+            var section = document.getElementById('services-section');
+            var swiperEl = document.querySelector('.tp-portfolio-creative-slider-active');
+            if (section && swiperEl && swiperEl.swiper) {
+                var swiper = swiperEl.swiper;
+                var total = swiper.slides.length;
+                if (total > 1) {
+                    var mm = gsap.matchMedia();
+                    
+                    // Desktop: Disable swipe, enable GSAP ScrollTrigger
+                    mm.add("(min-width: 992px)", function() {
+                        swiper.params.allowTouchMove = false;
+                        swiper.update();
+
+                        ScrollTrigger.create({
+                            trigger: section,
+                            start: "top top",
+                            end: "+=" + (total * 100) + "%",
+                            pin: true,
+                            scrub: 0,
+                            snap: {
+                                snapTo: 1 / (total - 1),
+                                duration: 0.1,
+                                ease: "none"
+                            },
+                            anticipatePin: 1,
+                            invalidateOnRefresh: false,
+                            onUpdate: (function () {
+                                var lastIndex = -1;
+                                var ticking = false;
+                                var latestProgress = 0;
+                                function apply() {
+                                    ticking = false;
+                                    var index = Math.round(latestProgress * (total - 1));
+                                    if (index >= total) index = total - 1;
+                                    if (index !== lastIndex) {
+                                        lastIndex = index;
+                                        swiper.slideTo(index, 800);
+                                    }
+                                }
+                                return function (self) {
+                                    latestProgress = self.progress;
+                                    if (!ticking) {
+                                        ticking = true;
+                                        requestAnimationFrame(apply);
+                                    }
+                                };
+                            })()
+                        });
+                    });
+
+                    // Mobile/Tablet: Enable native touch swiping, bypass GSAP pin
+                    mm.add("(max-width: 991px)", function() {
+                        if (!swiper.destroyed) {
+                            var params = swiper.params;
+                            params.allowTouchMove = true;
+                            
+                            // Re-initialize swiper with touch controls enabled
+                            swiper.destroy(false, false);
+                            swiperEl.swiper = new Swiper('.tp-portfolio-creative-slider-active', params);
+                            swiper = swiperEl.swiper;
+                        }
+                    });
+                }
+            }
+        }
+
+        // === 2. Accordion Fix: Prevent ScrollSmoother jumping during transitions ===
+        var accordion = document.getElementById('general_faqaccordion');
+        if (accordion && window.ScrollTrigger) {
+            accordion.addEventListener('click', function (e) {
+                var btn = e.target.closest('.tp-faq-btn');
+                if (!btn) return;
+
+                // Temporarily disable ResizeObserver to prevent scroll jump
+                ScrollTrigger.isRefreshing = true;
+
+                // Re-enable after CSS transition completes
+                setTimeout(function () {
+                    ScrollTrigger.isRefreshing = false;
+                }, 500);
+            });
+        }
+    });
+    </script>
+    <script src="{% static 'assets/js/tp-cursor.js' %}"></script>
+    <script type="module" src="{% static 'assets/js/distortion-img.js' %}"></script>
+    </body>
+</html>

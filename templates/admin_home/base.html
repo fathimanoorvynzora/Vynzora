@@ -1,0 +1,1598 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>VynZora Admin</title>
+
+  {% if request.user.is_authenticated %}
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+{% endif %}
+
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
+
+  <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+
+  
+<style>
+/* CKEditor Toolbar Sticky Position Fix */
+.ck.ck-editor__top.ck-reset_all {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+.ck.ck-sticky-panel .ck-sticky-panel__content {
+    position: relative !important;
+    top: auto !important;
+}
+
+.ck.ck-toolbar {
+    position: relative !important;
+    top: auto !important;
+}
+
+.ck-editor {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.ck.ck-editor__main {
+    overflow: visible !important;
+}
+
+/* Make editable area auto-expanding */
+.ck-editor__editable_inline {
+    min-height: 250px !important;
+    height: auto !important;
+    overflow-y: visible !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    border-radius: 10px;
+}
+
+.ck-editor__top {
+    position: static !important;
+}
+
+.ck-sticky-panel {
+    position: static !important;
+}
+
+.ck.ck-editor {
+    z-index: 1 !important;
+}
+
+.ck.ck-balloon-panel {
+    z-index: 1000 !important;
+}
+
+/* CKEditor List Styles - Fix for bullets and numbers */
+.ck-editor__editable ul,
+.ck-editor__editable ol {
+    padding-left: 40px !important;
+}
+
+.ck-editor__editable ul {
+    list-style-type: disc !important;
+    list-style-position: outside !important;
+}
+
+.ck-editor__editable ol {
+    list-style-type: decimal !important;
+    list-style-position: outside !important;
+}
+
+.ck-editor__editable li {
+    display: list-item !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+.ck-editor__editable ul li {
+    list-style-type: disc !important;
+}
+
+.ck-editor__editable ol li {
+    list-style-type: decimal !important;
+}
+
+/* Nested lists */
+.ck-editor__editable ul ul {
+    list-style-type: circle !important;
+}
+
+.ck-editor__editable ul ul ul {
+    list-style-type: square !important;
+}
+</style>
+
+<!-- Add this CSS in your existing <style> section -->
+<style>
+/* CKEditor in Modal Styling */
+#updateModal .ck.ck-editor {
+    position: relative !important;
+}
+
+#updateModal .ck.ck-editor__editable {
+    min-height: 250px;
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 1rem;
+}
+
+/* Toolbar positioning fix */
+#updateModal .ck.ck-editor__top.ck-reset_all {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+}
+
+#updateModal .ck.ck-sticky-panel .ck-sticky-panel__content {
+    position: relative !important;
+    top: auto !important;
+}
+
+#updateModal .ck.ck-toolbar {
+    position: relative !important;
+    top: auto !important;
+}
+
+/* CKEditor scrollbar styling */
+#updateModal .ck.ck-editor__editable::-webkit-scrollbar {
+    width: 8px;
+}
+
+#updateModal .ck.ck-editor__editable::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#updateModal .ck.ck-editor__editable::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+#updateModal .ck.ck-editor__editable::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* CKEditor List Styles */
+#updateModal .ck-editor__editable ul,
+#updateModal .ck-editor__editable ol {
+    padding-left: 40px !important;
+}
+
+#updateModal .ck-editor__editable ul {
+    list-style-type: disc !important;
+    list-style-position: outside !important;
+}
+
+#updateModal .ck-editor__editable ol {
+    list-style-type: decimal !important;
+    list-style-position: outside !important;
+}
+
+#updateModal .ck-editor__editable li {
+    display: list-item !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+</style>
+
+  
+  <style>
+    /* ============================================
+   TOAST NOTIFICATION SYSTEM - PROFESSIONAL
+   ============================================ */
+
+/* Toast Container - Fixed Top Right */
+.toast-container {
+  position: fixed !important;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;  /* Above navbar (999) and sidebar (1000) */
+  width: 350px;
+  max-width: calc(100vw - 40px);
+}
+
+/* Toast Card */
+.toast {
+  width: 100%;
+  min-height: 70px;
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: none !important;
+  backdrop-filter: blur(10px);
+  animation: slideInRight 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  margin-bottom: 12px;
+}
+
+/* Slide-in Animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Toast Body */
+.toast-body {
+  padding: 18px 20px !important;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: white !important;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Icon Styling */
+.toast-body i {
+  font-size: 24px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Message Text */
+.toast-body span {
+  flex: 1;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Success Toast - Vibrant Green */
+.toast-success {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%) !important;
+  box-shadow: 0 8px 24px rgba(0, 180, 148, 0.35) !important;
+}
+
+/* Error/Danger Toast - Bold Red */
+.toast-error, .toast-danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%) !important;
+  box-shadow: 0 8px 24px rgba(238, 90, 111, 0.35) !important;
+}
+
+/* Warning Toast - Warm Orange */
+.toast-warning {
+  background: linear-gradient(135deg, #feca57 0%, #ff9f43 100%) !important;
+  box-shadow: 0 8px 24px rgba(255, 159, 67, 0.35) !important;
+}
+
+/* Info Toast - Cool Blue */
+.toast-info {
+  background: linear-gradient(135deg, #54a0ff 0%, #5f27cd 100%) !important;
+  box-shadow: 0 8px 24px rgba(84, 160, 255, 0.35) !important;
+}
+
+/* Decorative Shimmer Effect */
+.toast-body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Progress Bar at Bottom */
+.toast-body::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: progress 4.5s linear;
+}
+
+@keyframes progress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* Hover Effect - Pause Auto-hide */
+.toast:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+  .toast-container {
+    top: 85px;  /* Below navbar on mobile */
+    right: 15px;
+    width: calc(100vw - 30px);
+  }
+}
+
+@media (max-width: 576px) {
+  .toast-container {
+    top: 80px;
+    right: 10px;
+    width: calc(100vw - 20px);
+  }
+  
+  .toast {
+    min-height: 60px;
+  }
+  
+  .toast-body {
+    padding: 14px 16px !important;
+    font-size: 13px;
+  }
+  
+  .toast-body i {
+    font-size: 20px;
+  }
+}
+
+/* Multiple Toast Stacking */
+.toast + .toast {
+  margin-top: 12px;
+}
+
+/* Fade Out Animation */
+.toast.hiding {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(400px);
+  }
+}
+  </style>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --success-color: #2ecc71;
+      --warning-color: #f39c12;
+      --danger-color: #e74c3c;
+      --info-color: #9b59b6;
+      --light-bg: #f8f9fa;
+      --dark-text: #2c3e50;
+      --light-text: #6c757d;
+      --border-color: #e9ecef;
+      --sidebar-width: 260px;
+      --header-height: 70px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-bg);
+      overflow-x: hidden;
+    }
+  
+
+    
+    /* Fixed Header */
+    .navbar.default-layout {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-width);
+      right: 0;
+      height: var(--header-height);
+      z-index: 999;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      padding: 0 30px;
+      transition: left 0.3s ease;
+    
+    }
+    
+    .navbar-menu-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+    }
+    
+    /* Fixed Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+      box-shadow: var(--shadow-md);
+      z-index: 1000;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: transform 0.3s ease;
+    }
+    
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .sidebar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+    }
+    
+    .sidebar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+    
+    .sidebar-brand {
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .sidebar-brand h3 {
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    
+    .sidebar .nav {
+      padding: 20px 0;
+    }
+    
+    .sidebar .nav-item {
+      margin: 0;
+    }
+    
+    .sidebar .nav-category {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 20px 25px 10px;
+      font-weight: 600;
+    }
+    
+    .sidebar .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 14px 25px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .sidebar .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    
+    .sidebar .nav-link.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-left: 3px solid #fff;
+    }
+    
+    .sidebar .nav-link .menu-icon {
+      font-size: 20px;
+      margin-right: 12px;
+      width: 24px;
+      text-align: center;
+    }
+    
+    .sidebar .nav-link .menu-title {
+      font-size: 14px;
+      font-weight: 500;
+      flex: 1;
+    }
+    
+    /* Updated Arrow with Dot Indicator */
+    .sidebar .nav-link .menu-arrow {
+      font-size: 8px;
+      margin-left: auto;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .sidebar .nav-link .menu-arrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      display: block;
+      transition: all 0.3s ease;
+    }
+    
+    .sidebar .nav-link[aria-expanded="true"] .menu-arrow {
+      transform: rotate(90deg);
+    }
+    
+    .sidebar .nav-link[aria-expanded="true"] .menu-arrow::before {
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    
+    .sidebar .collapse .nav {
+      padding: 0;
+    }
+    
+    .sidebar .sub-menu .nav-link {
+      padding: 12px 25px 12px 60px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .sidebar .sub-menu .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .sidebar .sub-menu .nav-link::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      position: absolute;
+      left: 45px;
+    }
+    
+    .sidebar .sub-menu .nav-link:hover::before {
+      background: #fff;
+    }
+    
+    /* Main Content Area */
+    .page-body-wrapper {
+      margin-left: var(--sidebar-width);
+      margin-top: var(--header-height);
+      min-height: calc(100vh - var(--header-height));
+      transition: margin-left 0.3s ease;
+    }
+    
+    .main-content {
+      padding: 30px;
+      overflow-y: auto;
+      max-height: calc(100vh - var(--header-height));
+    }
+    
+    /* Dashboard Header in Navbar */
+    .dashboard-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark-text);
+      margin: 0;
+      line-height: 1.2;
+    }
+    
+    .dashboard-header p {
+      color: var(--light-text);
+      font-size: 13px;
+      margin: 3px 0 0 0;
+    }
+    
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--dark-text);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+    
+    .mobile-menu-btn:hover {
+      background: var(--light-bg);
+    }
+    
+    /* Logout Modal */
+    .modal-content {
+      border-radius: 16px;
+      border: none;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .modal-header {
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 24px;
+    }
+    
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark-text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .modal-title i {
+      font-size: 28px;
+      color: var(--warning-color);
+    }
+    
+    .modal-body {
+      padding: 24px;
+      font-size: 15px;
+      color: var(--light-text);
+    }
+    
+    .modal-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 16px 24px;
+    }
+    
+    .btn-custom {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-cancel {
+      background: var(--light-bg);
+      color: var(--dark-text);
+      border: 1px solid var(--border-color);
+    }
+    
+    .btn-cancel:hover {
+      background: #e9ecef;
+      border-color: #dee2e6;
+    }
+    
+    .btn-logout {
+      background: linear-gradient(135deg, var(--danger-color), #c0392b);
+      color: white;
+      border: none;
+    }
+    
+    .btn-logout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 991px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.show {
+        transform: translateX(0);
+      }
+      
+      .page-body-wrapper {
+        margin-left: 0;
+      }
+      
+      .navbar.default-layout {
+        left: 0;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .main-content {
+        padding: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard-header h1 {
+        font-size: 18px;
+      }
+      
+      .dashboard-header p {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .main-content {
+        padding: 15px;
+      }
+      
+      .navbar.default-layout {
+        padding: 0 15px;
+      }
+      
+      .toast {
+        min-width: 280px;
+      }
+    }
+    
+    /* Scrollbar Styling */
+    .main-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .main-content::-webkit-scrollbar-track {
+      background: var(--border-color);
+    }
+    
+    .main-content::-webkit-scrollbar-thumb {
+      background: #bbb;
+      border-radius: 4px;
+    }
+    
+    .main-content::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+  </style>
+  <style>
+    /* ============================================
+   CUSTOM LOGOUT OVERLAY & DIALOG
+   ============================================ */
+
+/* Overlay Background */
+.logout-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.logout-overlay.show {
+  display: flex;
+  opacity: 1;
+}
+
+/* Dialog Container */
+.logout-dialog {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  transform: scale(0.7);
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.logout-overlay.show .logout-dialog {
+  transform: scale(1);
+}
+
+/* Content Box */
+.logout-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* Header */
+.logout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.logout-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark-text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.logout-title i {
+  font-size: 28px;
+  color: var(--warning-color);
+}
+
+.logout-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--light-text);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.logout-close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--dark-text);
+}
+
+/* Body */
+.logout-body {
+  padding: 24px;
+  font-size: 15px;
+  color: var(--light-text);
+  line-height: 1.6;
+}
+
+.logout-body p {
+  margin: 0;
+}
+
+/* Footer */
+.logout-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  background: #fafbfc;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .logout-dialog {
+    width: 95%;
+    max-width: none;
+    margin: 0 10px;
+  }
+
+  .logout-header {
+    padding: 16px 20px;
+  }
+
+  .logout-title {
+    font-size: 18px;
+  }
+
+  .logout-title i {
+    font-size: 24px;
+  }
+
+  .logout-body {
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .logout-footer {
+    padding: 14px 20px;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .logout-footer .btn-custom {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Animation for closing */
+.logout-overlay.hiding {
+  opacity: 0;
+}
+
+.logout-overlay.hiding .logout-dialog {
+  transform: scale(0.7);
+}
+  </style>
+
+  <script>
+    // Custom Logout Overlay Functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const logoutBtn = document.getElementById('logoutBtn');
+  const logoutOverlay = document.getElementById('logoutOverlay');
+  const logoutCloseBtn = document.getElementById('logoutCloseBtn');
+  const logoutCancelBtn = document.getElementById('logoutCancelBtn');
+  
+  // Show logout overlay
+  function showLogoutOverlay() {
+    logoutOverlay.classList.add('show');
+    document.body.style.overflow = 'hidden'; // Prevent background scroll
+  }
+  
+  // Hide logout overlay with animation
+  function hideLogoutOverlay() {
+    logoutOverlay.classList.add('hiding');
+    setTimeout(() => {
+      logoutOverlay.classList.remove('show', 'hiding');
+      document.body.style.overflow = ''; // Restore scroll
+    }, 300);
+  }
+  
+  // Open overlay on logout button click
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      showLogoutOverlay();
+    });
+  }
+  
+  // Close on X button click
+  if (logoutCloseBtn) {
+    logoutCloseBtn.addEventListener('click', hideLogoutOverlay);
+  }
+  
+  // Close on Cancel button click
+  if (logoutCancelBtn) {
+    logoutCancelBtn.addEventListener('click', hideLogoutOverlay);
+  }
+  
+  // Close on overlay background click
+  logoutOverlay.addEventListener('click', function(e) {
+    if (e.target === logoutOverlay) {
+      hideLogoutOverlay();
+    }
+  });
+  
+  // Close on Escape key press
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && logoutOverlay.classList.contains('show')) {
+      hideLogoutOverlay();
+    }
+  });
+});
+  </script>
+</head>
+
+<body>
+  
+  <!-- Toast Container - Professional Top Right Position -->
+<div class="toast-container" id="toastContainer">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="toast border-0 shadow-lg mb-3" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="4500">
+        <div class="toast-body toast-{{ message.tags }}">
+          {% if message.tags == 'success' %}
+            <i class="mdi mdi-check-circle"></i>
+          {% elif message.tags == 'error' or message.tags == 'danger' %}
+            <i class="mdi mdi-close-circle"></i>
+          {% elif message.tags == 'warning' %}
+            <i class="mdi mdi-alert-circle"></i>
+          {% else %}
+            <i class="mdi mdi-information"></i>
+          {% endif %}
+          <span>{{ message }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<!-- Auto-show Toasts -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toastElements = document.querySelectorAll('.toast');
+    toastElements.forEach(toastEl => {
+      const bsToast = new bootstrap.Toast(toastEl, {
+        autohide: true,
+        delay: 4500
+      });
+      bsToast.show();
+    });
+  });
+</script>
+</body>
+
+  
+
+
+
+
+  <!-- Fixed Header -->
+  <nav class="navbar default-layout">
+    <div class="navbar-menu-wrapper">
+      <div class="d-flex align-items-center">
+        <button class="mobile-menu-btn me-3" id="mobileMenuBtn">
+          <i class="mdi mdi-menu"></i>
+        </button>
+        <div class="dashboard-header">
+          <h1>Dashboard</h1>
+          <p>Welcome to VynZora Admin Panel</p>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Fixed Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h3>VynZora</h3>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard'%}">
+          <i class="mdi mdi-view-dashboard menu-icon"></i>
+          <span class="menu-title">Dashboard</span>
+        </a>
+      </li>
+
+      <li class="nav-item nav-category">Team Management</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#team" aria-expanded="false">
+          <i class="menu-icon mdi mdi-account-group"></i>
+          <span class="menu-title">Team</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="team">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_team'%}">Add Team Member</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_team'%}">View Team</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item nav-category">Client Management</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#reviews" aria-expanded="false">
+          <i class="menu-icon mdi mdi-star"></i>
+          <span class="menu-title">Client Reviews</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="reviews">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_client_review'%}">Add Review</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_client_reviews'%}">View Reviews</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#logos" aria-expanded="false">
+          <i class="menu-icon mdi mdi-domain"></i>
+          <span class="menu-title">Client Logos</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="logos">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_clients_logo'%}">Add Logo</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_clients_logo'%}">View Logos</a></li>
+          </ul>
+        </div>
+      </li>
+          
+      <li class="nav-item nav-category">Services</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#services" aria-expanded="false">
+          <i class="menu-icon mdi mdi-cog"></i>
+          <span class="menu-title">Services</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="services">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'service_add'%}">Add Service</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'service_list'%}">View Services</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item nav-category">Technical</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#technologies" aria-expanded="false">
+          <i class="menu-icon mdi mdi-code-tags"></i>
+          <span class="menu-title">Technologies</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="technologies">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_technologies'%}">Add Technology</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_technologies'%}">View Technologies</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#certificates" aria-expanded="false">
+          <i class="menu-icon mdi mdi-certificate"></i>
+          <span class="menu-title">Certificates</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="certificates">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_certificates' %}">Add Certificate</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_certificates' %}">View Certificates</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item nav-category">Portfolio</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#websites" aria-expanded="false">
+          <i class="menu-icon mdi mdi-web"></i>
+          <span class="menu-title">Websites</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="websites">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_category'%}">Add Category</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_category'%}">View Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_website'%}">Add Website</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_websites'%}">View Websites</a></li>
+          </ul>
+        </div>
+      </li>
+      
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#projects" aria-expanded="false">
+          <i class="menu-icon mdi mdi-briefcase"></i>
+          <span class="menu-title">Projects</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="projects">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_project' %}">Add Project</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_projects' %}">View Projects</a></li>
+          </ul>
+        </div>
+      </li>
+      
+      <li class="nav-item nav-category">Careers</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#jobs" aria-expanded="false">
+          <i class="menu-icon mdi mdi-briefcase-search"></i>
+          <span class="menu-title">Job Postings</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="jobs">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_job_details' %}">Post New Job</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_job_details' %}">View Job Postings</a></li>
+          </ul>
+        </div>
+      </li>
+      
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#candidates" aria-expanded="false">
+          <i class="menu-icon mdi mdi-account-search"></i>
+          <span class="menu-title">Candidates</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="candidates">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_candidate_details' %}">View Applications</a></li>
+          </ul>
+        </div>
+      </li>
+      
+      <li class="nav-item nav-category">Content</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#blog" aria-expanded="false">
+          <i class="menu-icon mdi mdi-post"></i>
+          <span class="menu-title">Blog</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="blog">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_blog_details'%}">Create Post</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'view_blog_details'%}">View Posts</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item nav-category">Communication</li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#messages" aria-expanded="false">
+          <i class="menu-icon mdi mdi-email"></i>
+          <span class="menu-title">Messages</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="messages">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"><a class="nav-link" href="{% url 'contact_view' %}">View Messages</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item">
+  <a class="nav-link" data-bs-toggle="collapse" href="#newsletter" aria-expanded="false">
+    <i class="menu-icon mdi mdi-newspaper"></i>
+    <span class="menu-title">Newsletter</span>
+    <i class="menu-arrow"></i>
+  </a>
+  <div class="collapse" id="newsletter">
+    <ul class="nav flex-column sub-menu">
+      <li class="nav-item"><a class="nav-link" href="{% url 'newsletter_list' %}">View Subscribers</a></li>
+    </ul>
+  </div>
+</li>
+
+{% comment %} <li class="nav-item nav-category">Faqs</li>
+
+<li class="nav-item">
+  <a class="nav-link" data-bs-toggle="collapse" href="#trainServices" aria-expanded="false">
+    <i class="menu-icon mdi mdi-train"></i>
+    <span class="menu-title">Services</span>
+    <i class="menu-arrow"></i>
+  </a>
+  <div class="collapse" id="trainServices">
+    <ul class="nav flex-column sub-menu">
+      <li class="nav-item"><a class="nav-link" href="{% url 'add_train_service' %}">Add Service</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'train_service_list' %}">View Services</a></li>
+    </ul>
+  </div>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link" data-bs-toggle="collapse" href="#trainFaq" aria-expanded="false">
+    <i class="menu-icon mdi mdi-comment-question-outline"></i>
+    <span class="menu-title">Train FAQs</span>
+    <i class="menu-arrow"></i>
+  </a>
+  <div class="collapse" id="trainFaq">
+    <ul class="nav flex-column sub-menu">
+      <li class="nav-item"><a class="nav-link" href="{% url 'add_train_faq' %}">Add FAQ</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'train_faq_list' %}">View FAQs</a></li>
+    </ul>
+  </div>
+</li> {% endcomment %}
+
+<!-- FAQ Management Section -->
+<li class="nav-item nav-category">FAQ Management</li>
+
+<li class="nav-item">
+  <a class="nav-link" data-bs-toggle="collapse" href="#faqManagement" aria-expanded="false">
+    <i class="menu-icon mdi mdi-comment-question-outline"></i>
+    <span class="menu-title">Manage FAQs</span>
+    <i class="menu-arrow"></i>
+  </a>
+  <div class="collapse" id="faqManagement">
+    <ul class="nav flex-column sub-menu">
+      <li class="nav-item"><a class="nav-link" href="{% url 'add_train_service' %}">Add Service</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'train_service_list' %}">View Services</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'add_train_faq' %}">Add FAQ</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'train_faq_list' %}">View FAQs</a></li>
+    </ul>
+  </div>
+</li>
+
+
+<li class="nav-item nav-category">Partners Management</li>
+
+<li class="nav-item">
+  <a class="nav-link" data-bs-toggle="collapse" href="#partnerMenu" aria-expanded="false" aria-controls="partnerMenu">
+    <i class="menu-icon mdi mdi-account-group-outline"></i>
+    <span class="menu-title">Partners</span>
+    <i class="menu-arrow"></i>
+  </a>
+  <div class="collapse" id="partnerMenu">
+    <ul class="nav flex-column sub-menu">
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'add_partner' %}">Add Partner</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'partner_list' %}">View Partners</a>
+      </li>
+    </ul>
+  </div>
+</li>
+
+
+
+
+      <li class="nav-item nav-category">Account</li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" id="logoutBtn">
+          <i class="menu-icon mdi mdi-logout"></i> 
+          <span class="menu-title">Sign Out</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Logout Confirmation Modal -->
+   <!-- Logout Confirmation Overlay -->
+<div class="logout-overlay" id="logoutOverlay">
+  <div class="logout-dialog">
+    <div class="logout-content">
+      <div class="logout-header">
+        <h5 class="logout-title">
+          <i class="mdi mdi-logout-variant"></i>
+          Confirm Logout
+        </h5>
+        <button type="button" class="logout-close-btn" id="logoutCloseBtn">
+          <i class="mdi mdi-close"></i>
+        </button>
+      </div>
+      <div class="logout-body">
+        <p class="mb-0">Are you sure you want to logout? You will need to sign in again to access the admin panel.</p>
+      </div>
+      <div class="logout-footer">
+        <button type="button" class="btn btn-custom btn-cancel" id="logoutCancelBtn">
+          <i class="mdi mdi-close"></i> Cancel
+        </button>
+        <a href="{% url 'logout_user' %}" class="btn btn-custom btn-logout">
+          <i class="mdi mdi-logout"></i> Yes, Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+  {% comment %} <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="logoutModalLabel">
+            <i class="mdi mdi-logout-variant"></i>
+            Confirm Logout
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Are you sure you want to logout? You will need to sign in again to access the admin panel.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-custom btn-cancel" data-bs-dismiss="modal">
+            <i class="mdi mdi-close"></i> Cancel
+          </button>
+          <a href="{% url 'logout_user' %}" class="btn btn-custom btn-logout">
+            <i class="mdi mdi-logout"></i> Yes, Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </div> {% endcomment %}
+
+  <!-- Main Content Area -->
+  <div class="page-body-wrapper">
+    <div class="main-content">
+      {% block content %}
+
+      {% endblock %}
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+  
+  <script>
+    // Initialize all toasts
+    document.addEventListener('DOMContentLoaded', function() {
+      const toastElList = [].slice.call(document.querySelectorAll('.toast'));
+      toastElList.forEach(function(toastEl) {
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('show');
+      });
+    }
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+      if (window.innerWidth <= 991 && 
+          sidebar && 
+          !sidebar.contains(event.target) && 
+          !mobileMenuBtn.contains(event.target)) {
+        sidebar.classList.remove('show');
+      }
+    });
+    
+    // Close sidebar when nav link is clicked on mobile
+    const navLinks = document.querySelectorAll('.sidebar .nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        if (window.innerWidth <= 991) {
+          setTimeout(() => {
+            sidebar.classList.remove('show');
+          }, 300);
+        }
+      });
+    });
+
+    // Logout confirmation modal
+    const logoutBtn = document.getElementById('logoutBtn');
+    const logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
+    
+    logoutBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      logoutModal.show();
+    });
+  </script>
+  <script>
+    // Auto-enable CKEditor for all non-meta description textareas across admin pages
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof ClassicEditor === 'undefined') return;
+
+      const editors = new Map();
+      const descriptionNameRegex = /(^|_|-)description(\[\])?$/i;
+
+      function isDescriptionTextarea(textarea) {
+        if (!textarea || textarea.tagName !== 'TEXTAREA') return false;
+        if (textarea.classList.contains('rich-editor')) return true;
+
+        const name = (textarea.getAttribute('name') || '').trim();
+        const id = (textarea.getAttribute('id') || '').trim();
+        const placeholder = (textarea.getAttribute('placeholder') || '').toLowerCase();
+
+        const byName = descriptionNameRegex.test(name);
+        const byId = /(^|_|-)description$/i.test(id);
+        const byPlaceholder = placeholder.includes('description') && !placeholder.includes('meta');
+        const isMeta = name.toLowerCase().includes('meta_description') || id.toLowerCase().includes('meta_description');
+
+        return (byName || byId || byPlaceholder) && !isMeta;
+      }
+
+      function isEligible(textarea) {
+        if (textarea.dataset.ckSkip === '1') return false;
+        if (!isDescriptionTextarea(textarea)) return false;
+        if (textarea.dataset.ckReady === '1' || textarea.dataset.ckReady === 'loading') return false;
+        if (textarea.closest('.ck-editor')) return false;
+        if (textarea.classList.contains('ck-editor__editable')) return false;
+        if (textarea.offsetParent === null) return false; // skip hidden fields; modal hooks will handle later
+        return true;
+      }
+
+      function initEditor(textarea) {
+        if (!isEligible(textarea)) return;
+        textarea.dataset.ckReady = 'loading';
+
+                ClassicEditor.create(textarea, {
+          toolbar: [
+            'heading', '|',
+            'bold', 'italic', 'link', '|',
+            'bulletedList', 'numberedList', '|',
+            'imageUpload', 'insertTable', 'blockQuote', '|',
+            'undo', 'redo'
+          ],
+          image: {
+            toolbar: [
+              'imageStyle:inline', 'imageStyle:block', 'imageStyle:side',
+              '|', 'toggleImageCaption', 'imageTextAlternative'
+            ]
+          }
+        })
+          .then(function (editor) {
+            textarea.dataset.ckReady = '1';
+            editors.set(textarea, editor);
+                        textarea.dataset.ckReady = '1';
+            editors.set(textarea, editor);
+
+            // Base64 image upload adapter
+            editor.plugins.get('FileRepository').createUploadAdapter = function (loader) {
+              return {
+                upload: function () {
+                  return loader.file.then(function (file) {
+                    return new Promise(function (resolve, reject) {
+                      const reader = new FileReader();
+                      reader.onload = function () { resolve({ default: reader.result }); };
+                      reader.onerror = function (err) { reject(err); };
+                      reader.readAsDataURL(file);
+                    });
+                  });
+                },
+                abort: function () {}
+              };
+            };
+
+            // Sync CKEditor data to textarea on change
+            editor.model.document.on('change:data', () => {
+              textarea.value = editor.getData();
+              // Trigger change event on textarea
+              textarea.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+          })
+          .catch(function (error) {
+            textarea.removeAttribute('data-ck-ready');
+            console.error('CKEditor initialization error in base.html:', error);
+          });
+      }
+
+      function initWithin(root) {
+        const scope = root || document;
+        scope.querySelectorAll('textarea').forEach(initEditor);
+      }
+
+      // Initial pass
+      initWithin(document);
+
+      // Handle Bootstrap modals that reveal hidden textareas
+      document.addEventListener('shown.bs.modal', function (event) {
+        initWithin(event.target);
+      });
+
+      // Global fallback to sync on submit
+      document.addEventListener('submit', function (event) {
+        editors.forEach((editor, textarea) => {
+          if (textarea.form === event.target || event.target.contains(textarea)) {
+            textarea.value = editor.getData();
+          }
+        });
+      });
+
+      // Handle dynamically-added form rows and visibility changes (modal display/show class)
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if (mutation.type === 'childList') {
+            mutation.addedNodes.forEach(function (node) {
+              if (node.nodeType !== 1) return;
+              if (node.tagName === 'TEXTAREA') initEditor(node);
+              if (node.querySelectorAll) initWithin(node);
+            });
+          } else if (mutation.type === 'attributes') {
+            const target = mutation.target;
+            if (target.nodeType === 1) {
+              const isVisible = target.classList.contains('show') || 
+                                (target.style && target.style.display === 'block');
+              if (isVisible) {
+                initWithin(target);
+              }
+            }
+          }
+        });
+      });
+      observer.observe(document.body, { 
+        childList: true, 
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style']
+      });
+    });
+  </script>
+</body>
+
+</html>

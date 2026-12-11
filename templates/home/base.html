@@ -1,0 +1,1145 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{% block title %}Vynzoraa - Digital Agency & Creative Portfolio{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}vynzora{% endblock %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="{% block canonical %}https://www.vynzora.com{{ request.path }}{% endblock %}">
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-572V4DS5');
+    </script>
+    <script src="https://analytics.ahrefs.com/analytics.js" data-key="4o3GMEGEgZt4Q68Y0OYuOg" async></script>
+    <!-- End Google Tag Manager -->
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/swiper-bundle.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/font-awesome-pro.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/spacing.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/footer-override.css' %}">
+
+<style>
+.toast-container {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: #025e05ff;
+}
+
+.toast.error {
+    background: #ef4444;
+}
+
+.toast.warning {
+    background: #f59e0b;
+}
+
+.toast.info {
+    background: #3b82f6;
+}
+
+/* ---- Mobile Fix ---- */
+@media (max-width: 480px) {
+    .toast-container {
+        top: 100px;        /* lower for mobile */
+        right: 10px;      /* smaller spacing */
+        gap: 8px;
+    }
+
+    .toast {
+        max-width: 240px; /* fit smaller screens */
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+</style>
+
+<script>
+// Simple Toast Function
+function showToast(message, type = "info") {
+    const toastContainer = document.getElementById('toast-container');
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.classList.add('toast');
+    toast.classList.add(type);
+    toast.textContent = message;
+    
+    // Add to container
+    toastContainer.appendChild(toast);
+    
+    // Show toast
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 10);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            if (toast.parentElement) {
+                toast.remove();
+            }
+        }, 300);
+    }, 5000);
+}
+
+// Process Django messages automatically
+document.addEventListener('DOMContentLoaded', function() {
+    {% if messages %}
+        {% for message in messages %}
+            showToast("{{ message }}", "{{ message.tags }}");
+        {% endfor %}
+    {% endif %}
+});
+</script>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body class="tp-magic-cursor loaded">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-572V4DS5"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!--[if lte IE 9]>
+        <p class="browserupgrade">
+            You are using an <strong>outdated</strong> browser. Please
+            <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.
+        </p>
+    <![endif]-->
+
+    <div class="loader-wrap">
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <path id="svg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
+        </svg>
+        <div class="loader-wrap-heading">
+            <div class="load-text">
+                <span>V</span><span>Y</span><span>N</span><span>Z</span><span>O</span><span>R</span><span>A</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="magic-cursor" class="cursor-black-bg">
+        <div id="ball"></div>
+    </div>
+
+    <div class="scrollToTop">
+        <div class="arrowUp">
+            <i class="fa-light fa-arrow-up"></i>
+        </div>
+        <div class="water">
+            <svg viewBox="0 0 560 20" class="water_wave water_wave_back">
+                <use xlink:href="#wave"></use>
+            </svg>
+            <svg viewBox="0 0 560 20" class="water_wave water_wave_front">
+                <use xlink:href="#wave"></use>
+            </svg>
+        </div>
+    </div>
+
+      <style>
+        .logo img {
+    filter: brightness(0) saturate(100%) invert(8%) sepia(28%) saturate(1470%) hue-rotate(200deg) brightness(90%);
+}
+    </style>
+
+    <div class="tp-search-body-overlay"></div>
+    <div class="tp-search-form-toggle">
+        <div class="container">
+            <div class="row mb-70">
+                <div class="col-lg-12">
+                    <div class="tp-search-top d-flex justify-content-between align-items-center">
+                        <div class="cm-search-logo">
+                            <a href="#"><img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="Vynzoraa Logo"></a>
+                        </div>
+                        <button class="tp-search-close">
+                            <i class="fa-light fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tp-search-form">
+                        <form action="#">
+                            <div class="tp-search-form-input">
+                                <input type="text" placeholder="What are you looking for?" required>
+                                <span class="tp-search-focus-border"></span>
+                                <button class="tp-search-form-icon" type="submit">
+                                    <i class="fa-sharp fa-regular fa-magnifying-glass"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tp-offcanvas-area">
+        <div class="tp-offcanvas">
+            <div class="tp-offcanvas-top d-flex align-items-center justify-content-between">
+                <div class="tp-offcanvas-logo" >
+                    <a href="#" class="logo">
+                        <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="Vynzoraa Logo">
+                    </a>
+                </div>
+                <div class="tp-offcanvas-close-btn">
+                    <button class="close-btn">
+                        <svg width="37" height="38" viewBox="0 0 37 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.19141 9.80762L27.5762 28.1924" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M9.19141 28.1924L27.5762 9.80761" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tp-offcanvas-content d-none d-xl-block">
+                <h3 class="tp-offcanvas-title">Welcome!</h3>
+                  <p>Step into a world of innovation and excellence. Explore our solutions, discover 
+  what sets us apart, and connect with us for a smarter tomorrow.</p>
+            </div>
+
+            <div class="tp-offcanvas-menu d-xl-none">
+                <nav></nav>
+            </div>
+
+            <div class="tp-offcanvas-contact">
+                    <h3 class="tp-offcanvas-title sm">Information</h3>
+                    <ul>
+                        <li>
+                            <a href="tel:1245654">+91 8590627934</a>
+                        </li>
+                        <li>
+                            <a href="mailto:support@vynzora.com">support@vynzora.com</a>
+                        </li>
+                        <li>
+                            <a href="#">5/257A8, FACT Kalamassery
+Kochi, Kerala 683104, India</a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            <div class="tp-offcanvas-social">
+                
+                <ul>
+                        <li>
+                            <a href="https://www.instagram.com/vynzora/?hl=en">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.25 1.5H4.75C2.95507 1.5 1.5 2.95507 1.5 4.75V11.25C1.5 13.0449 2.95507 14.5 4.75 14.5H11.25C13.0449 14.5 14.5 13.0449 14.5 11.25V4.75C14.5 2.95507 13.0449 1.5 11.25 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10.6016 7.5907C10.6818 8.13166 10.5894 8.68414 10.3375 9.16955C10.0856 9.65497 9.68711 10.0486 9.19862 10.2945C8.71014 10.5404 8.15656 10.6259 7.61663 10.5391C7.0767 10.4522 6.57791 10.1972 6.19121 9.81055C5.80451 9.42385 5.54959 8.92506 5.46271 8.38513C5.37583 7.8452 5.46141 7.29163 5.70728 6.80314C5.95315 6.31465 6.34679 5.91613 6.83221 5.66425C7.31763 5.41238 7.87011 5.31998 8.41107 5.4002C8.96287 5.48202 9.47372 5.73915 9.86817 6.1336C10.2626 6.52804 10.5197 7.0389 10.6016 7.5907Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.5742 4.42578H11.5842" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+  <a href="https://www.linkedin.com/company/vynzora/posts/?feedView=all" aria-label="LinkedIn">
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      width="16" 
+      height="16" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      stroke-width="1.5" 
+      stroke-linecap="round" 
+      stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M8 11v5"></path>
+      <path d="M8 8h.01"></path>
+      <path d="M12 11v5"></path>
+      <path d="M12 13a2 2 0 0 1 4 0v3"></path>
+    </svg>
+  </a>
+</li>
+  <li>
+                                <a href="https://www.facebook.com/profile.php?id=61566425547531" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="https://wa.me/918590627934" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </li>
+
+                    </ul>
+            </div>
+
+        </div>
+    </div>
+    <div class="body-overlay"></div>
+
+    <header>
+            
+            <div id="header-sticky" class="tp-header-area pre-header sticky-white-bg tp-header-ai-wrap header-transparent">
+                <div class="container-fluid container-1824">
+                    <div class="tp-header-ai-bg">
+                        <div class="row align-items-center">
+                            <div class="col-xxl-3 col-xl-2 col-lg-4 col-md-4 col-sm-4 col-6">
+                                <div class="tp-header-logo" >
+                                    <a href="{% url 'index' %}" class="logo">
+                                        <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="logo">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-xl-7 d-none d-xl-block">
+                                <div class="tp-main-menu tp-main-menu-ai tp-header-dropdown dropdown-white-bg d-flex justify-content-center">
+                                    <nav class="tp-mobile-menu-active">
+                                        <ul>
+                                            <li class="has-dropdown p-inherit">
+                                                <a href="{% url "index" %}">
+                                                    Home
+
+                                                </a>
+                                                
+                                            <li class="has-dropdown">
+                                                <a href="#">
+                                                    About
+                                    
+                                                    <span>
+                                                        <svg width="7" height="6" viewBox="0 0 7 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M2.7 4.93333L0.2 1.6C-0.294427 0.940764 0.175955 0 1 0H6C6.82405 0 7.29443 0.940764 6.8 1.6L4.3 4.93333C3.9 5.46667 3.1 5.46667 2.7 4.93333Z" fill="currentColor"/>
+                                                        </svg>
+                                                    </span>
+                                                </a>
+                                                <ul class="tp-submenu submenu">
+                                                    <li>
+                                                        <a href="{% url "about" %}">Our Story</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'partners' %}">Our Partners</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'team' %}">Team</a>
+                                                    </li>
+                                                    {% comment %} <li>
+                                                        <a href="{% url 'verify_certificate' %}">Verify Certificate</a>
+                                                    </li> {% endcomment %}
+
+                                                </ul>
+                                            </li>
+                                            <li class="has-dropdown">
+    <a href="#">
+        Services
+        <span>
+            <svg width="7" height="6" viewBox="0 0 7 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.7 4.93333L0.2 1.6C-0.294427 0.940764 0.175955 0 1 0H6C6.82405 0 7.29443 0.940764 6.8 1.6L4.3 4.93333C3.9 5.46667 3.1 5.46667 2.7 4.93333Z" fill="currentColor"/>
+            </svg>
+        </span>
+    </a>
+
+    <ul class="tp-submenu submenu">
+        {% for s in services %}
+        <li>
+             <a href="{% url 'service_detail' s.slug %}">{{ s.name }}</a>
+        </li>
+        {% empty %}
+        <li><a href="#">No Services available</a></li>
+        {% endfor %}
+    </ul>
+</li>
+                                            <li class="has-dropdown p-inherit">
+                                                <a href="{% url 'portfolio' %}">
+                                                    Works
+
+                                                </a>
+                                                
+                                            </li>
+
+                                            <li class="has-dropdown">
+                                                <a href="{% url 'blog' %}">
+                                                    blogs
+                                    
+                                                </a>
+                                               
+                                            </li>
+
+<li class="has-dropdown">
+     {% if career_job_count > 0 %}
+        <span class="hiring-badges">HIRING</span>
+        {% endif %}
+    <a href="{% url 'careers' %}" class="career-nav-link">
+        Careers
+       
+    </a>
+</li>
+
+ <style>
+                                    .tp-btn-ai {
+    color: white; /* default text color */
+    text-decoration: none; /* optional, remove underline */
+}
+
+/* Keep the color white even when hovered */
+.tp-btn-ai:hover {
+    color: white;
+}
+
+/* Keep the color white when focused (after click) */
+.tp-btn-ai:focus {
+    color: white;
+    outline: none; /* removes default focus outline if you want */
+}
+
+/* Keep the color white when active (during click) */
+.tp-btn-ai:active {
+    color: white;
+}
+
+</style>
+
+<style>
+
+/* Make parent control absolute children */
+.has-dropdown {
+    position: relative;
+}
+
+/* Career Navigation with Hiring Badge */
+.career-nav-link {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.hiring-badges {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    animation: hiring-pulse 2s ease-in-out infinite;
+
+    position: absolute;
+    top: 15px;
+    right: -15px;
+
+    z-index: 9999; /* FIX — stays above hover */
+}
+
+/* Pulse animation */
+@keyframes hiring-pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 2px 12px rgba(16, 185, 129, 0.5);
+        transform: scale(1.05);
+    }
+}
+
+/* Glow effect */
+.hiring-badges::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
+    border-radius: 12px;
+    animation: glow-pulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Hover effect */
+.has-dropdown:hover .hiring-badges {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Mobile fixes */
+.tp-mobile-menu-active .career-nav-link {
+    display: flex !important;
+    align-items: center;
+}
+
+.tp-mobile-menu-active .hiring-badges {
+    margin-left: auto;
+}
+
+</style>
+
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-xl-3 col-lg-8 col-md-8 col-sm-8 col-6">
+                                <div class="tp-header-right d-flex align-items-center justify-content-end">
+                                    <div class="tp-header-btn d-none d-sm-inline-block">
+                                       <a href="{% url 'contact' %}" 
+   class="tp-btn-ai p-relative hover-text-white d-inline-block text-uppercase tp-text-common-black-6 lh-1 fs-16 fw-700 tp-ff-dm">
+   Contact Us
+</a>
+
+                                    </div>
+                                    <button class="tp-menu-bar tp-header-sidebar-btn tp-header-2-menu-btn tp-header-ai-menu-btn ml-20">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </button>
+                                    
+                                </div>
+
+                            </div>
+                            <style>
+                                .tp-text-common-black-6 {
+                                    color:white;
+                                }
+                            </style>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main>
+            {% block content %} {% endblock %}
+            </main>
+             <footer>
+   
+    <div class="tp-footer-area tp-bg-common-black-1 p-relative z-index-1 pt-100">
+        <div class="tp-footer-wd-main">
+            <div class="container-fluid container-1524">
+                <div class="row mb-35">
+                
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="tp-footer-widget tp-footer-cst-widget mb-45 tp_fade_anim" data-delay=".3">
+                        <div class="tp-footer-logo mb-25">
+                            <a href="{% url 'index' %}">
+                            <img data-width="150" src="{% static 'assets/img/logo/logo22.png' %}" alt="Vynzora Logo White">
+                            </a>
+                        </div>
+                        <p class="tp-footer-cst-dec fs-18 tp-ff-dm lh-28 mb-25">
+                            We’re Global Ai Digital Agency<br>
+                            Since-2018 to Provide Smart Solutions.<br>
+                          
+                        </p>
+                         <div class="certificate-verify-section">
+            <h4 class="verify-title">
+                <span class="verify-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12L11 14L15 10M12 3L13.09 6.26L16.36 7.35L13.09 8.44L12 11.7L10.91 8.44L7.64 7.35L10.91 6.26L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19 9C19.5523 9 20 8.55228 20 8C20 7.44772 19.5523 7 19 7C18.4477 7 18 7.44772 18 8C18 8.55228 18.4477 9 19 9Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M19 21C19.5523 21 20 20.5523 20 20C20 19.4477 19.5523 19 19 19C18.4477 19 18 19.4477 18 20C18 20.5523 18.4477 21 19 21Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M5 9C5.55228 9 6 8.55228 6 8C6 7.44772 5.55228 7 5 7C4.44772 7 4 7.44772 4 8C4 8.55228 4.44772 9 5 9Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M5 21C5.55228 21 6 20.5523 6 20C6 19.4477 5.55228 19 5 19C4.44772 19 4 19.4477 4 20C4 20.5523 4.44772 21 5 21Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 13V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Verify Certificate
+            </h4>
+            
+            <form method="post" action="{% url 'verify_certificate' %}" class="verify-form">
+    {% csrf_token %}
+    <div class="verify-input-wrapper">
+        <input 
+            type="text" 
+            name="id1" 
+            placeholder="Enter Certificate ID" 
+            class="verify-input"
+            autocomplete="off"
+            required
+        >
+        <button type="submit" class="verify-btn">
+            <span class="btn-text">Verify</span>
+            <span class="btn-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+    </div>
+</form>
+
+            <p class="verify-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Enter your unique certificate ID to verify authenticity
+            </p>
+        </div>                                                                                      
+                    </div>
+                </div>
+                
+                <style>
+                    .tp-footer-wd-desk svg path {
+  fill: #fff !important;
+}
+
+                </style>
+               <style>
+                /* Certificate Verification Section */
+.certificate-verify-section {
+    margin-top: 15px;
+    padding: 18px;
+    background: #0a1224; /* Dark navy */
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate-verify-section::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -40%;
+    width: 180%;
+    height: 180%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.05); opacity: 0.25; }
+}
+
+.verify-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.verify-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: #111827; /* blackish navy */
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.verify-icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: #fff;
+}
+
+.verify-form {
+    position: relative;
+    z-index: 1;
+}
+
+.verify-input-wrapper {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.verify-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.verify-input::placeholder {
+    color: rgba(255,255,255,0.45);
+}
+
+.verify-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 1);
+    border-color: #3b82f6; /* blue outline */
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+}
+
+.verify-btn {
+    padding: 10px 18px;
+    background: #1e3a8a; /* deep navy */
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.verify-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s ease;
+}
+
+.verify-btn:hover::before {
+    left: 100%;
+}
+
+.verify-btn:hover {
+    transform: translateY(-1px);
+   
+}
+
+.verify-btn:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    display: inline-flex;
+    transition: transform 0.3s ease;
+}
+
+.verify-btn:hover .btn-icon {
+    transform: translateX(2px);
+}
+
+.verify-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .certificate-verify-section {
+        padding: 16px;
+    }
+    .verify-input-wrapper {
+        flex-direction: column;
+    }
+    .verify-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Alerts */
+.messages {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 360px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.alert-success {
+    background: #065f46;
+    color: #fff;
+}
+
+.alert-error {
+    background: #991b1b;
+    color: #fff;
+}
+
+/* Footer SVG forcing */
+.tp-footer-wd-desk svg path {
+    fill: #fff !important;
+}
+
+               </style>
+<script>
+// Auto-hide messages after 5 seconds
+document.addEventListener('DOMContentLoaded', function() {
+    const messages = document.querySelectorAll('.alert');
+    messages.forEach(message => {
+        setTimeout(() => {
+            message.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => message.remove(), 300);
+        }, 5000);
+    });
+});
+
+// Add animation for slide out
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+                <div class="col-lg-2 col-md-6 col-sm-6">
+                    <div class="tp-footer-wd-widget tp-footer-cst-widget mb-40 ml-45 tp_fade_anim" data-delay=".5">
+                        <h3 class="tp-footer-widget-title tp-ff-dm fs-27 fw-600 mb-30 tp-text-grey-5">Company</h3>
+                        <ul>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="{% url 'portfolio' %}">Our Work</a></li>
+                            
+                            <li >
+    <a href="{% url 'careers' %}">Careers</a>
+    {% if career_job_count > 0 %}
+        <span style="background-color: darkgreen; color: #fff;">Hiring</span>
+    {% endif %}
+</li>
+
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <style>
+                    
+                </style>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+    <div class="tp-footer-wd-widget tp-footer-cst-widget ml-60 mb-40 tp_fade_anim" data-delay=".7">
+        <h3 class="tp-footer-widget-title tp-ff-dm fs-27 fw-600 mb-30 tp-text-grey-5">Solutions</h3>
+        <ul>
+            {% for service in footer_services %}
+                <li><a href="{% url 'service_detail' service.slug %}">{{ service.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="tp-footer-widget-form tp-footer-cst-widget-form tp-footer-wd-widget-form mb-40">
+                        <h3 class="tp-footer-widget-title tp-ff-dm fs-27 fw-600 mb-35 tp_fade_anim" data-delay=".9" style="color: #fff;">Newsletter</h3>
+                      <form class="newsletter-form" method="POST" action="{% url 'subscribe_newsletter' %}">
+    {% csrf_token %}
+    <div class="newsletter-group">
+        <input class="newsletter-input" type="email" name="email" placeholder="Enter your email" required>
+        <button class="newsletter-btn" type="submit">Subscribe</button>
+    </div>
+</form>
+<style>
+    .newsletter-group {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    align-items: center;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: none;
+    background: #ffffff;
+    color: #000;
+    font-size: 15px;
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: #555;
+}
+
+.newsletter-btn {
+    background: #1e3a8a; /* Bright green like your theme */
+    color: #fff;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.newsletter-btn:hover {
+    background: #1e3a8a;
+}
+
+.newsletter-form {
+    margin-bottom: 30px; /* space between form and social icons */
+}
+
+</style>
+                        
+                        <div class="tp-footer-wd-social">
+    <div class="tp_fade_anim d-inline-block" data-delay=".3" data-fade-from="top" data-ease="bounce">
+        <a href="https://www.linkedin.com/company/vynzora/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+    </div>
+    
+    <div class="tp_fade_anim d-inline-block" data-delay=".5" data-fade-from="top" data-ease="bounce">
+        <a href="https://www.instagram.com/vynzora/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+    </div>
+    
+    <div class="tp_fade_anim d-inline-block" data-delay=".7" data-fade-from="top" data-ease="bounce">
+        <a href="https://www.facebook.com/profile.php?id=61566425547531" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+    </div>
+    
+    <div class="tp_fade_anim d-inline-block" data-delay=".9" data-fade-from="top" data-ease="bounce">
+        <a href="https://wa.me/918590627934" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+</div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tp-footer-cst-menu-wrap">
+            
+        </div> 
+        <style>
+            .tp-footer-cst-menu-wrap {
+    border-bottom: none;
+    padding: 0%;
+}
+
+.next-section-class {
+    border-top: 1px solid #ccc;
+}
+
+        </style>
+        <style>
+            .tp-footer-wd-social a {
+    color: #fff; 
+    transition: 0.3s ease;
+}
+
+.tp-footer-wd-social a:hover {
+    color: #9be8ff !important; /* Lighter hover shade */
+}
+
+        </style>
+        
+        <div class="tp-footer-cst-bottom">
+    <div class="container-fluid container-1524">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 col-md-7">
+                <div class="tp-footer-copyright">
+                    <p class="mb-10 tp-text-grey-5 tp-ff-dm">
+                        &copy; <span id="currentYear"></span> Vynzora. All rights reserved. <br>
+                        <small>Designed by <a href="https://vynzora.com/" class="tp-text-grey-5" style="text-decoration: underline;">Vynzora</a></small>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-5">
+                <div class="tp-footer-payment text-end">
+                    <a href="{% url 'terms_and_conditions' %}" class="tp-text-grey-5 tp-ff-dm me-3">Terms & Conditions</a>
+                    <span class="tp-text-grey-5">|</span>
+                    <a href="{% url 'privacy_and_policy' %}" class="tp-text-grey-5 tp-ff-dm ms-3">Privacy Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    </div>
+    </footer>
+
+    </div>
+</div>
+
+ <script>
+            // Force mobile navigation links to work
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Only apply on mobile devices
+    if (window.innerWidth <= 768) {
+        
+        // Get all navigation links in mobile menu
+        const mobileLinks = document.querySelectorAll('.mobile-navigation a, .sidebar-menu a, nav a');
+        
+        mobileLinks.forEach(link => {
+            // Remove any blocking event listeners
+            link.style.pointerEvents = 'auto';
+            link.style.position = 'relative';
+            link.style.zIndex = '10000';
+            
+            // Add click handler that forces navigation
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // If it's a valid link
+                if (href && href !== '#' && href !== '') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close mobile menu if open
+                    const mobileNav = document.querySelector('.mobile-navigation, .sidebar-menu');
+                    if (mobileNav) {
+                        mobileNav.classList.remove('active');
+                    }
+                    
+                    // Navigate to the link
+                    window.location.href = href;
+                }
+            }, true); // Use capture phase
+        });
+        
+        // Debug: Log clicks to see if they're being captured
+        document.addEventListener('click', function(e) {
+            console.log('Clicked element:', e.target);
+            console.log('Is link?', e.target.tagName === 'A');
+        }, true);
+    }
+    
+    // Re-apply on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth <= 768) {
+            const mobileLinks = document.querySelectorAll('.mobile-navigation a, .sidebar-menu a, nav a');
+            mobileLinks.forEach(link => {
+                link.style.pointerEvents = 'auto';
+                link.style.zIndex = '10000';
+            });
+        }
+    });
+});
+        </script>
+    <script>
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    </script>
+
+   <script src="{% static 'assets/js/vendor/jquery.js' %}"></script>
+   <script src="{% static 'assets/js/bootstrap-bundle.js' %}"></script>
+   <script src="{% static 'assets/js/plugin.js' %}"></script>
+   <script src="{% static 'assets/js/three.js' %}"></script>
+   <script src="{% static 'assets/js/hover-effect.umd.js' %}"></script>
+   <script src="{% static 'assets/js/swiper-bundle.js' %}"></script>
+   <script src="{% static 'assets/js/swiper-gl.js' %}"></script>
+   <script src="{% static 'assets/js/effect-slicer.js' %}"></script>
+   <script src="{% static 'assets/js/split-type.js' %}"></script>
+   <script src="{% static 'assets/js/magnific-popup.js' %}"></script>
+   <script src="{% static 'assets/js/nice-select.js' %}"></script>
+   <script src="{% static 'assets/js/purecounter.js' %}"></script>
+   <script src="{% static 'assets/js/isotope-pkgd.js' %}"></script>
+   <script src="{% static 'assets/js/backtop.js' %}"></script>
+   <script src="{% static 'assets/js/imagesloaded-pkgd.js' %}"></script>
+   <script src="{% static 'assets/js/ajax-form.js' %}"></script>
+   <script src="{% static 'assets/js/slider-init.js' %}"></script>
+   <script src="{% static 'assets/js/main.js' %}"></script>
+   <script src="{% static 'assets/js/tp-cursor.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+
+
+</body>
+</html>

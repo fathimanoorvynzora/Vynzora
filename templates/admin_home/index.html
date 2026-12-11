@@ -1,0 +1,812 @@
+{% extends 'admin_home/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  /* Dashboard Specific Styles */
+  .dashboard-content {
+    width: 100%;
+  }
+
+  /* Welcome Banner */
+  .welcome-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+  }
+
+  .welcome-content h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+  }
+
+  .welcome-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+    color: white;
+  }
+
+  .welcome-illustration i {
+    font-size: 80px;
+    opacity: 0.2;
+  }
+
+  /* Stats Cards */
+  .stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    border-left: 4px solid;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .stat-card.primary {
+    border-left-color: #3498db;
+  }
+
+  .stat-card.success {
+    border-left-color: #2ecc71;
+  }
+
+  .stat-card.warning {
+    border-left-color: #f39c12;
+  }
+
+  .stat-card.danger {
+    border-left-color: #e74c3c;
+  }
+
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .stat-card.primary .stat-icon {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+  }
+
+  .stat-card.success .stat-icon {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+  }
+
+  .stat-card.warning .stat-icon {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+  }
+
+  .stat-card.danger .stat-icon {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+  }
+
+  .stat-info {
+    flex: 1;
+  }
+
+  .stat-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c757d;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-info .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 4px;
+  }
+
+  .stat-info .trend {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-info .trend.up {
+    color: #2ecc71;
+  }
+
+  .stat-info .trend.down {
+    color: #e74c3c;
+  }
+
+  .stat-info .trend i {
+    font-size: 16px;
+  }
+
+  /* Chart Containers */
+  .chart-container {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+    height: 100%;
+  }
+
+  .chart-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .chart-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 4px 0;
+  }
+
+  .chart-header p {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 0;
+  }
+
+  .chart-placeholder {
+    position: relative;
+    height: 300px;
+  }
+
+  .chart-placeholder canvas {
+    max-height: 300px;
+  }
+
+  /* Satisfaction Score */
+  .satisfaction-score {
+    text-align: center;
+  }
+
+  .score-circle {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .score-circle svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .score-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .score-text h2 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #3498db;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .score-text p {
+    font-size: 14px;
+    color: #6c757d;
+    margin: 4px 0 0 0;
+  }
+
+  .rating-stats {
+    text-align: left;
+  }
+
+  .rating-item {
+    margin-bottom: 8px;
+  }
+
+  .rating-item .stars {
+    min-width: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  .rating-item .progress {
+    height: 8px;
+    border-radius: 4px;
+    background: #e9ecef;
+  }
+
+  .rating-item .percentage {
+    min-width: 45px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c757d;
+  }
+
+  /* Quick Stats Grid */
+  .quick-stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    margin-bottom: 24px;
+  }
+
+  .quick-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .quick-stat-card i {
+    font-size: 48px;
+    color: #3498db;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .quick-stat-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c757d;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .quick-stat-card .stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+  }
+
+  /* Recent Activities */
+  .recent-activities, .quick-actions {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    height: 100%;
+    
+  }
+
+  .dashboard-bottom-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .dashboard-bottom-layout > .recent-activities,
+  .dashboard-bottom-layout > .quick-actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .section-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+  }
+
+  .activities-list {
+    max-height: 500px;
+    overflow-y: auto;
+    margin: 0;
+    flex: 1;
+  }
+
+  .activity-item {
+    padding: 16px;
+    border-radius: 12px;
+    transition: background 0.3s ease;
+  }
+
+  .activity-item:hover {
+    background: #f8f9fa;
+  }
+
+  .activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .activity-icon.primary {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+  }
+
+  .activity-icon.success {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+  }
+
+  .activity-icon.warning {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+  }
+
+  .activity-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0 0 4px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .activity-content {
+    min-width: 0;
+  }
+
+  .activity-content p {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .activity-time {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Quick Actions */
+  .action-buttons {
+    display: grid;
+    gap: 10px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .action-btn:hover {
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+    transform: translateX(4px);
+  }
+
+  .action-btn i {
+    font-size: 20px;
+  }
+
+  /* Responsive */
+  @media (max-width: 991px) {
+    .welcome-banner {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .welcome-illustration i {
+      font-size: 60px;
+    }
+
+    .stats-cards {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      padding: 20px;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+    }
+
+    .stat-info .value {
+      font-size: 28px;
+    }
+
+    .chart-placeholder {
+      height: 250px;
+    }
+
+    .score-circle {
+      width: 160px;
+      height: 160px;
+    }
+
+    .score-text h2 {
+      font-size: 36px;
+    }
+
+    .dashboard-bottom-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .welcome-banner {
+      padding: 20px;
+    }
+
+    .welcome-content h2 {
+      font-size: 22px;
+    }
+
+    .welcome-content p {
+      font-size: 14px;
+    }
+
+    .stats-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+      padding: 16px;
+    }
+
+    .chart-container {
+      padding: 16px;
+    }
+
+    .quick-stat-card {
+      padding: 16px;
+    }
+
+    .recent-activities, .quick-actions {
+      padding: 16px;
+    }
+  }
+</style>
+
+<div class="dashboard-content">
+
+  <!-- Welcome Banner -->
+  <div class="welcome-banner">
+    <div class="welcome-content">
+      <h2>Welcome back, Admin </h2>
+      <p>Here's what's happening with your technology firm today</p>
+    </div>
+    <div class="welcome-illustration">
+      <i class="mdi mdi-monitor-dashboard"></i>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-cards">
+    <div class="stat-card primary">
+      <div class="stat-icon">
+        <i class="mdi mdi-briefcase-outline"></i>
+      </div>
+      <div class="stat-info">
+        <h3>Active Projects</h3>
+        <div class="value">{{ active_projects_count }}</div>
+        <div class="trend up">
+          <i class="mdi mdi-arrow-up"></i> <span>Growing steadily</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-icon">
+        <i class="mdi mdi-account-multiple"></i>
+      </div>
+      <div class="stat-info">
+        <h3>Team Members</h3>
+        <div class="value">{{ team_members_count }}</div>
+        <div class="trend up">
+          <i class="mdi mdi-arrow-up"></i> <span>Expanding team</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card warning">
+      <div class="stat-icon">
+        <i class="mdi mdi-laptop"></i>
+      </div>
+      <div class="stat-info">
+        <h3>Technologies</h3>
+        <div class="value">{{ total_technologies }}</div>
+        <div class="trend up">
+          <i class="mdi mdi-arrow-up"></i> <span>Tech stack</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card danger">
+      <div class="stat-icon">
+        <i class="mdi mdi-account-search"></i>
+      </div>
+      <div class="stat-info">
+        <h3>Job Applications</h3>
+        <div class="value">{{ total_applications }}</div>
+        <div class="trend up">
+          <i class="mdi mdi-clock-outline"></i> <span>{{ pending_applications }} pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts and Analytics -->
+  <div class="row" style="padding-bottom: 30px;">
+    <div class="col-lg-8 col-md-12">
+      <div class="chart-container">
+        <div class="chart-header d-flex justify-content-between align-items-center">
+          <div>
+            <h3>Project Performance</h3>
+            <p class="text-muted mb-0">Monthly project completion rate</p>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              {{ selected_period }}
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="?period=month">Last Month</a></li>
+              <li><a class="dropdown-item" href="?period=6months">Last 6 Months</a></li>
+              <li><a class="dropdown-item" href="?period=year">This Year</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="chart-placeholder">
+          <canvas id="projectChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-12">
+      <div class="chart-container" >
+        <div class="chart-header">
+          <div>
+            <h3>Client Satisfaction</h3>
+            <p class="text-muted mb-0">Average rating from reviews</p>
+          </div>
+        </div>
+        <div class="satisfaction-score">
+          <div class="score-circle">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#e9ecef" stroke-width="8"/>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#3498db" stroke-width="8"
+                      stroke-dasharray="283" stroke-dashoffset="{{ satisfaction_offset }}" 
+                      stroke-linecap="round" transform="rotate(-90 50 50)"/>
+            </svg>
+            <div class="score-text">
+              <h2>{{ average_rating }}</h2>
+              <p>out of 5</p>
+            </div>
+          </div>
+          <div class="rating-stats">
+            {% for rating in rating_stats %}
+            <div class="rating-item d-flex align-items-center">
+              <span class="stars me-2">{{ rating.stars }}★</span>
+              <div class="progress flex-grow-1 me-2">
+                <div class="progress-bar {{ rating.bar_class }}" style="width: {{ rating.percent }}%"></div>
+              </div>
+              <span class="percentage">{{ rating.percent }}%</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats Grid -->
+  {% comment %} <div class="row">
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="quick-stat-card">
+        <i class="mdi mdi-web"></i>
+        <h4>Websites Built</h4>
+        <p class="stat-number">{{ websites_built }}</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="quick-stat-card">
+        <i class="mdi mdi-certificate"></i>
+        <h4>Certifications</h4>
+        <p class="stat-number">{{ certifications_count }}</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="quick-stat-card">
+        <i class="mdi mdi-post"></i>
+        <h4>Blog Posts</h4>
+        <p class="stat-number">{{ blog_posts_count }}</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="quick-stat-card">
+        <i class="mdi mdi-star"></i>
+        <h4>Client Reviews</h4>
+        <p class="stat-number">{{ client_reviews_count }}</p>
+      </div>
+    </div>
+  </div> {% endcomment %}
+
+  <!-- Recent Activities and Quick Actions -->
+  <div class="dashboard-bottom-layout">
+    <div class="recent-activities">
+      <div class="section-header d-flex justify-content-between align-items-center">
+        <h3>Recent Activities</h3>
+      </div>
+      <ul class="activities-list list-unstyled">
+        {% for activity in recent_activities %}
+        <li class="activity-item d-flex align-items-start">
+          <div class="activity-icon {{ activity.status_class }}" style="margin-right: 15px;">
+            
+            <i class="{{ activity.icon }}" ></i>
+          </div>
+          <div class="activity-content flex-grow-1">
+            <h4>{{ activity.title }}</h4>
+            <p>{{ activity.description|striptags|truncatechars:60 }}</p>
+          </div>
+          <div class="activity-time text-muted">{{ activity.time_ago }}</div>
+        </li>
+        {% empty %}
+        <li class="text-center text-muted py-5">No recent activities</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="quick-actions">
+      <div class="section-header">
+        <h3>Quick Actions</h3>
+      </div>
+      <div class="action-buttons">
+        <a href="{% url 'add_project' %}" class="action-btn">
+          <i class="mdi mdi-plus-circle me-2"></i><span>Add New Project</span>
+        </a>
+        <a href="{% url 'add_team' %}" class="action-btn">
+          <i class="mdi mdi-account-plus me-2"></i><span>Add Team Member</span>
+        </a>
+        <a href="{% url 'add_blog_details' %}" class="action-btn">
+          <i class="mdi mdi-post me-2"></i><span>Create Blog Post</span>
+        </a>
+        <a href="{% url 'add_job_details' %}" class="action-btn">
+          <i class="mdi mdi-briefcase me-2"></i><span>Post Job Opening</span>
+        </a>
+        <a href="{% url 'view_candidate_details' %}" class="action-btn">
+          <i class="mdi mdi-account-search me-2"></i><span>Review Applications</span>
+        </a>
+        <a href="{% url 'contact_view' %}" class="action-btn">
+          <i class="mdi mdi-email me-2"></i><span>View Messages</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Project Chart
+  const chartData = {{ project_chart_data|safe }};
+  const ctx = document.getElementById('projectChart');
+  
+  if (ctx && chartData) {
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: chartData.labels,
+        datasets: [{
+          label: 'Projects Completed',
+          data: chartData.data,
+          backgroundColor: 'rgba(52, 152, 219, 0.1)',
+          borderColor: '#3498db',
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+          pointBackgroundColor: '#3498db',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { 
+          legend: { 
+            display: false 
+          },
+          tooltip: {
+            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+            padding: 12,
+            borderRadius: 8,
+            titleFont: {
+              size: 14,
+              weight: 'bold'
+            },
+            bodyFont: {
+              size: 13
+            }
+          }
+        },
+        scales: {
+          y: { 
+            beginAtZero: true,
+            grid: {
+              borderDash: [5, 5],
+              color: 'rgba(0, 0, 0, 0.05)'
+            },
+            ticks: {
+              font: {
+                size: 12
+              },
+              color: '#6c757d'
+            }
+          },
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+              font: {
+                size: 12
+              },
+              color: '#6c757d'
+            }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,697 @@
+{% extends "home/base.html" %}
+{% load static %}
+{% block content %}
+<style>
+/* --- Button Styles --- */
+.tp-btn-lg.tp-bg-theme-primary:hover,
+.tp-btn-lg.tp-bg-theme-primary:hover .btn-text,
+.tp-btn-lg.tp-bg-theme-primary:hover svg path {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Navy Blue Theme Override */
+.careers-btn, .apply-btn-custom {
+    background-color: #001448 !important; /* Navy Background */
+    color: #ffffff !important;           /* White Text */
+    border-radius: 50px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(0, 20, 72, 0.2) !important;
+    padding: 18px 40px !important;
+    cursor: pointer;
+}
+
+/* Hover Colors */
+.careers-btn:hover, .apply-btn-custom:hover {
+    background-color: #0a45b5 !important; /* Royal Blue */
+    color: #ffffff !important;
+    box-shadow: 0 15px 35px rgba(10, 69, 181, 0.3) !important;
+}
+
+/* Ensure ALL text and icons inside stay white */
+.careers-btn .btn-text, .careers-btn svg path,
+.apply-btn-custom .btn-text, .apply-btn-custom svg path {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
+
+/* --- Job Accordion Styles --- */
+.tp-job-accordion-wrapper {
+   width: 100%;
+   min-height: 400px;
+}
+
+.tp-job-accordion-item {
+   border: 1px solid rgba(17, 17, 18, 0.1);
+   border-radius: 12px;
+   overflow: hidden;
+   transition: all 0.3s ease;
+   margin-bottom: 20px;
+}
+
+.tp-job-accordion-item:hover {
+   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tp-job-accordion-header {
+   padding: 25px 30px;
+   cursor: pointer;
+   background: #fff;
+   transition: all 0.3s ease;
+}
+
+.tp-job-accordion-header:hover {
+   background: #f8f9fa;
+}
+
+.tp-job-accordion-icon {
+   min-width: 24px;
+   transition: transform 0.3s ease;
+}
+
+.tp-job-accordion-icon.active {
+   transform: rotate(45deg);
+}
+
+.tp-job-accordion-content {
+   opacity: 0;
+   visibility: hidden;
+   max-height: 0;
+   overflow: hidden;
+   transition: opacity 0.3s ease, visibility 0.3s ease, max-height 0.4s ease;
+}
+
+.tp-job-accordion-content.active {
+   opacity: 1;
+   visibility: visible;
+   max-height: 3000px;
+}
+
+.tp-job-details-box {
+   padding: 30px;
+   background: #fff;
+   border-top: 1px solid rgba(17, 17, 18, 0.1);
+}
+
+/* --- Benefit Cards --- */
+.tp-benefit-card {
+   padding: 30px;
+   background: #fff;
+   border-radius: 12px;
+   border: 1px solid rgba(17, 17, 18, 0.08);
+   transition: all 0.3s ease;
+}
+
+.tp-benefit-card:hover {
+   transform: translateY(-5px);
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.tp-benefit-icon {
+   display: inline-block;
+}
+
+/* --- Form Styles --- */
+.form-control:focus {
+   outline: none;
+   border-color: #667eea !important;
+   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+select.form-control {
+   cursor: pointer;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+   background-repeat: no-repeat;
+   background-position: right 15px center;
+   appearance: none;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+   background: #667eea;
+   color: white;
+   padding: 10px 20px;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   margin-right: 15px;
+   font-family: inherit;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+   background: #764ba2;
+}
+
+.form-check-input:checked {
+   background-color: #667eea;
+   border-color: #667eea;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+   .tp-career-form-wrap {
+      padding: 30px 20px !important;
+   }
+   
+   .tp-job-accordion-header {
+      padding: 20px 15px;
+   }
+   
+   .tp-job-details-box {
+      padding: 20px 15px;
+   }
+}
+</style>
+
+<div class="tp-service-hero-area tp-service-hero-spacing p-relative z-index-1">
+   <span class="tp-service-hero-shape-2 p-absolute">
+      <svg class="line-2" viewBox="0 0 402 339" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <circle cx="413.5" cy="413.5" r="353.5" transform="matrix(-1 0 0 1 820 0)" stroke="#F0F0F0" stroke-width="120" />
+      </svg>
+   </span>
+   
+   <div class="container">
+      <div class="row pb-45">
+         <div class="col-lg-7">
+            <div class="tp-service-hero-left p-relative z-index-1 mb-40">
+               <h2 class="fs-70 fs-lg-60 fs-xs-40">Join Kochi's Most Creative Digital <br>Agency
+               </h2>
+               <span class="tp-service-hero-shape tpswing d-none d-sm-inline-block">
+                  <svg width="52" height="94" viewBox="0 0 52 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <path d="M1 16.1098C5.58433 24.0984 22.6118 44.5692 38.3295 38.0785C46.3521 34.5835 58.2264 23.6551 45.206 5.12554C40.2943 -1.86444 30.6673 -0.666183 25.559 14.1127C22.6118 22.6393 15.2441 43.0714 22.612 61.0456C26.5006 70.5321 38.1332 85.2111 49.1356 90.0043M49.1356 90.0043C44.0601 87.3414 32.8285 84.2126 28.5061 93M49.1356 90.0043C45.8611 88.1736 40.0979 80.8174 43.2414 66.0385M10.2322 38.0785C9.38015 41.6962 8.2675 54.4237 15.144 64.4094" stroke="#030303" stroke-width="1.5" />
+                  </svg>
+               </span>
+               <div class="tp-service-details-icon">
+                  <img class="tp-live-anim-spin" src="{% static "assets/img/breadcrumb/icon.webp" %}" alt="">
+               </div>
+            </div>
+         </div>
+         <div class="col-lg-5">
+            <div class="tp-service-hero-right mt-55">
+               <p class="fs-20 lh-140-per">We're a full-service digital marketing company in Kochi - combining web development, branding, SEO, advertising, and video production. If you're driven by craft, strategy, <br> and real results, you belong here.</p>
+
+         </div>
+      </div>
+   </div>
+   <div class="tp-breadcrumb-wrap">
+      <div class="container">
+         <div class="row">
+            <div class="col-12">
+               <div class="tp-breadcrumb-list">
+                  <ul>
+                     <li><a href="index.html">Home</a></li>
+                     <li><span></span></li>
+                     <li>Careers</li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="tp-team-details-area pre-header pt-160 pb-120">
+  <div class="container-fluid container-1524">
+     <div class="row align-items-center">
+        <div class="col-lg-6">
+           <div class="tp-team-details-thumb mb-30">
+              <img class="w-100 tp-round-20" src="{% static 'assets/img/New/vynzora_tree.jpeg' %}" alt="">
+           </div>
+        </div>
+        <div class="col-lg-6">
+           <div class="tp-team-details-title-wrap ml-35 mb-40">
+              <span class="tp-ff-dm fw-500 fs-18 ls-m-4 tp-text-common-black-5 mb-10 d-inline-block">Why Vynzora
+            </span>
+              <h2 class="tp-section-ai-title fs-72 fs-xl-60 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-dm mb-20 tp-text-common-black">More Than a Job. <br> A Career That Grows.
+            </h2>
+              <p class="tp-section-ai-para tp-ff-dm mb-35 fw-400 fs-22 ls-m-2 lh-150-per tp-text-common-black">At Vynzora, our team is our greatest asset. As a leading digital marketing agency in Kochi, we invest deeply in the people who power our clients' growth with competitive pay, real mentorship, and a culture where your ideas actually ship.</p>
+              
+              <button onclick="scrollToPositions()" class="tp-btn-ai careers-btn tp-btn-switch-2-animation p-relative d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm">
+                 <span class="d-flex align-items-center justify-content-center">
+                    <span class="btn-text">View Open Positions</span>
+                    
+                    <span class="btn-icon ml-10">
+                       <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor" />
+                       </svg>
+                    </span>
+
+                    <span class="btn-icon">
+                       <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor" />
+                       </svg>
+                    </span>
+                 </span> 
+              </button>
+
+           </div>
+        </div>
+     </div>
+  </div>
+</div>
+<div class="tp-team-area pt-60 pb-90">
+   <div class="container-fluid container-1524">
+      <div class="row">
+         <div class="col-lg-10">
+            <div class="tp-team-details-title mb-80">
+               <h2 class="tp-section-ai-title fs-72 fs-xl-60 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-dm tp-text-common-black">
+                  Discover the benefits <br> that make us different.
+               </h2>
+            </div>
+         </div>
+      </div>
+
+      <div class="row gx-30">
+         <div class="col-lg-3 col-md-6">
+            <div class="tp-benefit-card mb-40 text-center">
+               <div class="tp-benefit-icon mb-25">
+                  <svg width="55" height="55" viewBox="0 0 24 24" fill="none"
+                     stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                     <circle cx="12" cy="12" r="9"/>
+                     <path d="M12 7v10m-3-5h6"/>
+                  </svg>
+               </div>
+               <h3 class="fw-600 fs-24 ls-m-2 tp-ff-dm tp-text-common-black mb-15">Competitive Salary</h3>
+               <p class="tp-text-common-black-4 ls-m-1 tp-ff-inter fs-16 lh-150-per">
+                  Top-tier compensation packages with performance bonuses.
+               </p>
+            </div>
+         </div>
+
+         <div class="col-lg-3 col-md-6">
+            <div class="tp-benefit-card mb-40 text-center">
+               <div class="tp-benefit-icon mb-25">
+                  <svg width="55" height="55" viewBox="0 0 24 24" fill="none"
+                     stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                     <rect x="3" y="5" width="18" height="14" rx="2"/>
+                     <path d="M8 10h8m-6 4h4"/>
+                  </svg>
+               </div>
+               <h3 class="fw-600 fs-24 ls-m-2 tp-ff-dm tp-text-common-black mb-15">Remote Flexibility</h3>
+               <p class="tp-text-common-black-4 ls-m-1 tp-ff-inter fs-16 lh-150-per">
+                  Flexible hybrid culture that empowers your productivity anywhere.
+               </p>
+            </div>
+         </div>
+
+         <div class="col-lg-3 col-md-6">
+            <div class="tp-benefit-card mb-40 text-center">
+               <div class="tp-benefit-icon mb-25">
+                  <svg width="55" height="55" viewBox="0 0 24 24" fill="none"
+                     stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                     <path d="M19 6l-7 12L5 6h14z"/>
+                     <circle cx="12" cy="10" r="1.7"/>
+                  </svg>
+               </div>
+               <h3 class="fw-600 fs-24 ls-m-2 tp-ff-dm tp-text-common-black mb-15">Health & Wellness</h3>
+               <p class="tp-text-common-black-4 ls-m-1 tp-ff-inter fs-16 lh-150-per">
+                  Medical coverage, wellness support, and a healthy work-life balance.
+               </p>
+            </div>
+         </div>
+
+         <div class="col-lg-3 col-md-6">
+            <div class="tp-benefit-card mb-40 text-center">
+               <div class="tp-benefit-icon mb-25">
+                  <svg width="55" height="55" viewBox="0 0 24 24" fill="none"
+                     stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                     <path d="M3 3v18h18"/>
+                     <path d="M7 14l4-4 3 3 5-5"/>
+                  </svg>
+               </div>
+               <h3 class="fw-600 fs-24 ls-m-2 tp-ff-dm tp-text-common-black mb-15">Growth Opportunities</h3>
+               <p class="tp-text-common-black-4 ls-m-1 tp-ff-inter fs-16 lh-150-per">
+                  Career development, upskilling, and internal promotion pathways.
+               </p>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="tp-awareds-area pb-20" id="open-positions">
+   <div class="container-fluid container-1524">
+      <div class="row">
+         <div class="col-lg-10">
+            <div class="tp-service-wd-title-wrap d-md-flex align-items-end">
+               <h2 class="tp-section-ai-title fs-72 fs-xl-60 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-dm tp-text-common-black mb-40">Open Positions</h2>
+            </div>
+         </div>
+         <div class="col-lg-12">
+            <div class="tp-service-wd-border mb-55">
+               <svg viewBox="0 0 1499 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path opacity="0.1" d="M0 1L1499 1.00013" stroke="#111112" />
+               </svg>
+            </div>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col-lg-12">
+            <div class="tp-job-accordion-wrapper">
+               
+               {% for car in careers %}
+               <div class="tp-job-accordion-item mb-20">
+                  <div class="tp-job-accordion-header" onclick="toggleJob('job{{ car.id }}')">
+                     <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                           <h3 class="tp-ff-dm fw-600 fs-24 tp-text-common-black mb-5">{{ car.job_position }}</h3>
+                           <span class="tp-ff-inter tp-text-common-black-4 fs-16">{{ car.job_type }} • {{ car.end_date}} • {{ car.post_date}} </span>
+                        </div>
+                        <div class="tp-job-accordion-icon" id="icon-job{{ car.id }}">
+                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 5V19M5 12H19" stroke="#111112" stroke-width="2" stroke-linecap="round"/>
+                           </svg>
+                        </div>
+                     </div>
+                  </div>
+                  
+                  <div class="tp-job-accordion-content" id="job{{ car.id }}" style="padding-left:20px;">
+                     <div class="tp-job-details-box" >
+                        <p>{{ car.job_details|safe }}</p>
+                        
+                        <button type="button" class="tp-btn-ai apply-btn-custom tp-btn-switch-2-animation p-relative d-inline-block text-uppercase lh-1 fs-16 fw-700 tp-ff-dm" onclick="applyForJob('{{ car.id }}', '{{ car.job_position }}')">
+                           <span class="d-flex align-items-center justify-content-center">
+                              <span class="btn-text">Apply Now</span>
+                              
+                              <span class="btn-icon ml-10">
+                                 <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor" />
+                                 </svg>
+                              </span>
+
+                              <span class="btn-icon">
+                                 <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor" />
+                                 </svg>
+                              </span>
+                           </span> 
+                        </button>
+
+                     </div>
+                  </div>
+               </div>
+               {% endfor %}
+
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="tp-team-area pb-140" id="application-form">
+   <div class="container-fluid container-1524">
+      <div class="row">
+         <div class="col-lg-8 mx-auto">
+            <div class="tp-team-details-title mb-60 text-center">
+               <h2 class="tp-section-ai-title fs-72 fs-xl-60 fs-lg-55 fs-sm-45 fs-xs-40 fw-600 ls-m-4 tp-ff-dm tp-text-common-black">Ready to Apply?</h2>
+               <p class="tp-section-ai-para tp-ff-dm mt-20 fw-400 fs-22 ls-m-2 lh-150-per tp-text-common-black">Fill out the form below and attach your resume. We'll get back to you soon.</p>
+            </div>
+
+            <div class="tp-career-form-wrap" style="background: #f8f9fa; padding: 60px; border-radius: 20px;">
+               <form action="{% url 'careers' %}" method="post" enctype="multipart/form-data">
+                  {% csrf_token %}
+
+                  {% if form.errors %}
+                  <div class="alert alert-danger" style="border-radius: 10px; padding: 15px; margin-bottom: 20px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;">
+                     <ul class="mb-0" style="padding-left: 20px;">
+                     {% for field in form %}
+                        {% for error in field.errors %}
+                           <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                        {% endfor %}
+                     {% endfor %}
+                     {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                     {% endfor %}
+                     </ul>
+                  </div>
+                  {% endif %}
+
+                  <div class="row">
+                     <div class="col-md-6 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Full Name *</label>
+                        <input type="text" name="name" required class="form-control" style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+                     </div>
+
+                     <div class="col-md-6 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Email Address *</label>
+                        <input type="email" name="email" required class="form-control" style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+                     </div>
+
+                      <div class="col-md-6 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">
+                            Phone Number *
+                        </label>
+                        <input
+                            type="tel"
+                            name="phone"
+                            id="candidate-phone"
+                            required
+                            class="form-control"
+                            placeholder="Enter phone number"
+                            autocomplete="tel"
+                            style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; width: 100%;"
+                        >
+                    </div>
+
+                     <div class="col-md-6 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Position Applied For *</label>
+                        <select name="job_position" id="positionSelect" required class="form-control"
+                           style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+                           <option value="">Select Position</option>
+                           {% for job in job_positions %}
+                              <option value="{{ job.id }}">{{ job.job_position }}</option>
+                           {% endfor %}
+                        </select>
+                     </div>
+
+                     <div class="col-md-6 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Years of Experience *</label>
+                        <select name="experience" required class="form-control"
+                             style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+                         <option value="">Select Experience</option>
+                         {% for value, label in form.fields.experience.choices %}
+                             {% if value %}
+                                 <option value="{{ value }}">{{ label }}</option>
+                             {% endif %}
+                         {% endfor %}
+                     </select>
+                     </div>
+
+                     <div class="col-md-6 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">LinkedIn Profile</label>
+                        <input type="url" name="linkedin_profile" class="form-control" placeholder="https://linkedin.com/in/yourprofile" style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+                     </div>
+
+                     <div class="col-md-12 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Portfolio/Website URL</label>
+                        <input type="url" name="portfolio_url" class="form-control" placeholder="https://yourportfolio.com" style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+                     </div>
+
+                     <div class="col-md-12 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Cover Letter *</label>
+                        <textarea name="cover_letter" rows="6" class="form-control" placeholder="Tell us why you'd be a great fit for this role..." style="padding: 15px; border-radius: 10px; border: 1px solid #ddd; resize: vertical;"></textarea>
+                     </div>
+
+                     <div class="col-md-12 mb-30">
+                        <label class="tp-ff-dm fw-500 fs-18 mb-10 tp-text-common-black">Upload Resume (PDF, DOC, DOCX) *</label>
+                        <input type="file" name="resume" required accept=".pdf,.doc,.docx"
+                           class="form-control"
+                           style="padding: 15px; border-radius: 10px; border: 1px solid #ddd;">
+                        <small class="tp-text-common-black-4 mt-10 d-block">Max file size: 5MB</small>
+                     </div>
+
+                     <div class="col-md-12 mb-40">
+                        <div class="form-check">
+                           <input class="form-check-input" type="checkbox" name="terms" id="termsCheck" required style="width: 20px; height: 20px; margin-top: 3px;">
+                           <label class="form-check-label tp-ff-dm fs-16 tp-text-common-black" for="termsCheck" style="margin-left: 10px;">
+                              I agree to the terms and conditions and privacy policy
+                           </label>
+                        </div>
+                     </div>
+
+                   <!-- Google reCAPTCHA -->
+                    <div class="col-md-12 mb-30">
+                        <div
+                            class="g-recaptcha"
+                            data-sitekey="{{ recaptcha_site_key }}">
+                        </div>
+                    </div>
+
+                     <div class="col-md-12 text-center">
+                        <button type="submit" class="tp-btn-ai tp-btn-switch-2-animation  p-relative hover-text-white d-inline-block text-uppercase tp-text-common-blacks lh-1 fs-16 fw-700 tp-ff-dm">
+                           <span class="d-flex align-items-center justify-content-center">
+                              <span class="btn-text">Submit Application</span>
+                              
+                              <span class="btn-icon">
+                                 <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor" />
+                                 </svg>
+                              </span>
+
+                              <span class="btn-icon">
+                                 <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 6.00071C16.4166 4.67142 11.9705 2.40252 9.21414 0L11.1357 5.31243H0.688756C0.552576 5.31246 0.419232 5.35209 0.305998 5.42773C0.192725 5.50341 0.104852 5.61172 0.0527125 5.73756C0.00064999 5.86334 -0.0134432 6.0016 0.0130924 6.13511C0.0396547 6.26871 0.105682 6.39175 0.201995 6.48809C0.330914 6.61703 0.505697 6.68939 0.688048 6.6897H11.135L9.21414 12C11.9701 9.59697 16.4165 7.32913 20 6.00071Z" fill="currentColor" />
+                                 </svg>
+                              </span>
+                           </span> 
+                        </button>
+                     </div>
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<script>
+// Toggle Job Accordion with unique IDs
+function toggleJob(jobId) {
+   const content = document.getElementById(jobId);
+   const icon = document.getElementById('icon-' + jobId);
+   const allContents = document.querySelectorAll('.tp-job-accordion-content');
+   const allIcons = document.querySelectorAll('.tp-job-accordion-icon');
+   
+   const isCurrentlyActive = content.classList.contains('active');
+   
+   // Close all accordions first
+   allContents.forEach(item => {
+      item.classList.remove('active');
+   });
+   
+   allIcons.forEach(item => {
+      item.classList.remove('active');
+   });
+   
+   // If the clicked item wasn't active, open it
+   if (!isCurrentlyActive) {
+      content.classList.add('active');
+      icon.classList.add('active');
+      
+      // SMOOTH SCROLL: Adjust scroll position to keep accordion in view
+      setTimeout(() => {
+         const headerElement = content.previousElementSibling;
+         const headerOffset = 100;
+         const elementPosition = headerElement.getBoundingClientRect().top;
+         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+         
+         window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+         });
+      }, 100);
+   }
+}
+
+// Function to scroll smoothly to the Open Positions section
+function scrollToPositions() {
+   const section = document.getElementById('open-positions');
+   if (section) {
+      const headerOffset = 120; // Adjusts for your fixed header height
+      const elementPosition = section.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+         top: offsetPosition,
+         behavior: 'smooth'
+      });
+   }
+}
+
+// Apply for Job - Auto-fill position and scroll to form
+function applyForJob(jobId, jobPosition) {
+   // First, close all accordions
+   document.querySelectorAll('.tp-job-accordion-content').forEach(item => {
+      item.classList.remove('active');
+   });
+   document.querySelectorAll('.tp-job-accordion-icon').forEach(item => {
+      item.classList.remove('active');
+   });
+   
+   // Set the position in the form
+   const positionSelect = document.getElementById('positionSelect');
+   if (positionSelect) {
+      positionSelect.value = jobId;
+   }
+   
+   // Scroll to form with proper offset
+   setTimeout(() => {
+      const formElement = document.getElementById('application-form');
+      if (formElement) {
+         const headerOffset = 80;
+         const elementPosition = formElement.getBoundingClientRect().top;
+         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+         
+         window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+         });
+      }
+   }, 300);
+}
+</script>
+
+<!-- International Phone Input Library -->
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
+<style>
+    .iti {
+        width: 100%;
+    }
+
+    .iti input {
+        width: 100%;
+        padding: 15px 15px 15px 90px !important;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+    }
+
+    .iti__country-list {
+        z-index: 9999;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const phoneInput = document.querySelector("#candidate-phone");
+
+        if (!phoneInput) return;
+
+        const applicationForm = phoneInput.closest("form");
+
+        const iti = window.intlTelInput(phoneInput, {
+            initialCountry: "in",
+            separateDialCode: true,
+            nationalMode: true,
+            allowDropdown: true,
+            countrySearch: true,
+            loadUtils: () => import(
+                "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+            )
+        });
+
+        applicationForm.addEventListener("submit", function (event) {
+
+            if (!iti.isValidNumber()) {
+                event.preventDefault();
+                alert("Please enter a valid phone number.");
+                phoneInput.focus();
+                return;
+            }
+
+            phoneInput.value = iti.getNumber();
+
+        });
+
+    });
+</script>
+
+<!-- Google reCAPTCHA Script -->
+<script
+    src="https://www.google.com/recaptcha/api.js"
+    async
+    defer>
+</script>
+
+{% endblock %}
